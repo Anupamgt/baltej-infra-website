@@ -28,7 +28,7 @@
 
   --container-max: 1120px;
   --section-pad: clamp(3.5rem, 7vw, 6rem) 0;
-  --header-h: 5.6rem;
+  --header-h: 4.7rem;
   --radius: 10px;
   --radius-sm: 6px;
   --tr: 180ms ease;
@@ -272,7 +272,7 @@ textarea {
 .main-header.scrolled,
 .careers-header,
 .page-apply .main-header {
-  background: var(--surface);
+  background: rgba(247, 244, 238, 0.96);
   border-bottom-color: var(--line);
 }
 
@@ -293,10 +293,11 @@ textarea {
 }
 
 .brand-logo {
-  width: 72px;
-  height: 72px;
+  display: block;
+  width: auto;
+  height: 3.35rem;
   object-fit: contain;
-  background: #ffffff;
+  background: transparent;
 }
 
 .brand-copy {
@@ -1704,7 +1705,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.85rem 1.25rem;
+  padding: 0.7rem 1.25rem;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
