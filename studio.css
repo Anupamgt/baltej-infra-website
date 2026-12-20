@@ -609,7 +609,7 @@
     height: auto;
     display: flex;
     flex-direction: column;
-    padding: 1.1rem 0 1.2rem;
+    padding: 0;
     overflow: visible;
   }
 
@@ -630,9 +630,51 @@
     padding-bottom: 0.4rem;
   }
 
+  .studio-hero {
+    position: relative;
+    height: 240vh;
+    min-height: 240vh;
+  }
+
+  .studio-hero .hero-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
   .studio-hero .hero-stage canvas,
   .studio-hero .hero-fallback {
-    height: 14.5rem;
+    position: sticky;
+    top: var(--header-h);
+    width: 100%;
+    height: calc(100dvh - var(--header-h));
+  }
+
+  .studio-hero-copy {
+    padding-top: 1.15rem;
+    padding-bottom: 1.2rem;
+    background: linear-gradient(180deg, var(--bg) 0 58%, rgba(231, 235, 230, 0));
+  }
+
+  .studio-hero-foot {
+    margin-top: 28vh;
+    padding-top: 1.4rem;
+    padding-bottom: 1.3rem;
+    background: linear-gradient(180deg, rgba(231, 235, 230, 0), var(--bg) 32%);
+  }
+
+  .studio-hero .hero-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding-right: 3.4rem;
+  }
+
+  .studio-hero .hero-actions .btn-primary,
+  .studio-hero .hero-actions .btn-ghost {
+    justify-content: center;
+    text-align: center;
   }
 
   .hero-stage .studio-model-note,
@@ -655,6 +697,52 @@
 
   .page-studio .nav-links .nav-cta {
     width: 100%;
+  }
+}
+
+@media (max-width: 760px) {
+  body[data-reduced-motion="true"] .studio-hero {
+    height: auto;
+    min-height: 0;
+  }
+
+  body[data-reduced-motion="true"] .studio-hero .hero-stage {
+    position: relative;
+    inset: auto;
+  }
+
+  body[data-reduced-motion="true"] .studio-hero .hero-stage canvas,
+  body[data-reduced-motion="true"] .studio-hero .hero-fallback {
+    position: static;
+    height: 16rem;
+  }
+
+  body[data-reduced-motion="true"] .studio-hero-foot {
+    margin-top: 0.2rem;
+    background: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  .studio-hero {
+    height: auto;
+    min-height: 0;
+  }
+
+  .studio-hero .hero-stage {
+    position: relative;
+    inset: auto;
+  }
+
+  .studio-hero .hero-stage canvas,
+  .studio-hero .hero-fallback {
+    position: static;
+    height: 16rem;
+  }
+
+  .studio-hero-foot {
+    margin-top: 0.2rem;
+    background: none;
   }
 }
 

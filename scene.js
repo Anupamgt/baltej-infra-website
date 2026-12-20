@@ -35,6 +35,7 @@ if (heroCanvas && heroStage) {
     initialModel: 'overpass',
     interactive: true,
     wideFrame: true,
+    scrollCrossing: true,
   });
 }
 
@@ -56,7 +57,7 @@ function motionOff() {
   );
 }
 
-function createStage({ canvas, stage, fallbackSelector, initialModel, interactive, wideFrame = false }) {
+function createStage({ canvas, stage, fallbackSelector, initialModel, interactive, wideFrame = false, scrollCrossing = false }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -128,7 +129,12 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     modelKey: null,
     baseCamera: new THREE.Vector3(28, 14, 36),
     lookY: 2,
+    look: new THREE.Vector3(0, 2, 0),
     pointer: { x: 0, y: 0 },
+    crossing: 0,
+    span: 12,
+    axis: 'x',
+    deckY: 2,
     visible: true,
     ready: false,
   };
@@ -136,8 +142,8 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
   const fallback = stage.querySelector(fallbackSelector);
 
   function resize() {
-    const width = stage.clientWidth;
-    const height = stage.clientHeight;
+    const width = canvas.clientWidth || stage.clientWidth;
+    const height = canvas.clientHeight || stage.clientHeight;
     if (!width || !height) return;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height, false);
@@ -147,6 +153,7 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
   }
 
   function frameModel(object) {
+    if (crossingActive()) object.rotation.y = 0;
     const box = new THREE.Box3().setFromObject(object);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
@@ -162,8 +169,13 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     const distance = Math.max(radius * pull, size.y * (narrowHero ? 3.2 : 4.8)) * aspectFit;
     state.baseCamera.set(distance * 0.62, size.y * 0.48 + 5.2, distance * 1.18);
     state.lookY = size.y * 0.28;
-    camera.position.copy(state.baseCamera);
-    camera.lookAt(0, state.lookY, 0);
+    state.span = Math.max(size.x, size.z);
+    state.axis = size.x >= size.z ? 'x' : 'z';
+    state.deckY = size.y * 0.62;
+    state.look.set(0, state.lookY, 0);
+    if (crossingActive()) applyCrossing(state.crossing);
+    else camera.position.copy(state.baseCamera);
+    camera.lookAt(state.look);
     camera.near = 0.1;
     camera.far = Math.max(distance * 16, 1200);
     camera.updateProjectionMatrix();
@@ -214,14 +226,49 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     }
   }
 
+  function crossingActive() {
+    return scrollCrossing && window.innerWidth < 761 && !motionOff();
+  }
+
+  function applyCrossing(progress) {
+    const p = Math.min(1, Math.max(0, progress));
+    const eased = p * p * (3 - 2 * p);
+    const travel = state.span * (-0.78 + eased * 0.92);
+    const side = state.span * (1.18 - eased * 0.62);
+    const height = state.deckY + state.span * (0.34 - eased * 0.1);
+    const ahead = Math.min(state.span * 0.28, travel + state.span * 0.26);
+    if (state.axis === 'x') {
+      state.baseCamera.set(travel, height, side);
+      state.look.set(ahead, state.deckY * 0.72, 0);
+    } else {
+      state.baseCamera.set(side, height, travel);
+      state.look.set(0, state.deckY * 0.72, ahead);
+    }
+    state.lookY = state.look.y;
+  }
+
+  function readCrossing() {
+    if (!crossingActive()) return;
+    const hero = stage.closest('.studio-hero');
+    if (!hero) return;
+    const rect = hero.getBoundingClientRect();
+    const range = Math.max(1, hero.offsetHeight - window.innerHeight);
+    state.crossing = Math.min(1, Math.max(0, -rect.top / range));
+    applyCrossing(state.crossing);
+  }
+
   function renderFrame() {
-    if (state.model && !motionOff()) state.model.rotation.y += 0.0016;
-    const drift = motionOff() ? 0 : state.pointer.x * 2.4;
-    const lift = motionOff() ? 0 : state.pointer.y * 1.1;
-    camera.position.x += (state.baseCamera.x + drift - camera.position.x) * 0.08;
-    camera.position.y += (state.baseCamera.y + lift - camera.position.y) * 0.08;
-    camera.position.z += (state.baseCamera.z - camera.position.z) * 0.08;
-    camera.lookAt(0, state.lookY, 0);
+    const crossing = crossingActive();
+    if (state.model && crossing) state.model.rotation.y = 0;
+    else if (state.model && !motionOff()) state.model.rotation.y += 0.0016;
+    if (crossing) readCrossing();
+    const drift = motionOff() || crossing ? 0 : state.pointer.x * 2.4;
+    const lift = motionOff() || crossing ? 0 : state.pointer.y * 1.1;
+    const follow = crossing ? 0.16 : 0.08;
+    camera.position.x += (state.baseCamera.x + drift - camera.position.x) * follow;
+    camera.position.y += (state.baseCamera.y + lift - camera.position.y) * follow;
+    camera.position.z += (state.baseCamera.z - camera.position.z) * follow;
+    camera.lookAt(state.look);
     renderer.render(scene, camera);
   }
 
@@ -253,6 +300,9 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(stage);
+  resizeObserver.observe(canvas);
+  window.addEventListener('scroll', readCrossing, { passive: true });
+  window.addEventListener('resize', readCrossing);
 
   const visibility = new IntersectionObserver((entries) => {
     state.visible = entries.some((entry) => entry.isIntersecting);
