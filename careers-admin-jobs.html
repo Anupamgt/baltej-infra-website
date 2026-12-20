@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Jobs editor for M/s Baltej Infra LLP hiring" />
+  <title>Jobs | M/s Baltej Infra LLP</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body data-theme="standard" class="page-careers-admin">
+
+  <aside id="a11y-hub" class="a11y-panel" aria-label="Accessibility Controls">
+    <button id="a11y-toggle" class="a11y-btn" aria-expanded="false" aria-controls="a11y-menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+      <span class="sr-only">Accessibility</span>
+    </button>
+    <div id="a11y-menu" class="a11y-content">
+      <h3>Accessibility Hub</h3>
+      <div class="a11y-control">
+        <span>Font Size</span>
+        <button id="btn-font-dec" aria-label="Decrease Font Size">A-</button>
+        <button id="btn-font-inc" aria-label="Increase Font Size">A+</button>
+      </div>
+      <div class="a11y-control">
+        <label for="toggle-contrast">High Contrast</label>
+        <input type="checkbox" id="toggle-contrast" />
+      </div>
+      <div class="a11y-control">
+        <label for="toggle-motion">Reduce Motion</label>
+        <input type="checkbox" id="toggle-motion" />
+      </div>
+    </div>
+  </aside>
+
+  <header class="main-header scrolled careers-header" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Baltej Infra LLP Home">
+        <span class="brand-mark">BALTEJ</span>
+        <span class="brand-sub">INFRA LLP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="careers.html">Careers</a>
+        <a href="careers-admin.html">Applications</a>
+        <a href="careers-admin-jobs.html" aria-current="page">Jobs</a>
+        <a href="index.html#contact" class="btn-primary nav-cta">Contact</a>
+      </nav>
+      <button class="mobile-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container admin-shell">
+      <p class="eyebrow">Hiring</p>
+      <h1>Jobs</h1>
+      <p class="admin-lead">Create, edit, publish, and feature openings. Published roles appear on the <a href="careers.html">careers page</a>. Review applicants on <a href="careers-admin.html">Applications</a>.</p>
+
+      <nav class="admin-tabs" aria-label="Hiring tools">
+        <a href="careers-admin.html">Applications</a>
+        <a href="careers-admin-jobs.html" aria-current="page">Jobs</a>
+      </nav>
+
+      <section id="admin-login" class="admin-panel">
+        <h2 class="admin-login-title">Sign in</h2>
+        <p class="admin-login-help">Enter the hiring access token to create and publish openings.</p>
+        <form id="admin-login-form" class="admin-login-form">
+          <label for="admin-token">Access token</label>
+          <input id="admin-token" name="token" type="password" autocomplete="current-password" required maxlength="200" placeholder="Enter access token" />
+          <button type="submit" class="btn-primary" id="admin-login-submit">Open jobs</button>
+          <p class="field-error" id="admin-login-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section id="admin-jobs" hidden>
+        <div class="admin-toolbar">
+          <p id="admin-jobs-count">0 jobs</p>
+          <div class="admin-toolbar-actions">
+            <label class="sr-only" for="admin-jobs-filter">Filter by status</label>
+            <select id="admin-jobs-filter">
+              <option value="all">All jobs</option>
+              <option value="published">Published</option>
+              <option value="draft">Unpublished</option>
+            </select>
+            <button type="button" class="btn-primary" id="admin-job-new">New job</button>
+            <button type="button" class="btn-ghost admin-signout" id="admin-signout">Sign out</button>
+          </div>
+        </div>
+
+        <p class="admin-banner" id="admin-jobs-banner" role="status" hidden></p>
+        <p class="admin-loading" id="admin-jobs-loading" hidden>Loading jobs…</p>
+
+        <section id="admin-job-form-panel" class="admin-panel admin-job-form-panel" hidden>
+          <h2 id="admin-job-form-title">New job</h2>
+          <form id="admin-job-form" class="admin-job-form">
+            <input type="hidden" id="job-id" name="id" />
+            <label>
+              Title
+              <input id="job-title" name="title" type="text" required maxlength="120" />
+            </label>
+            <label>
+              Team
+              <select id="job-team" name="team" required>
+                <option value="engineering">Engineering</option>
+                <option value="site">Site Operations</option>
+                <option value="corporate">Corporate</option>
+              </select>
+            </label>
+            <label>
+              Location
+              <select id="job-location" name="location" required>
+                <option value="jaipur">Jaipur</option>
+                <option value="panchkula">Panchkula / Project sites</option>
+                <option value="himachal">Himachal / Punjab corridors</option>
+                <option value="punjab">Punjab corridors</option>
+                <option value="multi">Multi-site</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <input id="job-type" name="type" type="text" required maxlength="40" value="Full-time" />
+            </label>
+            <label>
+              Experience
+              <input id="job-experience" name="experience" type="text" required maxlength="40" placeholder="3–6 yrs" />
+            </label>
+            <label class="admin-job-span">
+              Summary
+              <textarea id="job-summary" name="summary" required maxlength="800" rows="4"></textarea>
+            </label>
+            <label class="admin-job-span">
+              Requirements
+              <textarea id="job-requirements" name="requirements" required rows="5" placeholder="One requirement per line"></textarea>
+            </label>
+            <label class="admin-job-check">
+              <input id="job-featured" name="featured" type="checkbox" />
+              Featured role
+            </label>
+            <label class="admin-job-check">
+              <input id="job-published" name="published" type="checkbox" />
+              Publish on the careers page
+            </label>
+            <p class="field-error admin-job-span" id="admin-job-form-error" role="alert" hidden></p>
+            <div class="admin-job-form-actions admin-job-span">
+              <button type="submit" class="btn-primary" id="admin-job-save">Save job</button>
+              <button type="button" class="btn-ghost" id="admin-job-cancel">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <div class="admin-empty" id="admin-jobs-empty" hidden>
+          <p id="admin-jobs-empty-copy">No jobs yet. Create a job to add an opening.</p>
+        </div>
+        <div id="admin-jobs-list" class="admin-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">BALTEJ</span>
+        <span class="brand-sub">INFRA LLP</span>
+      </a>
+      <p>&copy; 2026 M/s Baltej Infra LLP · <a href="careers.html">Careers</a> · <a href="index.html">Back to homepage</a></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="careers-admin-jobs.js"></script>
+</body>
+</html>

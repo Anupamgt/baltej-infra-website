@@ -6,11 +6,9 @@
   <meta name="description" content="M/s Baltej Infra LLP builds highway, dam-access, and substation civil packages for public agencies and EPC contractors. Offices in Jaipur and Panchkula." />
   <title>M/s Baltej Infra LLP | Highway and Power Civil Works</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="fonts/fonts.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="studio.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script type="importmap">
     {
       "imports": {
@@ -75,10 +73,9 @@
       <div class="hero-stage" id="hero-stage">
         <canvas id="hero-canvas" aria-hidden="true"></canvas>
         <img class="hero-fallback" src="images/models/highway-overpass.webp" alt="" width="1024" height="1024" />
-        <p class="studio-model-note">Illustrative highway overpass. CC0 model, not a Baltej site.</p>
       </div>
       <div class="studio-hero-foot">
-        <p>Featured package · NH-3 flood restoration, Punjab · Rs. 8.05 crore · Completed</p>
+        <p>Featured package: NH-3 flood restoration, Punjab. Rs. 8.05 crore, completed.</p>
         <div class="hero-actions">
           <a href="#work" class="btn-ghost">See selected work</a>
           <a href="#contact" class="btn-primary">Send a package</a>
@@ -128,16 +125,15 @@
       <div class="studio-work-head">
         <p class="studio-kicker">Selected work</p>
         <h2 id="work-heading">Four named packages.</h2>
-        <p class="studio-section-lead">Each story names the client, the awarded value, and the status. The model beside the list is an illustration, not a site photograph.</p>
+        <p class="studio-section-lead">Each story names the client, the awarded value, and the status.</p>
       </div>
       <div class="studio-work-layout">
         <div class="studio-work-stage" id="work-stage">
           <canvas id="work-canvas" aria-hidden="true"></canvas>
           <img class="work-fallback" id="work-fallback" src="images/models/highway-overpass.webp" alt="" width="1024" height="1024" />
-          <p class="studio-model-note" id="work-model-note">Illustrative highway overpass. CC0 model, not a Baltej site.</p>
         </div>
         <div class="studio-work-list">
-          <article class="work-item is-active" data-model="overpass" data-note="Illustrative highway overpass. CC0 model, not a Baltej site.">
+          <article class="work-item is-active" data-model="overpass">
             <p class="work-index">01 / Highways</p>
             <h3>NH-3 flood restoration, Punjab</h3>
             <p>Permanent repair of carriageway damage after heavy rainfall and floods on NH-3 in Punjab.</p>
@@ -147,7 +143,7 @@
               <div><dt>Status</dt><dd>Completed</dd></div>
             </dl>
           </article>
-          <article class="work-item" data-model="arch" data-note="Illustrative stone arch bridge. CC0 model, not a Baltej site.">
+          <article class="work-item" data-model="arch">
             <p class="work-index">02 / Power access</p>
             <h3>Sunni Dam access road</h3>
             <p>SJVN awarded a 7/9 metre access road from the proposed steel truss bridge to the dam top, on the right bank.</p>
@@ -157,7 +153,7 @@
               <div><dt>Status</dt><dd>Completed</dd></div>
             </dl>
           </article>
-          <article class="work-item" data-model="truss" data-note="Illustrative steel truss bridge. CC0 model, not a Baltej site.">
+          <article class="work-item" data-model="truss">
             <p class="work-index">03 / Bridge safety</p>
             <h3>NH-44 Kupti bridge black-spot works</h3>
             <p>Safety works on a MoRTH black spot: RCC crash barrier, highway lighting, and thrie-beam barrier on the Kupti bridge and its approaches.</p>
@@ -167,7 +163,7 @@
               <div><dt>Status</dt><dd>In progress</dd></div>
             </dl>
           </article>
-          <article class="work-item" data-model="overpass" data-note="Illustrative highway overpass. CC0 model, not a Baltej site.">
+          <article class="work-item" data-model="overpass">
             <p class="work-index">04 / Power civil</p>
             <h3>BRIJ substation civil works</h3>
             <p>Civil works for the BRIJ substation: transformer and reactor foundations, firewall, building, and associated civil work under a larger EPC contract.</p>
@@ -278,7 +274,7 @@
         <div class="hiring-copy">
           <p class="hiring-kicker">Open role</p>
           <h2>Site Engineer — Highways</h2>
-          <p>Field role on live NH packages · Panchkula / project sites · Full-time</p>
+          <p>Field role on live NH packages. Panchkula and project sites. Full-time.</p>
         </div>
         <div class="hiring-actions">
           <a href="apply.html?job=site-engineer" class="btn-primary" id="hiring-apply">Apply for this role</a>
@@ -428,11 +424,12 @@
         <span class="brand-mark">Baltej Infra</span>
       </div>
       <p>&copy; 2026 M/s Baltej Infra LLP. <a href="#portfolio">Projects</a> · <a href="careers.html">Careers</a> · <a href="dossier.html">Dossier</a></p>
-      <p class="footer-note">The 3D bridges are CC0 models from tevy.dev. They illustrate highway and crossing structures. They are not photographs or scans of Baltej sites.</p>
+      <p class="footer-note">Bridge models are illustrations, not Baltej sites.</p>
     </div>
   </footer>
 
   <script src="app.js"></script>
+  <script src="motion.js"></script>
   <script type="module" src="scene.js"></script>
 </body>
 </html>

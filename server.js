@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { handleJobs, handleApplications, handleAdmin } = require('./lib/handlers');
+const { handleJobs, handleApplications, handleAdmin, handleAdminJobs } = require('./lib/handlers');
 const { toWebRequest, sendWebResponse } = require('./lib/node-adapter');
 const { error } = require('./lib/http');
 
@@ -21,6 +21,7 @@ const MIME = {
   '.webp': 'image/webp',
   '.glb': 'model/gltf-binary',
   '.wasm': 'application/wasm',
+  '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
   '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
@@ -99,6 +100,9 @@ const server = http.createServer(async (req, res) => {
     }
     if (url.pathname === '/api/admin') {
       return await sendApi(req, res, handleAdmin);
+    }
+    if (url.pathname === '/api/admin-jobs') {
+      return await sendApi(req, res, handleAdminJobs);
     }
 
     if (url.pathname === '/jobs' || url.pathname === '/jobs/') {
