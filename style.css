@@ -1813,7 +1813,7 @@ a.contact-row:hover {
 
 .admin-page {
   padding: 7.5rem 0 4rem;
-  min-height: 100vh;
+  min-height: 70vh;
 }
 
 .admin-shell h1 {
@@ -1827,7 +1827,37 @@ a.contact-row:hover {
 .admin-lead {
   color: var(--c-muted);
   max-width: 40rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.admin-lead a {
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.admin-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--c-line);
+  background: #fff;
+  color: var(--c-muted);
+  font-size: 0.92rem;
+}
+
+.admin-tabs a[aria-current="page"] {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-sand);
 }
 
 .admin-panel,
@@ -1837,10 +1867,37 @@ a.contact-row:hover {
   padding: 1.25rem;
 }
 
+.admin-login-title {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.admin-login-help {
+  color: var(--c-muted);
+  margin-bottom: 1rem;
+  max-width: 28rem;
+}
+
 .admin-login-form {
   display: grid;
   gap: 0.75rem;
   max-width: 28rem;
+}
+
+.admin-login-form label {
+  font-size: 0.82rem;
+  color: var(--c-muted);
+}
+
+.admin-login-form .btn-primary {
+  justify-content: center;
+}
+
+.page-careers-admin .main-footer {
+  margin-top: 0;
 }
 
 .admin-login-form input,
@@ -1910,6 +1967,49 @@ a.contact-row:hover {
   text-transform: uppercase;
   border: 1px solid var(--c-line);
   padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+}
+
+.admin-status-new {
+  border-color: var(--c-copper);
+  color: var(--c-ink);
+}
+
+.admin-status-published,
+.admin-status-shortlisted {
+  border-color: var(--c-ink);
+}
+
+.admin-status-draft,
+.admin-status-rejected {
+  color: var(--c-muted);
+}
+
+.admin-banner {
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--c-line);
+  background: #fff;
+}
+
+.admin-banner-success {
+  border-color: rgba(26, 31, 38, 0.28);
+  background: #fff;
+}
+
+.admin-banner-error {
+  border-color: #b42318;
+  color: #b42318;
+}
+
+.admin-loading,
+.admin-empty {
+  margin: 0.5rem 0 1rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--c-line);
+  background: #fff;
+  color: var(--c-muted);
+  text-align: center;
 }
 
 .admin-card-actions {
@@ -2022,6 +2122,11 @@ a.contact-row:hover {
 }
 
 @media (max-width: 720px) {
+  .admin-page {
+    padding-top: 6.5rem;
+  }
+
+  .admin-toolbar,
   .admin-toolbar-actions,
   .admin-card-head,
   .admin-card-actions,
@@ -2029,8 +2134,28 @@ a.contact-row:hover {
     width: 100%;
   }
 
+  .admin-toolbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-toolbar-actions .btn-primary,
+  .admin-toolbar-actions .btn-ghost,
+  .admin-login-form .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
   .admin-job-form {
     grid-template-columns: 1fr;
+  }
+
+  .admin-card-head {
+    flex-direction: column;
+  }
+
+  .admin-job-badges {
+    justify-content: flex-start;
   }
 
   .admin-card-actions .btn-primary,
@@ -2274,17 +2399,5 @@ a.contact-row:hover {
 
   .careers-job-summary .job-toggle {
     grid-area: toggle;
-  }
-
-  .page-careers-admin .nav-links {
-    position: static;
-    transform: none;
-    flex-direction: row;
-    align-items: center;
-    height: auto;
-    width: auto;
-    padding: 0;
-    gap: 1rem;
-    background: transparent;
   }
 }

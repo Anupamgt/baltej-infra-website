@@ -292,7 +292,8 @@ test('admin routes require CAREERS_ADMIN_TOKEN and reject a missing bearer token
   const unconfigured = await handleAdmin(jsonRequest('http://localhost/api/admin'));
   assert.equal(unconfigured.status, 503);
   const body = await unconfigured.json();
-  assert.match(body.error, /CAREERS_ADMIN_TOKEN/);
+  assert.match(body.error, /Hiring access is not configured/);
+  assert.equal(String(body.error).includes('CAREERS_ADMIN_TOKEN'), false);
   assert.equal(JSON.stringify(body).includes('test-admin-token'), false);
 });
 
