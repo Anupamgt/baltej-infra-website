@@ -486,21 +486,26 @@ function initContactForm() {
 
 // --- 8. Clients Carousel ---
 function initCarousel() {
-  const track = document.getElementById('client-track');
-  const prevBtn = document.getElementById('client-prev');
-  const nextBtn = document.getElementById('client-next');
+  const container = document.getElementById('client-track');
+  const track = container?.querySelector('.carousel-track');
+  const group = track?.querySelector('.carousel-group');
+  if (!container || !track || !group) return;
 
-  if (!track || !prevBtn || !nextBtn) return;
-
-  const scrollAmount = 250;
-
-  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-
-  prevBtn.addEventListener('click', () => {
-    track.scrollBy({ left: -scrollAmount, behavior });
+  const clone = group.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  clone.querySelectorAll('img').forEach((img) => {
+    img.alt = '';
   });
+  track.appendChild(clone);
 
-  nextBtn.addEventListener('click', () => {
-    track.scrollBy({ left: scrollAmount, behavior });
+  const syncMotion = () => {
+    container.classList.toggle('is-rotating', !prefersReducedMotion());
+  };
+
+  syncMotion();
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncMotion);
+  new MutationObserver(syncMotion).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-reduced-motion'],
   });
 }

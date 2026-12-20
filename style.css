@@ -961,21 +961,45 @@ textarea {
 }
 
 .carousel-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+  display: block;
 }
 
 .carousel-track-container {
   overflow-x: auto;
-  flex: 1;
   scrollbar-width: thin;
 }
 
-.carousel-track {
+.carousel-track,
+.carousel-group {
   display: flex;
+  width: max-content;
+}
+
+.carousel-group {
   gap: 0.85rem;
+  padding-right: 0.85rem;
+}
+
+.carousel-track {
   padding: 0.4rem 0;
+}
+
+.carousel-track-container.is-rotating {
+  overflow: hidden;
+}
+
+.carousel-track-container.is-rotating .carousel-track {
+  animation: client-marquee 36s linear infinite;
+}
+
+.carousel-track-container.is-rotating:hover .carousel-track,
+.carousel-track-container.is-rotating:focus-within .carousel-track {
+  animation-play-state: paused;
+}
+
+@keyframes client-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .client-card {
@@ -996,20 +1020,6 @@ textarea {
   object-fit: contain;
   outline: 1px solid oklch(0 0 0 / 0.1);
   outline-offset: -1px;
-}
-
-.carousel-nav {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  border-radius: var(--radius-sm);
 }
 
 .contact-section {
