@@ -258,14 +258,6 @@ function renderProjects(projects) {
     card.style.animationDelay = `${index * 0.04}s`;
     if (p.id) card.dataset.projectId = p.id;
 
-    let gradeClass = '';
-    const grade = (p.quality_grade || '').toLowerCase();
-    if (grade.includes('outstanding') || grade.includes('very good')) {
-      gradeClass = 'style="background:#E8F5EE;color:#1D6B3B"';
-    } else if (grade.includes('good') || grade.includes('satisfactory')) {
-      gradeClass = 'style="background:#EBF3FB;color:#2E75B6"';
-    }
-
     const cross = CAREERS_CROSSLINKS[String(p.id)] || null;
     if (cross) card.classList.add('has-careers-link');
     const crossHtml = cross
@@ -283,7 +275,6 @@ function renderProjects(projects) {
         <div class="card-meta">
           <p>Client: <span>${escapeHtml(p.client || 'Not recorded')}</span></p>
           <p>Awarded value: <span>${escapeHtml(p.awarded_value || 'Not recorded')}</span></p>
-          <p>Quality grade: <span class="quality-badge" ${gradeClass}>${escapeHtml(p.quality_grade || 'Not rated')}</span></p>
         </div>
         ${crossHtml}
       </div>

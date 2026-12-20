@@ -948,13 +948,6 @@ textarea {
   font-weight: 600;
 }
 
-.quality-badge {
-  display: inline-block;
-  padding: 0.12rem 0.45rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-}
-
 .project-careers-link,
 .careers-portfolio-link {
   display: inline-flex;

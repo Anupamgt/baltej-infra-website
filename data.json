@@ -11,8 +11,7 @@
     "awarded_value": "Rs. 1.66 Cr",
     "gross_value": "Rs. 1.66 Cr",
     "numeric_value": 16649086.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "57.0",
@@ -26,8 +25,7 @@
     "awarded_value": "Rs. 1.09 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 10900586.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "67.0",
@@ -41,8 +39,7 @@
     "awarded_value": "Rs. 3.85 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 38502492.83,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "72.0",
@@ -56,8 +53,7 @@
     "awarded_value": "Rs. 1.03 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 10263899.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "74.0",
@@ -71,8 +67,7 @@
     "awarded_value": "Rs. 1.82 Cr",
     "gross_value": "Rs. 1.71 Cr",
     "numeric_value": 18178500.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "80.0",
@@ -86,8 +81,7 @@
     "awarded_value": "Rs. 1.07 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 10682360.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "82.0",
@@ -101,8 +95,7 @@
     "awarded_value": "Rs. 1.86 Cr",
     "gross_value": "Rs. 1.86 Cr",
     "numeric_value": 18571000.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "83.0",
@@ -116,8 +109,7 @@
     "awarded_value": "Rs. 1.79 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 17943901.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "84.0",
@@ -131,8 +123,7 @@
     "awarded_value": "Rs. 2.02 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 20174119.0,
-    "status": "Work in Progress",
-    "quality_grade": "Satisfactory"
+    "status": "Work in Progress"
   },
   {
     "id": "85.0",
@@ -146,8 +137,7 @@
     "awarded_value": "Rs. 1.49 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 14915868.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "87.0",
@@ -161,8 +151,7 @@
     "awarded_value": "Rs. 1.29 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 12900842.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "88.0",
@@ -176,8 +165,7 @@
     "awarded_value": "Rs. 2.32 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 23172424.0,
-    "status": "Work in Progress",
-    "quality_grade": "Satisfactory"
+    "status": "Work in Progress"
   },
   {
     "id": "93.0",
@@ -191,8 +179,7 @@
     "awarded_value": "Rs. 2.81 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 28119215.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "95.0",
@@ -206,8 +193,7 @@
     "awarded_value": "Rs. 8.05 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 80470367.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "98.0",
@@ -221,13 +207,12 @@
     "awarded_value": "Rs. 4.51 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 45145535.0,
-    "status": "Work in Progress",
-    "quality_grade": "Satisfactory"
+    "status": "Work in Progress"
   },
   {
     "id": "100.0",
     "title": "NH-44 Kupti bridge black-spot works",
-    "name": "Rectification of MoRTH identified Blackspot [ID-TG-03-14] by providing RCC Crash barrier, Highway Lighting & Thrie Beam Crash Barrier and other Road safety measures at Kupti Bridge and Bridge Approaches from Km.233/700 to Km. 235/500 on Nagpur-Hyderabad section of NH-44 in the state of Telangana”.",
+    "name": "Rectification of MoRTH identified Blackspot [ID-TG-03-14] by providing RCC Crash barrier, Highway Lighting & Thrie Beam Crash Barrier and other Road safety measures at Kupti Bridge and Bridge Approaches from Km.233/700 to Km. 235/500 on Nagpur-Hyderabad section of NH-44 in the state of Telangana\u201d.",
     "client": "Gurbachan Singh Constructions",
     "tags": [
       "Highways & Patch Work"
@@ -236,8 +221,7 @@
     "awarded_value": "Rs. 3.06 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 30563487.0,
-    "status": "Work in Progress",
-    "quality_grade": "Satisfactory"
+    "status": "Work in Progress"
   },
   {
     "id": "104.0",
@@ -251,8 +235,7 @@
     "awarded_value": "Rs. 3.34 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 33418034.0,
-    "status": "Work in Progress",
-    "quality_grade": "Satisfactory"
+    "status": "Work in Progress"
   },
   {
     "id": "nan",
@@ -266,8 +249,7 @@
     "awarded_value": "Rs. 4.00 Cr",
     "gross_value": "Rs. 3.78 Cr",
     "numeric_value": 40038508.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "nan",
@@ -281,8 +263,7 @@
     "awarded_value": "Rs. 3.80 Cr",
     "gross_value": "Rs. 0",
     "numeric_value": 38036400.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "nan",
@@ -296,8 +277,7 @@
     "awarded_value": "Rs. 2.80 Cr",
     "gross_value": "Rs. 2.79 Cr",
     "numeric_value": 27991012.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   },
   {
     "id": "nan",
@@ -311,7 +291,6 @@
     "awarded_value": "Rs. 1.84 Cr",
     "gross_value": "Rs. 1.80 Cr",
     "numeric_value": 18374152.0,
-    "status": "Completed",
-    "quality_grade": "Satisfactory"
+    "status": "Completed"
   }
 ]
