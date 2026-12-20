@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initA11yHub();
   loadPortfolioData();
+  loadOpenRoles();
   initContactForm();
   initCarousel();
   initTilt();
@@ -178,7 +179,7 @@ async function loadPortfolioData() {
     initFilters();
   } catch (error) {
     console.error('Error loading portfolio data:', error);
-    container.innerHTML = '<p>Projects could not be loaded. Reload the page or email info@baltejinfra.com.</p>';
+    container.innerHTML = '<p>Projects could not be loaded. Reload the page or email balltejinfra@gmail.com.</p>';
   }
 }
 
@@ -209,7 +210,7 @@ function shortenProjectTitle(name, max = 88) {
 const CAREERS_CROSSLINKS = {
   '95.0': {
     label: 'Hiring: Site Engineer — Highways',
-    href: 'apply.html?role=Site%20Engineer%20%E2%80%94%20Highways',
+    href: 'apply.html?job=site-engineer',
   },
   '67.0': {
     label: 'Open roles on highway packages',
@@ -217,9 +218,48 @@ const CAREERS_CROSSLINKS = {
   },
   '100.0': {
     label: 'Hiring: QA / QC Engineer',
-    href: 'apply.html?role=QA%20%2F%20QC%20Engineer',
+    href: 'apply.html?job=qaqc',
   },
 };
+
+async function loadOpenRoles() {
+  const countEl = document.querySelector('.stat-number[data-stat="open-roles"]');
+  const hiringTitle = document.querySelector('.hiring-copy h2');
+  const hiringMeta = document.querySelector('.hiring-copy p:last-child');
+  const hiringApply = document.getElementById('hiring-apply');
+  if (!countEl && !hiringTitle) return;
+
+  try {
+    let jobs = [];
+    const response = await fetch('/api/jobs', { cache: 'no-store' });
+    if (response.ok) {
+      const data = await response.json();
+      jobs = Array.isArray(data.jobs) ? data.jobs : [];
+    } else {
+      const fallback = await fetch('jobs.json', { cache: 'no-store' });
+      if (fallback.ok) {
+        const listed = await fallback.json();
+        jobs = Array.isArray(listed) ? listed.filter((job) => job.status !== 'draft') : [];
+      }
+    }
+
+    if (countEl) {
+      countEl.setAttribute('data-target', String(jobs.length));
+      if (countEl.dataset.counted === 'done') countEl.textContent = String(jobs.length);
+    }
+
+    const featured = jobs.find((job) => job.featured) || jobs[0];
+    if (featured) {
+      if (hiringTitle) hiringTitle.textContent = featured.title;
+      if (hiringMeta) {
+        hiringMeta.textContent = `${featured.summary} · ${featured.locationLabel} · ${featured.type}`;
+      }
+      if (hiringApply) hiringApply.href = `apply.html?job=${encodeURIComponent(featured.id)}`;
+    }
+  } catch (error) {
+    console.error('Open roles could not be loaded:', error);
+  }
+}
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -352,29 +392,63 @@ function initA11yHub() {
 }
 
 // --- 7. Contact Form ---
+const SITE_CONTACT_EMAIL = 'balltejinfra@gmail.com';
+const CONTACT_LIMITS = { name: 120, email: 160, message: 2000 };
+
+function clipField(value, max) {
+  return String(value || '')
+    .trim()
+    .slice(0, max);
+}
+
 function initContactForm() {
   const form = document.getElementById('inquiry-form');
   if (!form) return;
 
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn.innerText;
+  let sending = false;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
+    sending = true;
+    submitBtn.disabled = true;
 
     const webhookUrl =
       'https://script.google.com/macros/s/AKfycbxasFvbeiPO7q1D54C5B_WnltgAw3xVAcORYMP3Y5m3FcOA7-S226jBG05absMsjrzJOQ/exec';
 
     if (!webhookUrl || !webhookUrl.startsWith('https://script.google.com/')) {
-      alert('This form is not configured. Email info@baltejinfra.com instead.');
+      alert(`This form is not configured. Email ${SITE_CONTACT_EMAIL} instead.`);
+      sending = false;
+      submitBtn.disabled = false;
       return;
     }
 
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const messageEl = document.getElementById('message');
+    const name = clipField(nameEl.value, CONTACT_LIMITS.name);
+    const email = clipField(emailEl.value, CONTACT_LIMITS.email);
+    const message = clipField(messageEl.value, CONTACT_LIMITS.message);
 
-    submitBtn.disabled = true;
+    nameEl.value = name;
+    emailEl.value = email;
+    messageEl.value = message;
+
+    if (!name || !email || !message) {
+      alert('Please fill in your name, email, and project details.');
+      sending = false;
+      submitBtn.disabled = false;
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Enter a valid email address.');
+      sending = false;
+      submitBtn.disabled = false;
+      return;
+    }
+
     submitBtn.innerText = 'Sending...';
 
     try {
@@ -395,14 +469,14 @@ function initContactForm() {
         alert('Enquiry sent. We reply within two working days.');
         form.reset();
       } else {
-        throw new Error('Server returned status: ' + response.status);
+        throw new Error('submit-failed');
       }
-    } catch (error) {
-      console.error('Submission error:', error);
+    } catch (_) {
       alert(
-        'The enquiry did not send.\n\nAn ad-blocker or browser shield can block this request. Disable it for this site and try again, or email info@baltejinfra.com.'
+        `The enquiry did not send.\n\nAn ad-blocker or browser shield can block this request. Disable it for this site and try again, or email ${SITE_CONTACT_EMAIL}.`
       );
     } finally {
+      sending = false;
       submitBtn.disabled = false;
       submitBtn.innerText = originalBtnText;
     }

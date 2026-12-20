@@ -43,23 +43,23 @@
           <form id="job-application-form" class="apply-form" novalidate>
             <div class="apply-field">
               <label for="apply-name">Full name</label>
-              <input id="apply-name" name="name" type="text" autocomplete="name" required placeholder="Your full name" />
+              <input id="apply-name" name="name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name" />
             </div>
 
             <div class="apply-row">
               <div class="apply-field">
                 <label for="apply-email">Email</label>
-                <input id="apply-email" name="email" type="email" autocomplete="email" required placeholder="you@email.com" inputmode="email" />
+                <input id="apply-email" name="email" type="email" autocomplete="email" required maxlength="160" placeholder="you@email.com" inputmode="email" />
               </div>
               <div class="apply-field">
                 <label for="apply-phone">Phone</label>
-                <input id="apply-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 …" inputmode="tel" />
+                <input id="apply-phone" name="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="+91 …" inputmode="tel" />
               </div>
             </div>
 
             <div class="apply-field">
               <label for="apply-location">City <span class="optional">(optional)</span></label>
-              <input id="apply-location" name="location" type="text" autocomplete="address-level2" placeholder="e.g. Panchkula" />
+              <input id="apply-location" name="location" type="text" autocomplete="address-level2" maxlength="120" placeholder="e.g. Panchkula" />
             </div>
 
             <div class="apply-field">
@@ -74,7 +74,7 @@
                 />
                 <div class="resume-dropzone-idle" id="resume-idle">
                   <p class="resume-drop-title">Upload resume</p>
-                  <p id="resume-help" class="resume-help">PDF or Word · max 5 MB</p>
+                  <p id="resume-help" class="resume-help">PDF or Word · max 4 MB</p>
                 </div>
                 <div class="resume-dropzone-file" id="resume-file" hidden>
                   <div class="resume-file-icon" aria-hidden="true">PDF</div>
@@ -85,21 +85,35 @@
                   <button type="button" class="resume-remove" id="resume-remove">Change</button>
                 </div>
               </div>
-              <p class="field-error" id="resume-error" hidden>Please upload a resume (PDF or Word, max 5 MB).</p>
+              <p class="field-error" id="resume-error" hidden>Please upload a resume (PDF or Word, max 4 MB).</p>
             </div>
 
             <div class="apply-field">
               <label for="apply-cover">Message <span class="optional">(optional)</span></label>
-              <textarea id="apply-cover" name="cover" rows="3" placeholder="Short note for the hiring team"></textarea>
+              <textarea id="apply-cover" name="cover" rows="3" maxlength="2000" placeholder="Short note for the hiring team"></textarea>
+            </div>
+
+            <div class="apply-honeypot" aria-hidden="true">
+              <label for="apply-company-website">Company website</label>
+              <input
+                id="apply-company-website"
+                name="company_website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
             </div>
 
             <input type="hidden" id="apply-role" name="role" value="" />
+            <input type="hidden" id="apply-job-id" name="jobId" value="" />
             <input type="hidden" id="apply-linkedin" name="linkedin" value="" />
 
             <label class="apply-consent">
-              <input type="checkbox" id="apply-consent" required />
+              <input type="checkbox" id="apply-consent" name="consent" required />
               <span>I agree to be contacted about this role.</span>
             </label>
+
+            <p class="field-error" id="apply-form-error" hidden></p>
 
             <div class="apply-actions">
               <button type="submit" class="btn-primary apply-submit" id="apply-submit">Submit application</button>
@@ -113,6 +127,15 @@
           <div class="apply-success-actions">
             <a href="careers.html#openings" class="btn-primary">View other roles</a>
             <a href="index.html" class="apply-text-link">Home</a>
+          </div>
+        </div>
+
+        <div id="apply-unavailable" class="apply-success" hidden>
+          <h2>This role is not open</h2>
+          <p id="apply-unavailable-copy"></p>
+          <div class="apply-success-actions">
+            <a href="careers.html#openings" class="btn-primary">View open roles</a>
+            <a href="mailto:balltejinfra@gmail.com" class="apply-text-link">Email hiring</a>
           </div>
         </div>
       </section>

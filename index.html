@@ -93,7 +93,7 @@
         <div class="stat-label">States and UTs</div>
       </div>
       <a href="careers.html" class="stat-item stat-link">
-        <div class="stat-number" data-target="6">0</div>
+        <div class="stat-number" data-stat="open-roles" data-target="6">0</div>
         <div class="stat-label">Open roles</div>
       </a>
     </div>
@@ -108,7 +108,7 @@
         <p>Field role on live NH packages · Panchkula / project sites · Full-time</p>
       </div>
       <div class="hiring-actions">
-        <a href="apply.html?role=Site%20Engineer%20%E2%80%94%20Highways" class="btn-primary">Apply now</a>
+        <a href="apply.html?job=site-engineer" class="btn-primary" id="hiring-apply">Apply now</a>
         <a href="careers.html#openings" class="hiring-link">All openings →</a>
       </div>
     </div>
@@ -306,9 +306,9 @@
             <span class="contact-label">Phone</span>
             <span class="contact-value">01724331410 · +91 98169 61415</span>
           </div>
-          <a href="mailto:info@baltejinfra.com" class="contact-row">
+          <a href="mailto:balltejinfra@gmail.com" class="contact-row">
             <span class="contact-label">Email</span>
-            <span class="contact-value">info@baltejinfra.com</span>
+            <span class="contact-value">balltejinfra@gmail.com</span>
           </a>
           <a href="dossier.html" class="contact-row">
             <span class="contact-label">Capability overview</span>
@@ -321,15 +321,15 @@
         <form class="contact-form" id="inquiry-form">
           <h3 class="form-title">Send project details</h3>
           <div class="form-group">
-            <input type="text" id="name" placeholder=" " required />
+            <input type="text" id="name" placeholder=" " required maxlength="120" autocomplete="name" />
             <label for="name">Full name</label>
           </div>
           <div class="form-group">
-            <input type="email" id="email" placeholder=" " required />
+            <input type="email" id="email" placeholder=" " required maxlength="160" autocomplete="email" inputmode="email" />
             <label for="email">Email address</label>
           </div>
           <div class="form-group">
-            <textarea id="message" rows="4" placeholder=" " required></textarea>
+            <textarea id="message" rows="4" placeholder=" " required maxlength="2000"></textarea>
             <label for="message">Scope, location, and timeline</label>
           </div>
           <button type="submit" class="btn-primary w-100">Send enquiry</button>
