@@ -1,34 +1,46 @@
 document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initStatsCounter();
-  initScrollAnimations();
   initA11yHub();
   loadPortfolioData();
   loadOpenRoles();
   initContactForm();
   initCarousel();
-  initTilt();
 });
+
+function prefersReducedMotion() {
+  return (
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    document.body.getAttribute('data-reduced-motion') === 'true'
+  );
+}
 
 // --- 1. Sticky Navbar ---
 function initNavbar() {
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-  });
+  if (navbar) {
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 12);
+    });
+  }
 
   const mobileToggle = document.querySelector('.mobile-toggle');
   const navLinks = document.querySelector('.nav-links');
   if (mobileToggle && navLinks) {
+    const setOpen = (open) => {
+      navLinks.classList.toggle('open', open);
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
     mobileToggle.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+      setOpen(!navLinks.classList.contains('open'));
     });
     navLinks.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
+      link.addEventListener('click', () => setOpen(false));
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setOpen(false);
     });
   }
 }
@@ -36,88 +48,44 @@ function initNavbar() {
 // --- 2. Stats Counter ---
 function initStatsCounter() {
   const counters = document.querySelectorAll('.stat-number');
-  const speed = 200;
+  if (!counters.length) return;
 
+  const showFinal = (counter) => {
+    counter.textContent = counter.getAttribute('data-target');
+    counter.dataset.counted = 'done';
+  };
+
+  if (prefersReducedMotion()) {
+    counters.forEach(showFinal);
+    return;
+  }
+
+  const speed = 200;
   const animateCounters = (entries, observer) => {
     entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        const counter = entry.target;
+      if (!entry.isIntersecting) return;
+      const counter = entry.target;
+      const target = +counter.getAttribute('data-target');
+      counter.textContent = '0';
 
-        const updateCount = () => {
-          const target = +counter.getAttribute('data-target');
-          const count = +counter.innerText;
-          const inc = target / speed;
+      const updateCount = () => {
+        const count = +counter.textContent;
+        const inc = target / speed;
+        if (count < target) {
+          counter.textContent = String(Math.ceil(count + inc));
+          setTimeout(updateCount, 15);
+        } else {
+          showFinal(counter);
+        }
+      };
 
-          if (count < target) {
-            counter.innerText = Math.ceil(count + inc);
-            setTimeout(updateCount, 15);
-          } else {
-            counter.innerText = target;
-            counter.dataset.counted = 'done';
-          }
-        };
-
-        updateCount();
-        observer.unobserve(counter);
-      }
+      updateCount();
+      observer.unobserve(counter);
     });
   };
 
   const observer = new IntersectionObserver(animateCounters, { threshold: 0.5 });
   counters.forEach((counter) => observer.observe(counter));
-}
-
-// --- 3. Scroll Animations ---
-function initScrollAnimations() {
-  const elements = document.querySelectorAll('.slide-up');
-  const observer1 = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1 }
-  );
-  elements.forEach((el) => observer1.observe(el));
-
-  const staggerObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('reveal');
-          const children = entry.target.querySelectorAll('.stagger-item');
-          children.forEach((child, i) => {
-            setTimeout(() => child.classList.add('reveal'), i * 120 + 80);
-          });
-          staggerObserver.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-  );
-
-  document.querySelectorAll('.stagger-container').forEach((el) => staggerObserver.observe(el));
-}
-
-// --- 4. Light 3D tilt on service cards ---
-function initTilt() {
-  if (window.matchMedia('(pointer: coarse)').matches) return;
-
-  document.querySelectorAll('[data-tilt]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      if (document.body.getAttribute('data-reduced-motion') === 'true') return;
-      const rect = el.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      el.style.transform = `perspective(800px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg) translateY(-4px)`;
-    });
-    el.addEventListener('pointerleave', () => {
-      el.style.transform = '';
-    });
-  });
 }
 
 // --- 5. Portfolio ---
@@ -300,7 +268,7 @@ function renderProjects(projects) {
     const cross = CAREERS_CROSSLINKS[String(p.id)] || null;
     if (cross) card.classList.add('has-careers-link');
     const crossHtml = cross
-      ? `<a class="project-careers-link" href="${cross.href}">${cross.label} →</a>`
+      ? `<a class="project-careers-link" href="${cross.href}">${cross.label}</a>`
       : '';
 
     const category = p.tags && p.tags[0] ? p.tags[0] : 'Project';
@@ -324,13 +292,18 @@ function renderProjects(projects) {
 }
 
 function initFilters() {
-  const buttons = document.querySelectorAll('.filter-btn');
+  const buttons = document.querySelectorAll('#portfolio-filters .filter-btn');
   buttons.forEach((btn) => {
-    btn.addEventListener('click', (e) => {
-      buttons.forEach((b) => b.classList.remove('active'));
-      e.target.classList.add('active');
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+    btn.addEventListener('click', () => {
+      buttons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
-      const filter = e.target.getAttribute('data-filter');
+      const filter = btn.getAttribute('data-filter');
 
       if (filter === 'all') {
         renderProjects(allProjects.filter((p) => getProjectNumericValue(p) >= 10000000));
@@ -409,21 +382,32 @@ function initContactForm() {
   const originalBtnText = submitBtn.innerText;
   let sending = false;
 
+  const statusEl = document.getElementById('inquiry-status');
+  const formErrorEl = document.getElementById('inquiry-error');
+
+  const setFieldError = (id, message) => {
+    const field = document.getElementById(id);
+    const error = document.getElementById(`${id}-error`);
+    if (!field || !error) return;
+    if (message) {
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', `${id}-error`);
+      error.hidden = false;
+      error.textContent = message;
+    } else {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      error.hidden = true;
+      error.textContent = '';
+    }
+  };
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (sending) return;
-    sending = true;
-    submitBtn.disabled = true;
 
     const webhookUrl =
       'https://script.google.com/macros/s/AKfycbxasFvbeiPO7q1D54C5B_WnltgAw3xVAcORYMP3Y5m3FcOA7-S226jBG05absMsjrzJOQ/exec';
-
-    if (!webhookUrl || !webhookUrl.startsWith('https://script.google.com/')) {
-      alert(`This form is not configured. Email ${SITE_CONTACT_EMAIL} instead.`);
-      sending = false;
-      submitBtn.disabled = false;
-      return;
-    }
 
     const nameEl = document.getElementById('name');
     const emailEl = document.getElementById('email');
@@ -436,20 +420,44 @@ function initContactForm() {
     emailEl.value = email;
     messageEl.value = message;
 
-    if (!name || !email || !message) {
-      alert('Please fill in your name, email, and project details.');
-      sending = false;
-      submitBtn.disabled = false;
+    setFieldError('name', name ? '' : 'Enter your full name.');
+    setFieldError('email', email ? '' : 'Enter your email address.');
+    setFieldError('message', message ? '' : 'Describe the scope, location, and timeline.');
+    if (formErrorEl) {
+      formErrorEl.hidden = true;
+      formErrorEl.textContent = '';
+    }
+    if (statusEl) statusEl.textContent = '';
+
+    if (!name) {
+      nameEl.focus();
+      return;
+    }
+    if (!email) {
+      emailEl.focus();
       return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      alert('Enter a valid email address.');
-      sending = false;
-      submitBtn.disabled = false;
+      setFieldError('email', 'Enter a valid email address.');
+      emailEl.focus();
+      return;
+    }
+    if (!message) {
+      messageEl.focus();
       return;
     }
 
-    submitBtn.innerText = 'Sending...';
+    if (!webhookUrl || !webhookUrl.startsWith('https://script.google.com/')) {
+      if (formErrorEl) {
+        formErrorEl.hidden = false;
+        formErrorEl.textContent = `This form is not configured. Email ${SITE_CONTACT_EMAIL} instead.`;
+      }
+      return;
+    }
+
+    sending = true;
+    submitBtn.disabled = true;
+    submitBtn.innerText = 'Sending enquiry';
 
     try {
       const formDataObj = {
@@ -466,15 +474,16 @@ function initContactForm() {
       });
 
       if (response.ok) {
-        alert('Enquiry sent. We reply within two working days.');
         form.reset();
+        if (statusEl) statusEl.textContent = 'Enquiry sent. We reply within two working days.';
       } else {
         throw new Error('submit-failed');
       }
     } catch (_) {
-      alert(
-        `The enquiry did not send.\n\nAn ad-blocker or browser shield can block this request. Disable it for this site and try again, or email ${SITE_CONTACT_EMAIL}.`
-      );
+      if (formErrorEl) {
+        formErrorEl.hidden = false;
+        formErrorEl.textContent = `The enquiry did not send. An ad-blocker can block this request. Try again, or email ${SITE_CONTACT_EMAIL}.`;
+      }
     } finally {
       sending = false;
       submitBtn.disabled = false;
@@ -493,31 +502,13 @@ function initCarousel() {
 
   const scrollAmount = 250;
 
+  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
+
   prevBtn.addEventListener('click', () => {
-    track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+    track.scrollBy({ left: -scrollAmount, behavior });
   });
 
   nextBtn.addEventListener('click', () => {
-    track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-  });
-
-  let autoScroll = setInterval(() => {
-    if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
-      track.scrollTo({ left: 0, behavior: 'smooth' });
-    } else {
-      track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-    }
-  }, 4000);
-
-  const wrapper = document.querySelector('.carousel-wrapper');
-  wrapper.addEventListener('mouseenter', () => clearInterval(autoScroll));
-  wrapper.addEventListener('mouseleave', () => {
-    autoScroll = setInterval(() => {
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 10) {
-        track.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-      }
-    }, 4000);
+    track.scrollBy({ left: scrollAmount, behavior });
   });
 }

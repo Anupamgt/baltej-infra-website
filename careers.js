@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', async () => {
           <p>${escapeHtml(job.summary)}</p>
           <ul>${job.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
           <a class="btn-primary careers-apply-link" href="${applyHref(job)}">Apply for this role</a>
-          <a class="careers-portfolio-link" href="index.html#portfolio">See the packages this role supports →</a>
+          <a class="careers-portfolio-link" href="index.html#portfolio">See the packages this role supports</a>
         </div>
       `;
 

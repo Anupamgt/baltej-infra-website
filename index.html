@@ -3,35 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="M/s Baltej Infra LLP - turnkey contractor for highway construction, power civil works, and structural engineering. Works with NHAI, SJVN, NHLML, and EPC contractors." />
-  <title>M/s Baltej Infra LLP | Highways & Power Civil Works</title>
+  <meta name="description" content="M/s Baltej Infra LLP is a turnkey contractor for highway construction, power civil works, and structural engineering. Offices in Jaipur and Panchkula." />
+  <title>M/s Baltej Infra LLP | Highways and Power Civil Works</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body data-theme="standard">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Accessibility Hub -->
-  <aside id="a11y-hub" class="a11y-panel" aria-label="Accessibility Controls">
+  <aside id="a11y-hub" class="a11y-panel" aria-label="Accessibility controls">
     <button id="a11y-toggle" class="a11y-btn" aria-expanded="false" aria-controls="a11y-menu">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
       <span class="sr-only">Accessibility</span>
     </button>
     <div id="a11y-menu" class="a11y-content">
-      <h3>Accessibility Hub</h3>
+      <h3>Accessibility</h3>
       <div class="a11y-control">
-        <span>Font Size</span>
-        <button id="btn-font-dec" aria-label="Decrease Font Size">A-</button>
-        <button id="btn-font-inc" aria-label="Increase Font Size">A+</button>
+        <span>Font size</span>
+        <button id="btn-font-dec" aria-label="Decrease font size">A-</button>
+        <button id="btn-font-inc" aria-label="Increase font size">A+</button>
       </div>
       <div class="a11y-control">
-        <label for="toggle-contrast">High Contrast</label>
+        <label for="toggle-contrast">High contrast</label>
         <input type="checkbox" id="toggle-contrast" />
       </div>
       <div class="a11y-control">
-        <label for="toggle-motion">Reduce Motion</label>
+        <label for="toggle-motion">Reduce motion</label>
         <input type="checkbox" id="toggle-motion" />
       </div>
     </div>
@@ -39,11 +39,14 @@
 
   <header class="main-header" id="navbar">
     <div class="container nav-container">
-      <a href="#home" class="brand" aria-label="Baltej Infra LLP Home">
-        <span class="brand-mark">BALTEJ</span>
-        <span class="brand-sub">INFRA LLP</span>
+      <a href="#home" class="brand" aria-label="Baltej Infra LLP home">
+        <span class="brand-mark">Baltej Infra</span>
+        <span class="brand-sub">LLP</span>
       </a>
-      <nav class="nav-links">
+      <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="site-nav">
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
@@ -52,310 +55,352 @@
         <a href="dossier.html">Dossier</a>
         <a href="#contact" class="btn-primary nav-cta">Contact</a>
       </nav>
-      <button class="mobile-toggle" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <!-- Hero: brand + 3D full-bleed scene -->
-  <section id="home" class="hero">
-    <canvas id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="hero-grain" aria-hidden="true"></div>
-    <div class="hero-content">
-      <p class="hero-brand reveal-hero">BALTEJ INFRA</p>
-      <h1 class="reveal-hero delay-1">Infrastructure built with precision.</h1>
-      <p class="hero-lead reveal-hero delay-2">Turnkey contracting, highway construction, and civil engineering across India.</p>
-      <div class="hero-actions reveal-hero delay-3">
-        <a href="#portfolio" class="btn-primary">Explore Projects</a>
-        <a href="dossier.html" class="btn-ghost">View Dossier</a>
-      </div>
-    </div>
-    <div class="hero-scroll" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <!-- Delivery record -->
-  <section class="stats-section" aria-label="Delivery record">
-    <div class="container stats-rail">
-      <a href="#portfolio" class="stat-item stat-link">
-        <div class="stat-number" data-stat="projects" data-target="21">0</div>
-        <div class="stat-label">Projects listed</div>
-      </a>
-      <div class="stat-item">
-        <div class="stat-number" data-stat="in-progress" data-target="5">0</div>
-        <div class="stat-label">Packages in progress</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-number" data-target="7">0</div>
-        <div class="stat-label">States and UTs</div>
-      </div>
-      <a href="careers.html" class="stat-item stat-link">
-        <div class="stat-number" data-stat="open-roles" data-target="6">0</div>
-        <div class="stat-label">Open roles</div>
-      </a>
-    </div>
-  </section>
-
-  <!-- Hiring strip -->
-  <section class="hiring-strip" aria-label="Featured opening">
-    <div class="container hiring-strip-inner">
-      <div class="hiring-copy">
-        <p class="hiring-kicker">We’re hiring</p>
-        <h2>Site Engineer — Highways</h2>
-        <p>Field role on live NH packages · Panchkula / project sites · Full-time</p>
-      </div>
-      <div class="hiring-actions">
-        <a href="apply.html?job=site-engineer" class="btn-primary" id="hiring-apply">Apply now</a>
-        <a href="careers.html#openings" class="hiring-link">All openings →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- About -->
-  <section id="about" class="about-section section-pad">
-    <div class="container about-layout">
-      <div class="about-intro slide-up">
-        <p class="eyebrow">About</p>
-        <h2 class="section-title">Turnkey contracting from design to handover</h2>
-        <p class="about-copy">M/s Baltej Infra LLP is a turnkey contractor. One contract covers design, procurement, construction, and handover.</p>
-        <p class="about-copy">Offices in Jaipur and Panchkula. Site teams work across six states and one union territory, including mountain terrain in Himachal Pradesh.</p>
-      </div>
-      <dl class="about-facts stagger-container">
-        <div class="about-fact stagger-item">
-          <dt>Public sector clients</dt>
-          <dd>NHAI, SJVN, NHLML, AAI, East Central Railway</dd>
+  <main id="main">
+    <section id="home" class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Turnkey contractor · Jaipur and Panchkula</p>
+          <h1>Highway and power civil work, from design to handover.</h1>
+          <p class="hero-lead">M/s Baltej Infra LLP builds and repairs national highways, hydro-power civil packages, and structural works for public agencies and EPC contractors.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">Send project details</a>
+            <a href="#portfolio" class="btn-ghost">See listed projects</a>
+          </div>
+          <p class="hero-note">We reply to project enquiries within two working days.</p>
         </div>
-        <div class="about-fact stagger-item">
-          <dt>EPC contractors</dt>
-          <dd>G R Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures, Ganeshgarhia Construction</dd>
+
+        <figure class="site-board">
+          <svg viewBox="0 0 560 420" role="img" aria-labelledby="board-title board-desc">
+            <title id="board-title">Site drawing of highway and power corridors</title>
+            <desc id="board-desc">A light drawing sheet showing pavement layers, a highway alignment, and named corridors worked by Baltej Infra.</desc>
+            <rect width="560" height="420" fill="#eef3ee"/>
+            <g stroke="#c5d0c8" stroke-width="1">
+              <path d="M0 40 H560 M0 80 H560 M0 120 H560 M0 160 H560 M0 200 H560 M0 240 H560 M0 280 H560 M0 320 H560 M0 360 H560"/>
+              <path d="M40 0 V420 M80 0 V420 M120 0 V420 M160 0 V420 M200 0 V420 M240 0 V420 M280 0 V420 M320 0 V420 M360 0 V420 M400 0 V420 M440 0 V420 M480 0 V420 M520 0 V420"/>
+            </g>
+            <rect x="18" y="18" width="524" height="384" fill="none" stroke="#1e2a24" stroke-width="1.5"/>
+            <text x="32" y="46" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="13" font-weight="700">BALTEJ INFRA · SITE BOARD</text>
+            <text x="32" y="66" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="12">Drawing 2D-01 · Corridors on record</text>
+
+            <path d="M48 250 C 120 210, 170 290, 240 240 S 360 180, 430 220 S 500 270, 530 230" fill="none" stroke="#1d4e89" stroke-width="8" stroke-linecap="round"/>
+            <path d="M48 250 C 120 210, 170 290, 240 240 S 360 180, 430 220 S 500 270, 530 230" fill="none" stroke="#f3f6f2" stroke-width="2" stroke-dasharray="10 8"/>
+            <circle cx="120" cy="232" r="5" fill="#c2410c"/>
+            <circle cx="240" cy="240" r="5" fill="#c2410c"/>
+            <circle cx="360" cy="198" r="5" fill="#c2410c"/>
+            <circle cx="470" cy="236" r="5" fill="#c2410c"/>
+            <text x="108" y="218" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="11">NH-88</text>
+            <text x="228" y="226" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="11">NH-5</text>
+            <text x="348" y="184" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="11">NH-44</text>
+            <text x="456" y="222" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="11">NH-3</text>
+
+            <g transform="translate(36 300)">
+              <text x="0" y="0" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">Pavement section</text>
+              <rect x="0" y="12" width="220" height="14" fill="#3f5348"/>
+              <rect x="0" y="26" width="220" height="16" fill="#6b7f72"/>
+              <rect x="0" y="42" width="220" height="18" fill="#c5d0c8"/>
+              <rect x="0" y="60" width="220" height="20" fill="#e4ede6" stroke="#c5d0c8"/>
+              <text x="228" y="24" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">Bituminous course</text>
+              <text x="228" y="40" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">Dense graded base</text>
+              <text x="228" y="56" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">Granular sub-base</text>
+              <text x="228" y="74" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">Prepared subgrade</text>
+            </g>
+
+            <g transform="translate(36 96)">
+              <rect x="0" y="0" width="150" height="78" fill="#ffffff" stroke="#c5d0c8"/>
+              <text x="10" y="20" fill="#1e2a24" font-family="Source Sans 3, sans-serif" font-size="12" font-weight="700">Power civil</text>
+              <text x="10" y="40" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">Nathpa Jhakri</text>
+              <text x="10" y="56" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">Sunni Dam</text>
+              <text x="10" y="72" fill="#3f5348" font-family="Source Sans 3, sans-serif" font-size="11">SJVN packages</text>
+            </g>
+          </svg>
+          <figcaption>Corridors and civil packages currently listed on this site. This is a drawing, not a live map.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="stats-section" aria-label="Delivery record">
+      <div class="container stats-rail">
+        <a href="#portfolio" class="stat-item stat-link">
+          <div class="stat-number" data-stat="projects" data-target="21">21</div>
+          <div class="stat-label">Projects listed</div>
+        </a>
+        <div class="stat-item">
+          <div class="stat-number" data-stat="in-progress" data-target="5">5</div>
+          <div class="stat-label">Packages in progress</div>
         </div>
-        <div class="about-fact stagger-item">
-          <dt>Corridors worked on</dt>
-          <dd>NH-3, NH-4, NH-5, NH-21A, NH-44, NH-88, NH-130, NH-154</dd>
+        <div class="stat-item">
+          <div class="stat-number" data-target="7">7</div>
+          <div class="stat-label">States and UTs</div>
         </div>
-        <div class="about-fact stagger-item">
-          <dt>Power sites worked on</dt>
-          <dd>Nathpa Jhakri hydro station and Sunni Dam project, both SJVN</dd>
+        <a href="careers.html" class="stat-item stat-link">
+          <div class="stat-number" data-stat="open-roles" data-target="6">6</div>
+          <div class="stat-label">Open roles</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="hiring-strip" aria-label="Featured opening">
+      <div class="container hiring-strip-inner">
+        <div class="hiring-copy">
+          <p class="hiring-kicker">Open role</p>
+          <h2>Site Engineer — Highways</h2>
+          <p>Field role on live NH packages · Panchkula / project sites · Full-time</p>
         </div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- Services -->
-  <section id="services" class="services-section section-pad">
-    <div class="container">
-      <div class="section-header slide-up">
-        <p class="eyebrow">Services</p>
-        <h2 class="section-title">What we deliver</h2>
-        <p class="section-lead">Each service runs as a standalone contract or as a package under a larger EPC contractor.</p>
-      </div>
-
-      <div class="services-grid stagger-container">
-        <article class="service-card stagger-item" data-tilt>
-          <span class="cap-index">01</span>
-          <h3>Highway construction</h3>
-          <p>Carriageway works on national and state highways: earthwork, granular sub-base, bituminous layers, and pavement quality concrete. Also crash barriers, fencing, drainage, black-spot rectification, and restoration after floods and landslides.</p>
-          <dl class="service-meta">
-            <div><dt>Used by</dt><dd>NHAI, NHLML, G R Infraprojects, MVD Cementation</dd></div>
-            <div><dt>Standards</dt><dd>MoRTH specifications, IRC codes</dd></div>
-          </dl>
-        </article>
-
-        <article class="service-card stagger-item" data-tilt>
-          <span class="cap-index">02</span>
-          <h3>Power civil works</h3>
-          <p>Civil packages for hydro-power stations and transmission networks. Scope covers access roads, transformer and reactor foundations, firewalls, control buildings, and slope protection.</p>
-          <dl class="service-meta">
-            <div><dt>Used by</dt><dd>SJVN, G R Infraprojects</dd></div>
-            <div><dt>Sites</dt><dd>Nathpa Jhakri hydro station, Sunni Dam project</dd></div>
-          </dl>
-        </article>
-
-        <article class="service-card stagger-item" data-tilt>
-          <span class="cap-index">03</span>
-          <h3>Structural and geotechnical engineering</h3>
-          <p>In-house design and detailing for retaining walls, slope protection, culverts, and highway structures. We review soil data and size foundations for plant and substation works.</p>
-          <dl class="service-meta">
-            <div><dt>Used for</dt><dd>Mountain roads, bridge approaches, plant foundations</dd></div>
-            <div><dt>Standards</dt><dd>IS codes, IRC codes</dd></div>
-          </dl>
-        </article>
-
-        <article class="service-card stagger-item" data-tilt>
-          <span class="cap-index">04</span>
-          <h3>Civil works subcontracting</h3>
-          <p>Package execution under larger EPC contractors. We supply crews, plant, and quality records, and we bill in the client measurement format.</p>
-          <dl class="service-meta">
-            <div><dt>Used by</dt><dd>G R Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures</dd></div>
-            <div><dt>Includes</dt><dd>Measurement books, RA bills, quality documentation</dd></div>
-          </dl>
-        </article>
-
-        <article class="service-card stagger-item" data-tilt>
-          <span class="cap-index">05</span>
-          <h3>MEP estimation and coordination</h3>
-          <p>Estimation and drawing coordination for mechanical, electrical, and plumbing scope. Covers quantity take-off, vendor comparison, and interface checks against civil work.</p>
-          <dl class="service-meta">
-            <div><dt>Used for</dt><dd>Buildings, plant and substation packages</dd></div>
-            <div><dt>Stage</dt><dd>Tender estimation through construction</dd></div>
-          </dl>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Portfolio -->
-  <section id="portfolio" class="portfolio-section section-pad">
-    <div class="container">
-      <div class="section-header slide-up portfolio-header-row">
-        <div>
-          <p class="eyebrow">Projects</p>
-          <h2 class="section-title">Highway and civil packages</h2>
-          <p class="section-lead">Work for public agencies and EPC contractors. Figures are awarded contract values.</p>
+        <div class="hiring-actions">
+          <a href="apply.html?job=site-engineer" class="btn-primary" id="hiring-apply">Apply for this role</a>
+          <a href="careers.html#openings" class="hiring-link">See all openings</a>
         </div>
-        <p class="portfolio-count" id="portfolio-count" aria-live="polite">—</p>
       </div>
+    </section>
 
-      <div class="filter-controls filter-controls-sticky" id="portfolio-filters">
-        <button class="filter-btn active" data-filter="all">All projects</button>
-        <button class="filter-btn" data-filter="Highways & Patch Work">Highways</button>
-        <button class="filter-btn" data-filter="General Civil Works">Civil works</button>
+    <section id="about" class="about-section section-pad">
+      <div class="container about-layout">
+        <div class="about-intro">
+          <p class="eyebrow">About</p>
+          <h2 class="section-title">One contract covers design, procurement, construction, and handover</h2>
+          <p class="about-copy">M/s Baltej Infra LLP is a turnkey contractor. Offices sit in Jaipur and Panchkula. Site teams work across six states and one union territory, including mountain terrain in Himachal Pradesh.</p>
+        </div>
+        <dl class="about-facts">
+          <div class="about-fact">
+            <dt>Public sector clients</dt>
+            <dd>NHAI, SJVN, NHLML, AAI, East Central Railway</dd>
+          </div>
+          <div class="about-fact">
+            <dt>EPC contractors</dt>
+            <dd>G R Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures, Ganeshgarhia Construction</dd>
+          </div>
+          <div class="about-fact">
+            <dt>Corridors worked on</dt>
+            <dd>NH-3, NH-4, NH-5, NH-21A, NH-44, NH-88, NH-130, NH-154</dd>
+          </div>
+          <div class="about-fact">
+            <dt>Power sites worked on</dt>
+            <dd>Nathpa Jhakri hydro station and Sunni Dam project, both SJVN</dd>
+          </div>
+        </dl>
       </div>
+    </section>
 
-      <div class="projects-grid" id="projects-container">
-        <div class="loader">Loading projects</div>
+    <section id="services" class="services-section section-pad">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Services</p>
+          <h2 class="section-title">What we deliver</h2>
+          <p class="section-lead">Each service runs as a standalone contract or as a package under a larger EPC contractor.</p>
+        </div>
+
+        <div class="services-list">
+          <article class="service-card">
+            <span class="cap-index">01</span>
+            <div>
+              <h3>Highway construction</h3>
+              <p>Carriageway works on national and state highways: earthwork, granular sub-base, bituminous layers, and pavement quality concrete. Also crash barriers, fencing, drainage, black-spot rectification, and restoration after floods and landslides.</p>
+              <dl class="service-meta">
+                <div><dt>Used by</dt><dd>NHAI, NHLML, G R Infraprojects, MVD Cementation</dd></div>
+                <div><dt>Standards</dt><dd>MoRTH specifications, IRC codes</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="cap-index">02</span>
+            <div>
+              <h3>Power civil works</h3>
+              <p>Civil packages for hydro-power stations and transmission networks. Scope covers access roads, transformer and reactor foundations, firewalls, control buildings, and slope protection.</p>
+              <dl class="service-meta">
+                <div><dt>Used by</dt><dd>SJVN, G R Infraprojects</dd></div>
+                <div><dt>Sites</dt><dd>Nathpa Jhakri hydro station, Sunni Dam project</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="cap-index">03</span>
+            <div>
+              <h3>Structural and geotechnical engineering</h3>
+              <p>In-house design and detailing for retaining walls, slope protection, culverts, and highway structures. We review soil data and size foundations for plant and substation works.</p>
+              <dl class="service-meta">
+                <div><dt>Used for</dt><dd>Mountain roads, bridge approaches, plant foundations</dd></div>
+                <div><dt>Standards</dt><dd>IS codes, IRC codes</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="cap-index">04</span>
+            <div>
+              <h3>Civil works subcontracting</h3>
+              <p>Package execution under larger EPC contractors. We supply crews, plant, and quality records, and we bill in the client measurement format.</p>
+              <dl class="service-meta">
+                <div><dt>Used by</dt><dd>G R Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures</dd></div>
+                <div><dt>Includes</dt><dd>Measurement books, RA bills, quality documentation</dd></div>
+              </dl>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="cap-index">05</span>
+            <div>
+              <h3>MEP estimation and coordination</h3>
+              <p>Estimation and drawing coordination for mechanical, electrical, and plumbing scope. Covers quantity take-off, vendor comparison, and interface checks against civil work.</p>
+              <dl class="service-meta">
+                <div><dt>Used for</dt><dd>Buildings, plant and substation packages</dd></div>
+                <div><dt>Stage</dt><dd>Tender estimation through construction</dd></div>
+              </dl>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Clients -->
-  <section id="clients" class="major-clients section-pad">
-    <div class="container">
-      <div class="section-header center slide-up">
-        <p class="eyebrow">Clients</p>
-        <h2 class="section-title">Who we work with</h2>
+    <section id="portfolio" class="portfolio-section section-pad">
+      <div class="container">
+        <div class="section-header portfolio-header-row">
+          <div>
+            <p class="eyebrow">Projects</p>
+            <h2 class="section-title">Highway and civil packages</h2>
+            <p class="section-lead">Work for public agencies and EPC contractors. Figures are awarded contract values. The default list shows packages of Rs. 1 crore and above.</p>
+          </div>
+          <p class="portfolio-count" id="portfolio-count" aria-live="polite">Loading projects</p>
+        </div>
+
+        <div class="filter-controls filter-controls-sticky" id="portfolio-filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" type="button" data-filter="all">All projects</button>
+          <button class="filter-btn" type="button" data-filter="Highways & Patch Work">Highways</button>
+          <button class="filter-btn" type="button" data-filter="General Civil Works">Civil works</button>
+        </div>
+
+        <div class="projects-grid" id="projects-container">
+          <div class="loader">Loading projects</div>
+        </div>
       </div>
+    </section>
 
-      <div class="carousel-wrapper">
-        <button class="carousel-nav prev" id="client-prev" aria-label="Previous clients">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-        </button>
+    <section id="clients" class="major-clients section-pad">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Clients</p>
+          <h2 class="section-title">Who we work with</h2>
+          <p class="section-lead">Use the arrows to move through client marks. The list does not move on its own.</p>
+        </div>
 
-        <div class="carousel-track-container" id="client-track">
-          <div class="carousel-track">
-            <div class="client-card" title="National Highways Authority of India">
-              <img src="images/logo-nhai.png" alt="NHAI Logo" class="client-logo">
+        <div class="carousel-wrapper">
+          <button class="carousel-nav prev" id="client-prev" type="button" aria-label="Previous clients">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+          </button>
+
+          <div class="carousel-track-container" id="client-track" tabindex="0" role="region" aria-label="Client logos">
+            <div class="carousel-track">
+              <div class="client-card" title="National Highways Authority of India">
+                <img src="images/logo-nhai.png" alt="NHAI" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="SJVN Limited">
+                <img src="images/sjvn-logo.png" alt="SJVN" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="GR Infraprojects Limited">
+                <img src="images/logo-gril.png" alt="GR Infraprojects" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="NHIT Eastern Projects">
+                <img src="images/logo-nhit.png" alt="NHIT Eastern Projects" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="Mohan Mutha Infrastructures">
+                <img src="images/logo-mm.png" alt="Mohan Mutha Infrastructures" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="MVD Cementation & Construction">
+                <img src="images/mvd-logo.jpg" alt="MVD Cementation" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="Ganeshgarhia Construction">
+                <img src="images/logo-gc.png" alt="Ganeshgarhia Construction" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="Gurbachan Singh Constructions">
+                <img src="images/logo-gsc.png" alt="Gurbachan Singh Constructions" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="National Highways Logistics Management Limited (NHLML)">
+                <img src="images/logo-nhlml.jpg" alt="NHLML" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="East Central Railway">
+                <img src="images/logo-ecr.jpg" alt="East Central Railway" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
+              <div class="client-card" title="Airports Authority of India">
+                <img src="images/logo-aai.png" alt="Airports Authority of India" class="client-logo" width="130" height="64" loading="lazy">
+              </div>
             </div>
-            <div class="client-card" title="SJVN Limited">
-              <img src="images/sjvn-logo.png" alt="SJVN Logo" class="client-logo">
+          </div>
+
+          <button class="carousel-nav next" id="client-next" type="button" aria-label="Next clients">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact-section section-pad">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Contact</p>
+          <h2 class="section-title">Discuss your project</h2>
+          <p class="contact-subtitle">Send scope, drawings, or tender details. We reply within two working days.</p>
+
+          <div class="contact-cards">
+            <a href="https://maps.google.com/?q=Union+Bank+of+India,+Sector+20,+Panchkula,+Haryana" target="_blank" rel="noopener noreferrer" class="contact-row">
+              <span class="contact-label">Corporate office</span>
+              <span class="contact-value">SCO 297, Second Floor, Above Union Bank of India, Sector-20, Panchkula — 134117</span>
+            </a>
+            <div class="contact-row">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value"><a href="tel:01724331410">01724 331410</a> · <a href="tel:+919816961415">+91 98169 61415</a></span>
             </div>
-            <div class="client-card" title="GR Infraprojects Limited">
-              <img src="images/logo-gril.png" alt="GR Infraprojects Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="NHIT Eastern Projects">
-              <img src="images/logo-nhit.png" alt="NHIT Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="Mohan Mutha Infrastructures">
-              <img src="images/logo-mm.png" alt="Mohan Mutha Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="MVD Cementation & Construction">
-              <img src="images/mvd-logo.jpg" alt="MVD Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="Ganeshgarhia Construction">
-              <img src="images/logo-gc.png" alt="Ganeshgarhia Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="Gurbachan Singh Constructions">
-              <img src="images/logo-gsc.png" alt="Gurbachan Singh Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="National Highways Logistics Management Limited (NHLML)">
-              <img src="images/logo-nhlml.jpg" alt="NHLML Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="East Central Railway">
-              <img src="images/logo-ecr.jpg" alt="East Central Railway Logo" class="client-logo">
-            </div>
-            <div class="client-card" title="Airports Authority of India">
-              <img src="images/logo-aai.png" alt="AAI Logo" class="client-logo">
-            </div>
+            <a href="mailto:balltejinfra@gmail.com" class="contact-row">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">balltejinfra@gmail.com</span>
+            </a>
+            <a href="dossier.html" class="contact-row">
+              <span class="contact-label">Capability overview</span>
+              <span class="contact-value">Company dossier with services, clients, and the project list</span>
+            </a>
           </div>
         </div>
 
-        <button class="carousel-nav next" id="client-next" aria-label="Next clients">
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="contact-section section-pad">
-    <div class="container contact-grid stagger-container">
-      <div class="contact-info stagger-item">
-        <p class="eyebrow light">Contact</p>
-        <h2 class="section-title on-dark">Discuss your project</h2>
-        <p class="contact-subtitle">Send scope, drawings, or tender details. We reply within two working days.</p>
-
-        <div class="contact-cards">
-          <a href="https://maps.google.com/?q=Union+Bank+of+India,+Sector+20,+Panchkula,+Haryana" target="_blank" rel="noopener noreferrer" class="contact-row">
-            <span class="contact-label">Corporate office</span>
-            <span class="contact-value">SCO 297, Second Floor, Above Union Bank of India, Sector-20, Panchkula — 134117</span>
-          </a>
-          <div class="contact-row">
-            <span class="contact-label">Phone</span>
-            <span class="contact-value">01724331410 · +91 98169 61415</span>
-          </div>
-          <a href="mailto:balltejinfra@gmail.com" class="contact-row">
-            <span class="contact-label">Email</span>
-            <span class="contact-value">balltejinfra@gmail.com</span>
-          </a>
-          <a href="dossier.html" class="contact-row">
-            <span class="contact-label">Capability overview</span>
-            <span class="contact-value">Company dossier — services, clients, and project list</span>
-          </a>
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="inquiry-form" novalidate>
+            <h3 class="form-title">Send project details</h3>
+            <div class="form-group">
+              <label for="name">Full name</label>
+              <input type="text" id="name" name="name" required maxlength="120" autocomplete="name" />
+              <p class="field-error" id="name-error" hidden></p>
+            </div>
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" name="email" required maxlength="160" autocomplete="email" inputmode="email" />
+              <p class="field-error" id="email-error" hidden></p>
+            </div>
+            <div class="form-group">
+              <label for="message">Scope, location, and timeline</label>
+              <textarea id="message" name="message" rows="4" required maxlength="2000"></textarea>
+              <p class="field-error" id="message-error" hidden></p>
+            </div>
+            <button type="submit" class="btn-primary w-100">Send enquiry</button>
+            <p class="field-error" id="inquiry-error" hidden></p>
+            <p class="form-status" id="inquiry-status" role="status"></p>
+          </form>
         </div>
       </div>
-
-      <div class="contact-form-wrap stagger-item">
-        <form class="contact-form" id="inquiry-form">
-          <h3 class="form-title">Send project details</h3>
-          <div class="form-group">
-            <input type="text" id="name" placeholder=" " required maxlength="120" autocomplete="name" />
-            <label for="name">Full name</label>
-          </div>
-          <div class="form-group">
-            <input type="email" id="email" placeholder=" " required maxlength="160" autocomplete="email" inputmode="email" />
-            <label for="email">Email address</label>
-          </div>
-          <div class="form-group">
-            <textarea id="message" rows="4" placeholder=" " required maxlength="2000"></textarea>
-            <label for="message">Scope, location, and timeline</label>
-          </div>
-          <button type="submit" class="btn-primary w-100">Send enquiry</button>
-        </form>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <footer class="main-footer">
     <div class="container footer-content">
       <div class="brand">
-        <span class="brand-mark">BALTEJ</span>
-        <span class="brand-sub">INFRA LLP</span>
+        <span class="brand-mark">Baltej Infra</span>
+        <span class="brand-sub">LLP</span>
       </div>
-      <p>&copy; 2026 M/s Baltej Infra LLP. All rights reserved. · <a href="careers.html">Careers</a></p>
+      <p>&copy; 2026 M/s Baltej Infra LLP. <a href="careers.html">Careers</a></p>
     </div>
   </footer>
 
-  <script type="importmap">
-  {
-    "imports": {
-      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
-    }
-  }
-  </script>
-  <script type="module" src="scene.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
