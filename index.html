@@ -3,22 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="M/s Baltej Infra LLP restores highways, builds dam access roads, and delivers civil packages for public agencies and EPC contractors. Offices in Jaipur and Panchkula." />
+  <meta name="description" content="M/s Baltej Infra LLP builds highway, dam-access, and substation civil packages for public agencies and EPC contractors. Offices in Jaipur and Panchkula." />
   <title>M/s Baltej Infra LLP | Highway and Power Civil Works</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="studio.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <script type="importmap">
     {
       "imports": {
-        "three": "./vendor/three.module.js"
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/addons/"
       }
     }
   </script>
 </head>
-<body data-theme="standard" class="page-journal">
+<body data-theme="standard" class="page-studio">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <aside id="a11y-hub" class="a11y-panel" aria-label="Accessibility controls">
@@ -44,63 +46,61 @@
     </div>
   </aside>
 
-  <div class="utility-bar">
-    <div class="container utility-bar-inner">
-      <p>Highway and power civil works · Jaipur and Panchkula</p>
-      <p>
-        <a href="tel:01724331410">01724 331410</a>
-        <span aria-hidden="true"> · </span>
-        <a href="mailto:balltejinfra@gmail.com">balltejinfra@gmail.com</a>
-      </p>
-    </div>
-  </div>
-
-  <header class="main-header" id="navbar">
-    <div class="container nav-container">
+  <header class="main-header studio-header" id="navbar">
+    <div class="studio-nav">
       <a href="#home" class="brand" aria-label="Baltej Infra LLP home">
         <span class="brand-mark">Baltej Infra</span>
-        <span class="brand-sub">LLP</span>
       </a>
       <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
       </button>
       <nav class="nav-links" id="site-nav">
-        <a href="#home">Home</a>
-        <a href="#stories">Stories</a>
+        <a href="#work">Work</a>
         <a href="#services">Services</a>
+        <a href="#process">Process</a>
         <a href="#portfolio">Projects</a>
         <a href="careers.html">Careers</a>
-        <a href="dossier.html">Dossier</a>
-        <a href="#contact" class="btn-primary nav-cta">Contact</a>
+        <a href="#contact" class="nav-cta">Start an enquiry</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section id="home" class="journal-hero">
+    <section id="home" class="studio-hero">
+      <div class="studio-hero-copy">
+        <p class="studio-kicker">Jaipur and Panchkula</p>
+        <h1>Highway and power civil works.</h1>
+        <p class="studio-hero-lead">Baltej Infra LLP builds and restores roads, dam access, and substation packages for public agencies and EPC contractors.</p>
+      </div>
       <div class="hero-stage" id="hero-stage">
         <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <img class="hero-fallback" src="images/art/cropsey-starrucca-viaduct.jpg" alt="" width="1280" height="767" />
+        <img class="hero-fallback" src="images/models/highway-overpass.webp" alt="" width="1024" height="1024" />
+        <p class="studio-model-note">Illustrative highway overpass. CC0 model, not a Baltej site.</p>
       </div>
-      <div class="container journal-hero-layout">
-        <div class="journal-hero-copy">
-          <p class="eyebrow">Public works journal</p>
-          <h1>After the flood, the road has to carry traffic again.</h1>
-          <p class="hero-lead">On NH-3 in Punjab, Baltej Infra LLP completed permanent restoration after heavy rainfall and floods. Awarded value Rs. 8.05 crore, for Ganeshgarhia Construction. The painting beside this story is Cropsey’s Starrucca Viaduct, a public-domain landscape of a river and a crossing. It is not a photograph of NH-3.</p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn-primary">Send project details</a>
-            <a href="#stories" class="btn-ghost">Read the work stories</a>
-          </div>
+      <div class="studio-hero-foot">
+        <p>Featured package · NH-3 flood restoration, Punjab · Rs. 8.05 crore · Completed</p>
+        <div class="hero-actions">
+          <a href="#work" class="btn-ghost">See selected work</a>
+          <a href="#contact" class="btn-primary">Send a package</a>
         </div>
-        <figure class="journal-plate journal-plate-hero">
-          <img src="images/art/cropsey-starrucca-viaduct.jpg" alt="Landscape painting of a long stone viaduct crossing a river valley, with autumn trees and two figures on a rock in the foreground." width="1280" height="767" />
-          <figcaption>Jasper Francis Cropsey, Starrucca Viaduct, Pennsylvania, 1865. Public domain. Not a Baltej project.</figcaption>
-        </figure>
       </div>
     </section>
 
-    <section class="stats-section" aria-label="Delivery record">
-      <div class="container stats-rail">
+    <section id="intro" class="studio-section studio-intro" aria-labelledby="intro-heading">
+      <p class="studio-kicker">The firm</p>
+      <div class="studio-intro-copy">
+        <h2 id="intro-heading">Check the package before award.</h2>
+        <p>Each listed job names the client, the awarded value, the status, and the quality grade. Site teams work mountain corridors in Himachal Pradesh and plains packages in Punjab, Telangana, and other states.</p>
+        <p>Hire Baltej as the turnkey contractor, or as the civil package under a larger EPC contract. Measurement books, RA bills, and quality records follow the client format.</p>
+        <div class="studio-intro-links">
+          <a href="#contact">Send a package</a>
+          <a href="#portfolio">Open the full list</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="studio-stats" aria-label="Delivery record">
+      <div class="stats-rail">
         <a href="#portfolio" class="stat-item stat-link">
           <div class="stat-number" data-stat="projects" data-target="21">21</div>
           <div class="stat-label">Projects listed</div>
@@ -124,89 +124,153 @@
       </div>
     </section>
 
-    <section id="stories" class="journal-stories section-pad" aria-labelledby="stories-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Stories</p>
-          <h2 class="section-title" id="stories-heading">Named packages, told beside the paintings</h2>
-          <p class="section-lead">Each story names a listed package. The paintings are public-domain works. They are not photographs of Baltej sites.</p>
-        </div>
-
-        <article class="journal-story">
-          <figure class="journal-plate">
-            <img src="images/art/daniell-rope-bridge.jpg" alt="Oil painting of a rope bridge across a Himalayan river, with mountains behind and a fort on a rock at the right." width="1280" height="1010" loading="lazy" />
-            <figcaption>Thomas Daniell, The Rope Bridge at Serinagur, c. 1800.</figcaption>
-          </figure>
-          <div>
-            <p class="card-tag">SJVN · Completed · Rs. 1.09 Cr</p>
-            <h3>A dam road in the hills</h3>
-            <p>At Sunni Dam, SJVN awarded a 7/9 metre access road from the proposed steel truss bridge to the dam top. The Daniell plate shows an older Himalayan crossing. Baltej’s work is the later engineered road.</p>
-          </div>
-        </article>
-
-        <article class="journal-story journal-story-flip">
-          <div>
-            <p class="card-tag">MVD Cementation · Completed · Rs. 1.49 Cr</p>
-            <h3>A black spot on NH-154</h3>
-            <p>MVD Cementation awarded long-term rectification at Ghurkari, Dhelu, and Tandu on NH-154 in Himachal Pradesh. People who drive that highway are the public this work is for.</p>
-          </div>
-          <figure class="journal-plate">
-            <img src="images/art/monet-highway-bridge.jpg" alt="Impressionist painting of a wooden highway bridge under repair, with people and a cart crossing above still water." width="1280" height="947" loading="lazy" />
-            <figcaption>Claude Monet, The Highway Bridge under repair, 1872.</figcaption>
-          </figure>
-        </article>
-
-        <article class="journal-story">
-          <figure class="journal-plate">
-            <img src="images/art/trouillebert-bridge-construction.jpg" alt="Painting of workers on a timber railway bridge under construction, with a dirt road, sheds, and trees in the foreground." width="1280" height="875" loading="lazy" />
-            <figcaption>Paul Désiré Trouillebert, Bridge over the Cours de Vincennes, 1888.</figcaption>
-          </figure>
-          <div>
-            <p class="card-tag">GR Infraprojects · In progress · Rs. 4.51 Cr</p>
-            <h3>Civil work under a larger contract</h3>
-            <p>BRIJ substation civil works are in progress for GR Infraprojects: transformer, reactor, firewall, building, and associated civil works. Trouillebert painted a Paris bridge while it was still going up, on a commission from a public-works contractor.</p>
-          </div>
-        </article>
+    <section id="work" class="studio-work" aria-labelledby="work-heading">
+      <div class="studio-work-head">
+        <p class="studio-kicker">Selected work</p>
+        <h2 id="work-heading">Four named packages.</h2>
+        <p class="studio-section-lead">Each story names the client, the awarded value, and the status. The model beside the list is an illustration, not a site photograph.</p>
       </div>
-    </section>
-
-    <section class="reliability-section section-pad" aria-labelledby="reliability-heading">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">How the work is run</p>
-          <h2 class="section-title" id="reliability-heading">What a client can check before award</h2>
-          <p class="section-lead">Named clients, awarded values, completion status, and a Satisfactory quality grade on every listed package.</p>
+      <div class="studio-work-layout">
+        <div class="studio-work-stage" id="work-stage">
+          <canvas id="work-canvas" aria-hidden="true"></canvas>
+          <img class="work-fallback" id="work-fallback" src="images/models/highway-overpass.webp" alt="" width="1024" height="1024" />
+          <p class="studio-model-note" id="work-model-note">Illustrative highway overpass. CC0 model, not a Baltej site.</p>
         </div>
-        <div class="reliability-grid">
-          <article>
-            <h3>One contract to handover</h3>
-            <p>A turnkey package covers design, procurement, construction, and handover. The same firm stays responsible through the measurement and billing cycle.</p>
+        <div class="studio-work-list">
+          <article class="work-item is-active" data-model="overpass" data-note="Illustrative highway overpass. CC0 model, not a Baltej site.">
+            <p class="work-index">01 / Highways</p>
+            <h3>NH-3 flood restoration, Punjab</h3>
+            <p>Permanent repair of carriageway damage after heavy rainfall and floods on NH-3 in Punjab.</p>
+            <dl>
+              <div><dt>Client</dt><dd>Ganeshgarhia Construction</dd></div>
+              <div><dt>Value</dt><dd>Rs. 8.05 Cr</dd></div>
+              <div><dt>Status</dt><dd>Completed</dd></div>
+            </dl>
           </article>
-          <article>
-            <h3>Highway work to published codes</h3>
-            <p>Carriageway, protection, and safety packages follow MoRTH specifications and IRC codes. Structural work follows IS and IRC codes.</p>
+          <article class="work-item" data-model="arch" data-note="Illustrative stone arch bridge. CC0 model, not a Baltej site.">
+            <p class="work-index">02 / Power access</p>
+            <h3>Sunni Dam access road</h3>
+            <p>SJVN awarded a 7/9 metre access road from the proposed steel truss bridge to the dam top, on the right bank.</p>
+            <dl>
+              <div><dt>Client</dt><dd>SJVN Limited</dd></div>
+              <div><dt>Value</dt><dd>Rs. 1.09 Cr</dd></div>
+              <div><dt>Status</dt><dd>Completed</dd></div>
+            </dl>
           </article>
-          <article>
-            <h3>Records in the client format</h3>
-            <p>EPC packages include measurement books, RA bills, and quality documentation, billed in the format the main contractor uses.</p>
+          <article class="work-item" data-model="truss" data-note="Illustrative steel truss bridge. CC0 model, not a Baltej site.">
+            <p class="work-index">03 / Bridge safety</p>
+            <h3>NH-44 Kupti bridge black-spot works</h3>
+            <p>Safety works on a MoRTH black spot: RCC crash barrier, highway lighting, and thrie-beam barrier on the Kupti bridge and its approaches.</p>
+            <dl>
+              <div><dt>Client</dt><dd>Gurbachan Singh Constructions</dd></div>
+              <div><dt>Value</dt><dd>Rs. 3.06 Cr</dd></div>
+              <div><dt>Status</dt><dd>In progress</dd></div>
+            </dl>
           </article>
-          <article>
-            <h3>Mountain and plains sites</h3>
-            <p>Site teams work Himachal corridors such as NH-5, NH-88, NH-154, and NH-21A, and plains packages in Punjab, Telangana, and other states.</p>
+          <article class="work-item" data-model="overpass" data-note="Illustrative highway overpass. CC0 model, not a Baltej site.">
+            <p class="work-index">04 / Power civil</p>
+            <h3>BRIJ substation civil works</h3>
+            <p>Civil works for the BRIJ substation: transformer and reactor foundations, firewall, building, and associated civil work under a larger EPC contract.</p>
+            <dl>
+              <div><dt>Client</dt><dd>GR Infraprojects Limited</dd></div>
+              <div><dt>Value</dt><dd>Rs. 4.51 Cr</dd></div>
+              <div><dt>Status</dt><dd>In progress</dd></div>
+            </dl>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="partner-strip" aria-labelledby="partner-heading">
-      <div class="container partner-strip-inner">
+    <section id="services" class="studio-section studio-services" aria-labelledby="services-heading">
+      <div class="studio-section-head">
+        <p class="studio-kicker">Services</p>
         <div>
-          <p class="eyebrow">For agencies and EPC contractors</p>
-          <h2 id="partner-heading">Send a package, drawings, or tender note</h2>
-          <p>Use us as the turnkey contractor, or as the civil package under a larger EPC contract. We bill in the client measurement format and reply within two working days.</p>
+          <h2 id="services-heading">Five scopes of work.</h2>
+          <p class="studio-section-lead">Each scope can run as its own contract, or as the civil package under a larger EPC contract.</p>
         </div>
-        <a href="#contact" class="btn-primary">Start a project enquiry</a>
       </div>
+      <div class="studio-service-list">
+        <article>
+          <p class="work-index">01</p>
+          <div>
+            <h3>Highway construction</h3>
+            <p>Carriageway on national and state highways: earthwork, granular sub-base, bituminous layers, and pavement quality concrete. Also crash barriers, fencing, drainage, black-spot repair, and restoration after floods and landslides.</p>
+            <p class="studio-meta">NHAI, NHLML, GR Infraprojects, MVD Cementation · MoRTH and IRC</p>
+          </div>
+        </article>
+        <article>
+          <p class="work-index">02</p>
+          <div>
+            <h3>Power civil works</h3>
+            <p>Civil packages for hydro-power stations and transmission networks: access roads, transformer and reactor foundations, firewalls, control buildings, and slope protection.</p>
+            <p class="studio-meta">SJVN, GR Infraprojects · Nathpa Jhakri and Sunni Dam</p>
+          </div>
+        </article>
+        <article>
+          <p class="work-index">03</p>
+          <div>
+            <h3>Structural and geotechnical engineering</h3>
+            <p>In-house design and detailing for retaining walls, slope protection, culverts, and highway structures. Soil data is reviewed before foundations are sized for plant and substation work.</p>
+            <p class="studio-meta">Mountain roads, bridge approaches, plant foundations · IS and IRC</p>
+          </div>
+        </article>
+        <article>
+          <p class="work-index">04</p>
+          <div>
+            <h3>Civil works subcontracting</h3>
+            <p>Package execution under a larger EPC contractor. Crews, plant, and quality records, billed in the client measurement format.</p>
+            <p class="studio-meta">GR Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures</p>
+          </div>
+        </article>
+        <article>
+          <p class="work-index">05</p>
+          <div>
+            <h3>MEP estimation and coordination</h3>
+            <p>Quantity take-off, vendor comparison, and interface checks against civil work, from tender estimate through construction.</p>
+            <p class="studio-meta">Buildings, plant, and substation packages</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="process" class="studio-section studio-process" aria-labelledby="process-heading">
+      <div class="studio-section-head">
+        <p class="studio-kicker">Process</p>
+        <div>
+          <h2 id="process-heading">Four stages to handover.</h2>
+          <p class="studio-section-lead">One firm takes the package from the first reply through measurement and handover.</p>
+        </div>
+      </div>
+      <ol class="studio-process-list">
+        <li>
+          <p class="work-index">01</p>
+          <div>
+            <h3>Send the package</h3>
+            <p>Share the scope, drawings, location, and the client measurement format. The reply goes out within two working days.</p>
+          </div>
+        </li>
+        <li>
+          <p class="work-index">02</p>
+          <div>
+            <h3>Plan the site</h3>
+            <p>Crews, plant, and the quality records the agency or main contractor will ask for during the work.</p>
+          </div>
+        </li>
+        <li>
+          <p class="work-index">03</p>
+          <div>
+            <h3>Build to the codes</h3>
+            <p>Highway work follows MoRTH specifications and IRC codes. Structural work follows IS and IRC codes.</p>
+          </div>
+        </li>
+        <li>
+          <p class="work-index">04</p>
+          <div>
+            <h3>Measure and hand over</h3>
+            <p>Measurement books and RA bills in the client format. Every listed package carries a Satisfactory quality grade.</p>
+          </div>
+        </li>
+      </ol>
     </section>
 
     <section class="hiring-strip" aria-label="Featured opening">
@@ -223,114 +287,13 @@
       </div>
     </section>
 
-    <section id="about" class="about-section section-pad">
-      <div class="container about-layout">
-        <div class="about-intro">
-          <p class="eyebrow">About</p>
-          <h2 class="section-title">Turnkey packages for agencies and EPC contractors</h2>
-          <p class="about-copy">M/s Baltej Infra LLP takes highway and civil packages from design and procurement through construction and handover. Offices sit in Jaipur and Panchkula. Site teams work across six states and one union territory, including mountain terrain in Himachal Pradesh.</p>
-          <p class="about-copy">The project list on this site names the client, awarded value, status, and quality grade for each package. Use that record when you assess a new enquiry.</p>
-        </div>
-        <dl class="about-facts">
-          <div class="about-fact">
-            <dt>Public sector clients</dt>
-            <dd>NHAI, SJVN, NHLML, AAI, East Central Railway</dd>
-          </div>
-          <div class="about-fact">
-            <dt>EPC contractors</dt>
-            <dd>G R Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures, Ganeshgarhia Construction</dd>
-          </div>
-          <div class="about-fact">
-            <dt>Corridors worked on</dt>
-            <dd>NH-3, NH-4, NH-5, NH-21A, NH-44, NH-88, NH-130, NH-154</dd>
-          </div>
-          <div class="about-fact">
-            <dt>Power sites worked on</dt>
-            <dd>Nathpa Jhakri hydro station and Sunni Dam project, both SJVN</dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
-    <section id="services" class="services-section section-pad">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Services</p>
-          <h2 class="section-title">Five scopes we take on</h2>
-          <p class="section-lead">Each scope can run as its own contract, or as a package under a larger EPC contractor.</p>
-        </div>
-
-        <div class="services-list">
-          <article class="service-card">
-            <span class="cap-index">01</span>
-            <div>
-              <h3>Highway construction</h3>
-              <p>Carriageway works on national and state highways: earthwork, granular sub-base, bituminous layers, and pavement quality concrete. Also crash barriers, fencing, drainage, black-spot rectification, and restoration after floods and landslides.</p>
-              <dl class="service-meta">
-                <div><dt>Used by</dt><dd>NHAI, NHLML, G R Infraprojects, MVD Cementation</dd></div>
-                <div><dt>Standards</dt><dd>MoRTH specifications, IRC codes</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <span class="cap-index">02</span>
-            <div>
-              <h3>Power civil works</h3>
-              <p>Civil packages for hydro-power stations and transmission networks. Scope covers access roads, transformer and reactor foundations, firewalls, control buildings, and slope protection.</p>
-              <dl class="service-meta">
-                <div><dt>Used by</dt><dd>SJVN, G R Infraprojects</dd></div>
-                <div><dt>Sites</dt><dd>Nathpa Jhakri hydro station, Sunni Dam project</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <span class="cap-index">03</span>
-            <div>
-              <h3>Structural and geotechnical engineering</h3>
-              <p>In-house design and detailing for retaining walls, slope protection, culverts, and highway structures. We review soil data and size foundations for plant and substation works.</p>
-              <dl class="service-meta">
-                <div><dt>Used for</dt><dd>Mountain roads, bridge approaches, plant foundations</dd></div>
-                <div><dt>Standards</dt><dd>IS codes, IRC codes</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <span class="cap-index">04</span>
-            <div>
-              <h3>Civil works subcontracting</h3>
-              <p>Package execution under larger EPC contractors. We supply crews, plant, and quality records, and we bill in the client measurement format.</p>
-              <dl class="service-meta">
-                <div><dt>Used by</dt><dd>G R Infraprojects, MVD Cementation, Gurbachan Singh Constructions, Mohan Mutha Infrastructures</dd></div>
-                <div><dt>Includes</dt><dd>Measurement books, RA bills, quality documentation</dd></div>
-              </dl>
-            </div>
-          </article>
-
-          <article class="service-card">
-            <span class="cap-index">05</span>
-            <div>
-              <h3>MEP estimation and coordination</h3>
-              <p>Estimation and drawing coordination for mechanical, electrical, and plumbing scope. Covers quantity take-off, vendor comparison, and interface checks against civil work.</p>
-              <dl class="service-meta">
-                <div><dt>Used for</dt><dd>Buildings, plant and substation packages</dd></div>
-                <div><dt>Stage</dt><dd>Tender estimation through construction</dd></div>
-              </dl>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section id="portfolio" class="portfolio-section section-pad">
       <div class="container">
         <div class="section-header portfolio-header-row">
           <div>
-            <p class="eyebrow">Projects</p>
-            <h2 class="section-title">Listed highway and civil packages</h2>
-            <p class="section-lead">Work for public agencies and EPC contractors. Each card shows the client, awarded value, status, and quality grade. The default list shows packages of Rs. 1 crore and above.</p>
+            <p class="studio-kicker">Projects</p>
+            <h2 class="section-title">The full list.</h2>
+            <p class="section-lead">Each record shows the client, awarded value, status, and quality grade. The default view is packages of Rs. 1 crore and above.</p>
           </div>
           <p class="portfolio-count" id="portfolio-count" aria-live="polite">Loading projects</p>
         </div>
@@ -350,9 +313,9 @@
     <section id="clients" class="major-clients section-pad">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Clients</p>
-          <h2 class="section-title">Public agencies and EPC contractors</h2>
-          <p class="section-lead">NHAI, SJVN, NHLML, AAI, East Central Railway, and the EPC firms named on the project list. Use the arrows to move through the marks. The list does not move on its own.</p>
+          <p class="studio-kicker">Clients</p>
+          <h2 class="section-title">Who awards the work.</h2>
+          <p class="section-lead">NHAI, SJVN, NHLML, AAI, East Central Railway, and the EPC contractors named on the project list.</p>
         </div>
 
         <div class="carousel-wrapper">
@@ -408,9 +371,9 @@
     <section id="contact" class="contact-section section-pad">
       <div class="container contact-grid">
         <div class="contact-info">
-          <p class="eyebrow">Contact</p>
-          <h2 class="section-title">Send a package for review</h2>
-          <p class="contact-subtitle">Share the scope, location, drawings, or tender note. We reply within two working days.</p>
+          <p class="studio-kicker">Contact</p>
+          <h2 class="section-title">Send a package.</h2>
+          <p class="contact-subtitle">Share the scope, location, drawings, or a tender note. We reply within two working days.</p>
 
           <div class="contact-cards">
             <a href="https://maps.google.com/?q=Union+Bank+of+India,+Sector+20,+Panchkula,+Haryana" target="_blank" rel="noopener noreferrer" class="contact-row">
@@ -434,7 +397,7 @@
 
         <div class="contact-form-wrap">
           <form class="contact-form" id="inquiry-form" novalidate>
-            <h3 class="form-title">Send project details</h3>
+            <h3 class="form-title">Package details</h3>
             <div class="form-group">
               <label for="name">Full name</label>
               <input type="text" id="name" name="name" required maxlength="120" autocomplete="name" />
@@ -463,10 +426,9 @@
     <div class="container footer-content">
       <div class="brand">
         <span class="brand-mark">Baltej Infra</span>
-        <span class="brand-sub">LLP</span>
       </div>
-      <p>&copy; 2026 M/s Baltej Infra LLP. <a href="#portfolio">Projects</a> · <a href="careers.html">Careers</a></p>
-      <p class="footer-note">Paintings by Cropsey, Daniell, Monet, and Trouillebert are in the public domain. They are not photographs of Baltej sites.</p>
+      <p>&copy; 2026 M/s Baltej Infra LLP. <a href="#portfolio">Projects</a> · <a href="careers.html">Careers</a> · <a href="dossier.html">Dossier</a></p>
+      <p class="footer-note">The 3D bridges are CC0 models from tevy.dev. They illustrate highway and crossing structures. They are not photographs or scans of Baltej sites.</p>
     </div>
   </footer>
 
