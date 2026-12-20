@@ -1,194 +1,50 @@
 [
   {
-    "id": "24.1",
-    "title": "NH-88 road maintenance, Himachal Pradesh",
-    "name": "Four laning of Shimta- Mataur Section of NH- 88 (New NH-205) from Km 0/000 to Km 223/700 in the State of Himachal Pradesh- Maintenance of existing road from Ch. 65.000 to Ch. 71.000.",
-    "client": "MVD Cementation & Construction",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.66 Cr",
-    "gross_value": "Rs. 1.66 Cr",
-    "numeric_value": 16649086.0,
-    "status": "Completed"
-  },
-  {
-    "id": "57.0",
-    "title": "Sunni Dam access road, Himachal Pradesh",
-    "name": "Construction of Road (7/9m wide) from proposed Double Lane steel Truss bridge to dam top of SDHEP- Right bank (PCD-15)",
-    "client": "SJVN Limited",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.09 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 10900586.0,
-    "status": "Completed"
-  },
-  {
-    "id": "67.0",
-    "title": "NH-5 protection works, Parwanoo-Solan",
-    "name": "Operation & Maintenance of Four Laning of Parwanoo-Solan Section of NH- 22 (Now NH-5) from Km. 67.000 to Km. 106.139 on EPC mode under NHDP Phase-III in the state of Himachal Pradesh - Protection Work",
+    "id": "105",
+    "title": "Agra–Gwalior structures and kerb works",
+    "name": "Construction of Structures and other allied works from Ch. 13+000 to Ch. 31+400 in the state of Uttar Pradesh along with providing and laying of kerb in the state of Uttar Pradesh, Rajasthan and Madhya Pradesh",
+    "summary": "Structures and allied works from Ch. 13+000 to Ch. 31+400 in Uttar Pradesh, with kerb laid in Uttar Pradesh, Rajasthan, and Madhya Pradesh.",
     "client": "GR Infraprojects Limited",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 3.85 Cr",
+    "awarded_value": "Rs. 21.22 Cr",
     "gross_value": "Rs. 0",
-    "numeric_value": 38502492.83,
-    "status": "Completed"
-  },
-  {
-    "id": "72.0",
-    "title": "Nathpa Jhakri road and drainage works",
-    "name": "Providing and strengthening of BTRDT Road, Drainage, parapets, slope protection from Check Post to BTRDT from RD 0.00m to 476m at NJHPS Nathpa (PCD- 2819(Civil)/2023)",
-    "client": "SJVN Limited",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.03 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 10263899.0,
-    "status": "Completed"
-  },
-  {
-    "id": "74.0",
-    "title": "NH-3 view cutter panels, Bidhipur-Dhilwan",
-    "name": "Operation & maintenance of Bidhipur to Dhilwan section of NH-01 (new NH-03) from km 387.100 to 407.100 in the state of Punjab. - Installation of 1650x2 =3300 Sqm. View Cutter (Ultra Micro Perforated View Cutter Panel) of 2m height and for a length of 1650m",
-    "client": "Gurbachan Singh Constructions",
-    "tags": [
-      "General Civil Works"
-    ],
-    "category": "General Civil Works",
-    "awarded_value": "Rs. 1.82 Cr",
-    "gross_value": "Rs. 1.71 Cr",
-    "numeric_value": 18178500.0,
-    "status": "Completed"
-  },
-  {
-    "id": "80.0",
-    "title": "NH-3 view cutter panels, Jalandhar-Amritsar",
-    "name": "(COS-IV) Work for Installation of View Cutter (Ultra Micro Perforated View Cutter Panel) of 2m height and for a length of 945m from km 406.215 to 406.615 (RHS), 439.030 to 439.200 (LHS), 438.890 to 439.095 (RHS) and Beas at Flyover in front of Police Stations and Army Camps, on Jalandhar-Amritsar section of old NH-01 (New NH-03)",
-    "client": "Gurbachan Singh Constructions",
-    "tags": [
-      "General Civil Works"
-    ],
-    "category": "General Civil Works",
-    "awarded_value": "Rs. 1.07 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 10682360.0,
-    "status": "Completed"
-  },
-  {
-    "id": "82.0",
-    "title": "MMLP Jalna external road connectivity",
-    "name": "Construction of External Road Connectivity to the Proposed Multi Modal Logistics Park (MMLP) Jalna on EPC mode",
-    "client": "Gurbachan Singh Constructions",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.86 Cr",
-    "gross_value": "Rs. 1.86 Cr",
-    "numeric_value": 18571000.0,
-    "status": "Completed"
-  },
-  {
-    "id": "83.0",
-    "title": "SAMU project road and structures",
-    "name": "Construction of Road and allied structures at SAMU O&M Project",
-    "client": "GR Infraprojects Limited",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.79 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 17943901.0,
-    "status": "Completed"
-  },
-  {
-    "id": "84.0",
-    "title": "Chichra-Kharagpur bus way, West Bengal",
-    "name": "Construction of Bus Way with Bus Shelter at Chichra-Kharagpur Road Section in state of West Bengal.",
-    "client": "NHIT Eastern Projects",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 2.02 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 20174119.0,
+    "numeric_value": 212193993.0,
     "status": "Work in Progress"
   },
   {
-    "id": "85.0",
-    "title": "NH-154 black-spot rectification, Himachal Pradesh",
-    "name": "[Long Term rectification Measures of identified Black spot at Ghurkari [HP-(02)-115] from km 79+750 to 80+200 ,Dhelu [HP-(02)-075] from Km 150+000 to 150+300 & at Tandu [HP-(02)-095] from km. 196+220 to 196+780 of NH-154 (old NH-20) in the state of Himachal Pradesh.] on item rate (percentage) basis",
-    "client": "MVD Cementation & Construction",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "id": "104A",
+    "title": "Slope protection, Rupnagar and Bilaspur",
+    "name": "Slope Protection Work and Other Open Work Including Gabion, RRM work for Pkg-3 in District Rupnagar of Punjab and Bilaspur of Himachal Pradesh.",
+    "summary": "Gabion, random rubble masonry, and other open slope-protection work for Package 3 in Rupnagar, Punjab, and Bilaspur, Himachal Pradesh.",
+    "client": "Max Infra (India) Private Limited",
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.49 Cr",
+    "awarded_value": "Rs. 17.09 Cr",
     "gross_value": "Rs. 0",
-    "numeric_value": 14915868.0,
-    "status": "Completed"
-  },
-  {
-    "id": "87.0",
-    "title": "NH-44 right-of-way fencing, Telangana",
-    "name": "Providing Chain link fencing along Right of Way of National Highway in Indalwai, Chandrayanpally & Daggi Forest Ranges of Kamareddy District on Nagpur- Hyderabad section of NH-44 in the State of Telangana. ",
-    "client": "National Highways Authority of India (NHAI)",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 1.29 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 12900842.0,
-    "status": "Completed"
-  },
-  {
-    "id": "88.0",
-    "title": "NH-4 special repair, Andaman and Nicobar",
-    "name": "Special Repair of National Highway-04 through provision of Road Safety furniture and other miscellaneous works in the stretch from Km 12.00 to Km 45.00 (excluding Km 21.00 to Km 28.00) in the Union Territory of Andaman and Nicobar Island on percentage Rate basis in the FY 2024-25",
-    "client": "Mohan Mutha Infrastructures",
-    "tags": [
-      "Highways & Patch Work"
-    ],
-    "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 2.32 Cr",
-    "gross_value": "Rs. 0",
-    "numeric_value": 23172424.0,
+    "numeric_value": 170905340.0,
     "status": "Work in Progress"
   },
   {
-    "id": "93.0",
-    "title": "OMPS bituminous layers and milling",
-    "name": "Providing and Laying DBM, BC, Prime and Tack coat and Milling works at our OMPS Project",
-    "client": "GR Infraprojects Limited",
-    "tags": [
-      "General Civil Works"
-    ],
-    "category": "General Civil Works",
-    "awarded_value": "Rs. 2.81 Cr",
+    "id": "108",
+    "title": "NH-103 maintenance, Shimla–Mataur",
+    "name": "Maintenance of existing stretch of NH-103 (Old NH-88) from Km. 87+200 to 128.000 of Shimla Mataur section in the state of Himachal Pradesh.",
+    "summary": "Maintenance of the existing NH-103 carriageway from Km 87+200 to Km 128+000 on the Shimla–Mataur section in Himachal Pradesh.",
+    "client": "MVD Cementation & Construction",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 14.49 Cr",
     "gross_value": "Rs. 0",
-    "numeric_value": 28119215.0,
-    "status": "Completed"
+    "numeric_value": 144866005.0,
+    "status": "Work in Progress"
   },
   {
     "id": "95.0",
     "title": "NH-3 flood restoration, Punjab",
     "name": "Permanent rectification & restoration of damages on highway NH-03 occurred due to heavy rainfall & floods in Punjab",
+    "summary": "Permanent repair and restoration of NH-3 damage caused by heavy rainfall and floods in Punjab.",
     "client": "Ganeshgarhia Construction",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
     "awarded_value": "Rs. 8.05 Cr",
     "gross_value": "Rs. 0",
@@ -196,55 +52,77 @@
     "status": "Completed"
   },
   {
+    "id": "107",
+    "title": "Side drain at Jandiala Guru flyover, Amritsar",
+    "name": "Construction of Side Drain along Flyover at Jandiala Guru G.T. Road Amritsar",
+    "summary": "Side drain along the flyover at Jandiala Guru on the Grand Trunk Road in Amritsar.",
+    "client": "Gurbachan Singh Constructions",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 8.08 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 80781530.0,
+    "status": "Work in Progress"
+  },
+  {
     "id": "98.0",
-    "title": "BRIJ substation civil works",
+    "title": "BRIJ substation civil works, Raichur",
     "name": "Construction of Transformer, Reactor, Firewall, Building and Civil works for our BRIJ project.",
+    "summary": "Transformer and reactor foundations, firewall, building, and associated civil works for the BRIJ project at Raichur.",
     "client": "GR Infraprojects Limited",
-    "tags": [
-      "General Civil Works"
-    ],
+    "tags": ["General Civil Works"],
     "category": "General Civil Works",
-    "awarded_value": "Rs. 4.51 Cr",
+    "awarded_value": "Rs. 7.82 Cr",
     "gross_value": "Rs. 0",
-    "numeric_value": 45145535.0,
+    "numeric_value": 78198270.0,
     "status": "Work in Progress"
   },
   {
-    "id": "100.0",
-    "title": "NH-44 Kupti bridge black-spot works",
-    "name": "Rectification of MoRTH identified Blackspot [ID-TG-03-14] by providing RCC Crash barrier, Highway Lighting & Thrie Beam Crash Barrier and other Road safety measures at Kupti Bridge and Bridge Approaches from Km.233/700 to Km. 235/500 on Nagpur-Hyderabad section of NH-44 in the state of Telangana\u201d.",
+    "id": "111",
+    "title": "NH-154A restoration, Dharwala–Bharmour",
+    "name": "Emergent Restoration & Mitigation measures (for monsoon Preparation/operational works and Holy Manimahesh Yatra) from Dharwala to Bharmour Section (From existing Km. 135+000 to 172+000) of Pathankot-Chamba-Bharmour section of NH-154A in the state of Himachal Pradesh.",
+    "summary": "Monsoon restoration and mitigation on NH-154A from Km 135+000 to Km 172+000, Dharwala to Bharmour, Himachal Pradesh, including works for the Manimahesh Yatra.",
     "client": "Gurbachan Singh Constructions",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 3.06 Cr",
+    "awarded_value": "Rs. 7.80 Cr",
     "gross_value": "Rs. 0",
-    "numeric_value": 30563487.0,
+    "numeric_value": 78010078.0,
     "status": "Work in Progress"
   },
   {
-    "id": "104.0",
-    "title": "NH-130 Limtara bypass service road",
-    "name": "Construction of Service Road along Limtara Bypass section from Km 66.587 to Km 67.702 (RHS) of NH 130 (Package-II) in the State of Chhattisgarh.",
-    "client": "MVD Cementation & Construction",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "id": "106",
+    "title": "NH-16 covered drain, Vijayawada",
+    "name": "Re-construction of RCC Covered Drain in Enikepadu (Km.1090+800) to Ramavarapupadu (Km.1093+500)-on Vijayawada – Gundugolanu Section of NH-16 (Old NH-5) in the State of Andhra Pradesh on item rate (percentage) basis.",
+    "summary": "Reconstruction of the RCC covered drain from Km 1090+800 to Km 1093+500 on the Vijayawada–Gundugolanu section of NH-16 in Andhra Pradesh.",
+    "client": "Gurbachan Singh Constructions",
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
-    "awarded_value": "Rs. 3.34 Cr",
+    "awarded_value": "Rs. 7.46 Cr",
     "gross_value": "Rs. 0",
-    "numeric_value": 33418034.0,
+    "numeric_value": 74629283.0,
     "status": "Work in Progress"
   },
   {
-    "id": "nan",
-    "title": "Shimla bypass package II, Shakral-Dhalli",
+    "id": "114",
+    "title": "Toll plaza buildings, Belgaum–Raichur",
+    "name": "Construction of Toll Plaza Buildings in the State of Karnataka from Design Ch. 228.500 to Design Ch. 273.400 in Belgaum Hungund Raichur Section of NH (Ext. SH-20)",
+    "summary": "Toll plaza buildings from design Ch. 228.500 to Ch. 273.400 on the Belgaum–Hungund–Raichur section in Karnataka.",
+    "client": "GR Infraprojects Limited",
+    "tags": ["General Civil Works"],
+    "category": "General Civil Works",
+    "awarded_value": "Rs. 5.65 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 56491978.0,
+    "status": "Work in Progress"
+  },
+  {
+    "id": "shimla-bypass",
+    "title": "Shimla bypass package II, Shakral–Dhalli",
     "name": "Shakral Village to Dhalli Section (Shimla Bypass Pkg-II from Km 146.300 to 156.560 and Shimla connectivity from Km 0.000 to Km 0.725)",
+    "summary": "Shimla Bypass Package II from Km 146.300 to Km 156.560, Shakral to Dhalli, and the Shimla connectivity stretch from Km 0.000 to Km 0.725.",
     "client": "Gurbachan Singh Constructions",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
     "awarded_value": "Rs. 4.00 Cr",
     "gross_value": "Rs. 3.78 Cr",
@@ -252,13 +130,25 @@
     "status": "Completed"
   },
   {
-    "id": "nan",
-    "title": "Chhatrari-Marour road, Chamba",
+    "id": "67.0",
+    "title": "NH-5 protection works, Parwanoo–Solan",
+    "name": "Operation & Maintenance of Four Laning of Parwanoo-Solan Section of NH- 22 (Now NH-5) from Km. 67.000 to Km. 106.139 on EPC mode under NHDP Phase-III in the state of Himachal Pradesh - Protection Work",
+    "summary": "Protection works on the Parwanoo–Solan four-lane section of NH-5, Km 67.000 to Km 106.139, Himachal Pradesh.",
+    "client": "GR Infraprojects Limited",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 3.85 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 38502492.83,
+    "status": "Completed"
+  },
+  {
+    "id": "chhatrari",
+    "title": "Chhatrari–Marour road, Chamba",
     "name": "Construction of Chhatrari Ghura via Marour Road Km 0/0 to 7/650 in District Chamba (SH: - Improvement of Curve Passing Places, C/o R-Wall, C.D. works, GSB, WBM-II, WBM-III, M/T, side drain, parapets and Sign Board) under NABARD RIDF-XXVIII",
+    "summary": "Chhatrari–Marour road, Km 0/0 to 7/650 in Chamba: passing places, retaining walls, cross-drainage, GSB, WBM, side drains, parapets, and sign boards.",
     "client": "MVD Cementation & Construction",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
     "awarded_value": "Rs. 3.80 Cr",
     "gross_value": "Rs. 0",
@@ -266,13 +156,51 @@
     "status": "Completed"
   },
   {
-    "id": "nan",
+    "id": "104.0",
+    "title": "NH-130 Limtara bypass service road",
+    "name": "Construction of Service Road along Limtara Bypass section from Km 66.587 to Km 67.702 (RHS) of NH 130 (Package-II) in the State of Chhattisgarh.",
+    "summary": "Service road on the right-hand side of the Limtara bypass, Km 66.587 to Km 67.702 of NH-130 in Chhattisgarh.",
+    "client": "MVD Cementation & Construction",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 3.34 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 33418034.0,
+    "status": "Work in Progress"
+  },
+  {
+    "id": "100.0",
+    "title": "NH-44 Kupti bridge black-spot works",
+    "name": "Rectification of MoRTH identified Blackspot [ID-TG-03-14] by providing RCC Crash barrier, Highway Lighting & Thrie Beam Crash Barrier and other Road safety measures at Kupti Bridge and Bridge Approaches from Km.233/700 to Km. 235/500 on Nagpur-Hyderabad section of NH-44 in the state of Telangana.",
+    "summary": "RCC crash barrier, highway lighting, thrie-beam barrier, and related safety works at Kupti bridge and its approaches, Km 233/700 to Km 235/500 of NH-44 in Telangana.",
+    "client": "Gurbachan Singh Constructions",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 3.06 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 30563487.0,
+    "status": "Completed"
+  },
+  {
+    "id": "93.0",
+    "title": "OMPS bituminous layers and milling",
+    "name": "Providing and Laying DBM, BC, Prime and Tack coat and Milling works at our OMPS Project",
+    "summary": "Milling, prime coat, tack coat, dense bituminous macadam, and bituminous concrete at the OMPS project.",
+    "client": "GR Infraprojects Limited",
+    "tags": ["General Civil Works"],
+    "category": "General Civil Works",
+    "awarded_value": "Rs. 2.81 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 28119215.0,
+    "status": "Completed"
+  },
+  {
+    "id": "nh88-154",
     "title": "NH-88 and NH-154 protection works",
     "name": "Protection & Restoration works at various sections of NH-88 (Shimla-Mataur) from Km. 0.000 to 223.700 & NH-154 from Rajol at Km. 72.000 to Mandi at Km. 208.000 in the state of Himachal pradesh.",
+    "summary": "Protection and restoration on NH-88 from Km 0.000 to Km 223.700 and on NH-154 from Rajol to Mandi, Himachal Pradesh.",
     "client": "MVD Cementation & Construction",
-    "tags": [
-      "General Civil Works"
-    ],
+    "tags": ["General Civil Works"],
     "category": "General Civil Works",
     "awarded_value": "Rs. 2.80 Cr",
     "gross_value": "Rs. 2.79 Cr",
@@ -280,17 +208,198 @@
     "status": "Completed"
   },
   {
-    "id": "nan",
+    "id": "88.0",
+    "title": "NH-4 special repair, Andaman and Nicobar",
+    "name": "Special Repair of National Highway-04 through provision of Road Safety furniture and other miscellaneous works in the stretch from Km 12.00 to Km 45.00 (excluding Km 21.00 to Km 28.00) in the Union Territory of Andaman and Nicobar Island on percentage Rate basis in the FY 2024-25",
+    "summary": "Road-safety furniture and miscellaneous special repair on NH-4 from Km 12.00 to Km 45.00, excluding Km 21.00 to Km 28.00, in Andaman and Nicobar.",
+    "client": "Mohan Mutha Infrastructures",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 2.32 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 23172424.0,
+    "status": "Completed"
+  },
+  {
+    "id": "84.0",
+    "title": "Chichra–Kharagpur bus way, West Bengal",
+    "name": "Construction of Bus Way with Bus Shelter at Chichra-Kharagpur Road Section in state of West Bengal.",
+    "summary": "Bus way and bus shelter on the Chichra–Kharagpur road section in West Bengal.",
+    "client": "NHIT Eastern Projects",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 2.02 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 20174119.0,
+    "status": "Completed"
+  },
+  {
+    "id": "82.0",
+    "title": "MMLP Jalna external road connectivity",
+    "name": "Construction of External Road Connectivity to the Proposed Multi Modal Logistics Park (MMLP) Jalna on EPC mode",
+    "summary": "External road connecting the proposed Multi Modal Logistics Park at Jalna.",
+    "client": "Gurbachan Singh Constructions",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.86 Cr",
+    "gross_value": "Rs. 1.86 Cr",
+    "numeric_value": 18571000.0,
+    "status": "Completed"
+  },
+  {
+    "id": "nh21a-pqc",
     "title": "NH-21A concrete road at eight locations",
     "name": "Construction of PQC Road on NH-21A from Km 14+700 to Km 34+000 at 8 Locations in the state of Himachal Pradesh",
+    "summary": "Pavement-quality concrete road at eight locations on NH-21A, Km 14+700 to Km 34+000, Himachal Pradesh.",
     "client": "MVD Cementation & Construction",
-    "tags": [
-      "Highways & Patch Work"
-    ],
+    "tags": ["Highways & Patch Work"],
     "category": "Highways & Patch Work",
     "awarded_value": "Rs. 1.84 Cr",
     "gross_value": "Rs. 1.80 Cr",
     "numeric_value": 18374152.0,
+    "status": "Completed"
+  },
+  {
+    "id": "74.0",
+    "title": "NH-3 view cutter panels, Bidhipur–Dhilwan",
+    "name": "Operation & maintenance of Bidhipur to Dhilwan section of NH-01 (new NH-03) from km 387.100 to 407.100 in the state of Punjab. - Installation of 1650x2 =3300 Sqm. View Cutter (Ultra Micro Perforated View Cutter Panel) of 2m height and for a length of 1650m",
+    "summary": "Ultra-micro perforated view-cutter panels, 2 m high and 1,650 m long, on the Bidhipur–Dhilwan section of NH-3 in Punjab.",
+    "client": "Gurbachan Singh Constructions",
+    "tags": ["General Civil Works"],
+    "category": "General Civil Works",
+    "awarded_value": "Rs. 1.82 Cr",
+    "gross_value": "Rs. 1.71 Cr",
+    "numeric_value": 18178500.0,
+    "status": "Completed"
+  },
+  {
+    "id": "83.0",
+    "title": "SAMU project road and structures",
+    "name": "Construction of Road and allied structures at SAMU O&M Project",
+    "summary": "Road and allied structures at the SAMU operation and maintenance project.",
+    "client": "GR Infraprojects Limited",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.79 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 17943901.0,
+    "status": "Completed"
+  },
+  {
+    "id": "112",
+    "title": "Water pipeline to MMLP Nagpur",
+    "name": "Providing and Laying of 250 mm dia. DI Class K-7 pipeline for Water Supply from Elevated Level Service Reservoir (ELSR) at MIDC Butibori Industrial Area, Nagpur to Multi Modal Logistics Park (MMLP) Nagpur at Sindi, Taluka Selu, in Wardha District in the State of Maharashtra on Engineering, Procurement and Construction (EPC) Mode",
+    "summary": "250 mm DI K-7 water-supply pipeline from the elevated reservoir at MIDC Butibori, Nagpur, to the Multi Modal Logistics Park at Sindi, Wardha, Maharashtra.",
+    "client": "Sanjeevni Infra Projects Limited",
+    "tags": ["General Civil Works"],
+    "category": "General Civil Works",
+    "awarded_value": "Rs. 1.78 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 17758090.0,
+    "status": "Work in Progress"
+  },
+  {
+    "id": "24.1",
+    "title": "NH-88 road maintenance, Himachal Pradesh",
+    "name": "Four laning of Shimla- Mataur Section of NH- 88 (New NH-205) from Km 0/000 to Km 223/700 in the State of Himachal Pradesh- Maintenance of existing road from Ch. 65.000 to Ch. 71.000.",
+    "summary": "Maintenance of the existing NH-88 road from Ch. 65.000 to Ch. 71.000 on the Shimla–Mataur section in Himachal Pradesh.",
+    "client": "MVD Cementation & Construction",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.66 Cr",
+    "gross_value": "Rs. 1.66 Cr",
+    "numeric_value": 16649086.0,
+    "status": "Completed"
+  },
+  {
+    "id": "85.0",
+    "title": "NH-154 black-spot rectification, Himachal Pradesh",
+    "name": "Long Term rectification Measures of identified Black spot at Ghurkari [HP-(02)-115] from km 79+750 to 80+200, Dhelu [HP-(02)-075] from Km 150+000 to 150+300 and at Tandu [HP-(02)-095] from km. 196+220 to 196+780 of NH-154 (old NH-20) in the state of Himachal Pradesh.",
+    "summary": "Long-term repair of black spots at Ghurkari, Dhelu, and Tandu on NH-154 in Himachal Pradesh.",
+    "client": "MVD Cementation & Construction",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.49 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 14915868.0,
+    "status": "Completed"
+  },
+  {
+    "id": "110",
+    "title": "Pavagada bay extension civil works",
+    "name": "Construction of Box Culvert & Drain Diversion, Bay Extension Civil & SPR Building Work & TL Foundation Activity at KRPA Project",
+    "summary": "Box culvert, drain diversion, bay-extension civil work, SPR building, and transmission-line foundations at the KRPA project in Pavagada.",
+    "client": "GR Infraprojects Limited",
+    "tags": ["General Civil Works"],
+    "category": "General Civil Works",
+    "awarded_value": "Rs. 1.32 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 13159913.15,
+    "status": "Work in Progress"
+  },
+  {
+    "id": "87.0",
+    "title": "NH-44 right-of-way fencing, Telangana",
+    "name": "Providing Chain link fencing along Right of Way of National Highway in Indalwai, Chandrayanpally & Daggi Forest Ranges of Kamareddy District on Nagpur- Hyderabad section of NH-44 in the State of Telangana.",
+    "summary": "Chain-link fencing along the NH-44 right of way in the Indalwai, Chandrayanpally, and Daggi forest ranges, Kamareddy, Telangana.",
+    "client": "National Highways Authority of India (NHAI)",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.29 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 12900842.0,
+    "status": "Completed"
+  },
+  {
+    "id": "113",
+    "title": "NH-907 maintenance, Lal Dhang–Bata Chowk",
+    "name": "Maintenance work of stretch from Km. 45.880 (Lal Dhang) to Km 53.300 (Bata Chowk) (Total Length: ~7.42 Km) of NH-907 (Junction of NH-7 near Paonta Sahib to Himachal Pradesh/Punjab Border Section of NH-907) in the state of Himachal Pradesh.",
+    "summary": "Maintenance of about 7.42 km of NH-907 from Km 45.880 at Lal Dhang to Km 53.300 at Bata Chowk, Himachal Pradesh.",
+    "client": "National Highways Authority of India (NHAI)",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.13 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 11303747.0,
+    "status": "Work in Progress"
+  },
+  {
+    "id": "57.0",
+    "title": "Sunni Dam access road, Himachal Pradesh",
+    "name": "Construction of Road (7/9m wide) from proposed Double Lane steel Truss bridge to dam top of SDHEP- Right bank (PCD-15)",
+    "summary": "7/9 m access road from the proposed double-lane steel truss bridge to the Sunni Dam top, right bank.",
+    "client": "SJVN Limited",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.09 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 10900586.0,
+    "status": "Completed"
+  },
+  {
+    "id": "80.0",
+    "title": "NH-3 view cutter panels, Jalandhar–Amritsar",
+    "name": "(COS-IV) Work for Installation of View Cutter (Ultra Micro Perforated View Cutter Panel) of 2m height and for a length of 945m from km 406.215 to 406.615 (RHS), 439.030 to 439.200 (LHS), 438.890 to 439.095 (RHS) and Beas at Flyover in front of Police Stations and Army Camps, on Jalandhar-Amritsar section of old NH-01 (New NH-03)",
+    "summary": "Ultra-micro perforated view-cutter panels, 2 m high and 945 m long, on the Jalandhar–Amritsar section of NH-3, including the Beas flyover.",
+    "client": "Gurbachan Singh Constructions",
+    "tags": ["General Civil Works"],
+    "category": "General Civil Works",
+    "awarded_value": "Rs. 1.07 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 10682360.0,
+    "status": "Completed"
+  },
+  {
+    "id": "72.0",
+    "title": "Nathpa Jhakri road and drainage works",
+    "name": "Providing and strengthening of BTRDT Road, Drainage, parapets, slope protection from Check Post to BTRDT from RD 0.00m to 476m at NJHPS Nathpa (PCD- 2819(Civil)/2023)",
+    "summary": "Road strengthening, drainage, parapets, and slope protection from the check post to BTRDT, RD 0.00 m to 476 m, at Nathpa Jhakri.",
+    "client": "SJVN Limited",
+    "tags": ["Highways & Patch Work"],
+    "category": "Highways & Patch Work",
+    "awarded_value": "Rs. 1.03 Cr",
+    "gross_value": "Rs. 0",
+    "numeric_value": 10263899.0,
     "status": "Completed"
   }
 ]

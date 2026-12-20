@@ -177,15 +177,15 @@ function shortenProjectTitle(name, max = 88) {
 }
 
 const CAREERS_CROSSLINKS = {
-  '95.0': {
+  '105': {
     label: 'Hiring: Site Engineer — Highways',
     href: 'apply.html?job=site-engineer',
   },
-  '67.0': {
+  '108': {
     label: 'Open roles on highway packages',
     href: 'careers.html#openings',
   },
-  '100.0': {
+  '104A': {
     label: 'Hiring: QA / QC Engineer',
     href: 'apply.html?job=qaqc',
   },
@@ -271,7 +271,7 @@ function renderProjects(projects) {
       <div class="card-content">
         <div class="card-tag">${escapeHtml(category)}${status ? ` · ${escapeHtml(status)}` : ''}</div>
         <h3 class="card-title">${escapeHtml(p.title || shortenProjectTitle(p.name))}</h3>
-        <p class="card-scope" title="${escapeHtml(p.name)}">${escapeHtml(shortenProjectTitle(p.name, 150))}</p>
+        <p class="card-scope" title="${escapeHtml(p.name)}">${escapeHtml(p.summary || shortenProjectTitle(p.name, 150))}</p>
         <div class="card-meta">
           <p>Client: <span>${escapeHtml(p.client || 'Not recorded')}</span></p>
           <p>Awarded value: <span>${escapeHtml(p.awarded_value || 'Not recorded')}</span></p>
