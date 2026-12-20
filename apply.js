@@ -322,6 +322,8 @@ function initApplicationForm(job) {
     payload.set('location', fields.location);
     payload.set('cover', fields.cover);
     payload.set('consent', 'true');
+    const honeypot = document.getElementById('apply-company-website');
+    payload.set('company_website', honeypot ? honeypot.value : '');
     payload.set('resume', resume, resume.name);
 
     submitBtn.textContent = 'Submitting…';

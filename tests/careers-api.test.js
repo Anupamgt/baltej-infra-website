@@ -4,6 +4,7 @@ const fs = require('fs');
 const os = require('os');
 const path = require('path');
 const { handleJobs, handleApplications, handleAdmin } = require('../lib/handlers');
+const { clientIp, LOCAL_CLIENT_IP_HEADER } = require('../lib/http');
 const { resetRateLimits } = require('../lib/rate-limit');
 const { MAX_REQUEST_BYTES, MAX_RESUME_BYTES } = require('../lib/limits');
 const { safeFilename, assertSafeResumeKey } = require('../lib/store');
@@ -56,10 +57,17 @@ function applyForm(overrides = {}) {
   return form;
 }
 
+function localIpHeaders(ip) {
+  return {
+    [LOCAL_CLIENT_IP_HEADER]: ip,
+    'x-forwarded-for': '198.51.100.1',
+  };
+}
+
 function applyRequest(form, ip = '203.0.113.10') {
   return jsonRequest('http://localhost/api/applications', {
     method: 'POST',
-    headers: { 'x-forwarded-for': ip },
+    headers: localIpHeaders(ip),
     body: form,
   });
 }
@@ -100,7 +108,7 @@ test('POST /api/applications stores a resume and admin can read it', async () =>
   assert.equal(createdBody.role, 'Site Engineer — Highways');
 
   const denied = await handleAdmin(
-    jsonRequest('http://localhost/api/admin', { headers: { 'x-forwarded-for': '203.0.113.11' } })
+    jsonRequest('http://localhost/api/admin', { headers: localIpHeaders('203.0.113.11') })
   );
   assert.equal(denied.status, 401);
 
@@ -116,7 +124,7 @@ test('POST /api/applications stores a resume and admin can read it', async () =>
 
   const resumeDenied = await handleAdmin(
     jsonRequest(`http://localhost/api/admin?resume=${createdBody.id}`, {
-      headers: { 'x-forwarded-for': '203.0.113.12' },
+      headers: localIpHeaders('203.0.113.12'),
     })
   );
   assert.equal(resumeDenied.status, 401);
@@ -162,7 +170,7 @@ test('POST /api/applications rejects an oversized body before parsing', async ()
       headers: {
         'content-type': 'multipart/form-data; boundary=oversized',
         'content-length': String(body.length),
-        'x-forwarded-for': '203.0.113.14',
+        ...localIpHeaders('203.0.113.14'),
       },
       body,
     })
@@ -191,7 +199,7 @@ test('POST /api/applications rejects a non-multipart content type', async () => 
       method: 'POST',
       headers: {
         'content-type': 'application/json',
-        'x-forwarded-for': '203.0.113.16',
+        ...localIpHeaders('203.0.113.16'),
       },
       body: JSON.stringify({ name: 'Nope' }),
     })
@@ -264,7 +272,7 @@ test('POST /api/applications is rate-limited per IP', async () => {
 
 test('admin routes require CAREERS_ADMIN_TOKEN and reject a missing bearer token', async () => {
   const missing = await handleAdmin(
-    jsonRequest('http://localhost/api/admin', { headers: { 'x-forwarded-for': '203.0.113.22' } })
+    jsonRequest('http://localhost/api/admin', { headers: localIpHeaders('203.0.113.22') })
   );
   assert.equal(missing.status, 401);
 
@@ -272,7 +280,7 @@ test('admin routes require CAREERS_ADMIN_TOKEN and reject a missing bearer token
     jsonRequest('http://localhost/api/admin', {
       headers: {
         authorization: 'Bearer wrong-token',
-        'x-forwarded-for': '203.0.113.22',
+        ...localIpHeaders('203.0.113.22'),
       },
     })
   );
@@ -289,13 +297,82 @@ test('admin routes require CAREERS_ADMIN_TOKEN and reject a missing bearer token
 test('failed admin auth is rate-limited per IP', async () => {
   process.env.CAREERS_ADMIN_RATE_LIMIT = '2';
   const ip = '203.0.113.23';
-  const headers = { authorization: 'Bearer nope', 'x-forwarded-for': ip };
+  const headers = { authorization: 'Bearer nope', ...localIpHeaders(ip) };
   const first = await handleAdmin(jsonRequest('http://localhost/api/admin', { headers }));
   const second = await handleAdmin(jsonRequest('http://localhost/api/admin', { headers }));
   const third = await handleAdmin(jsonRequest('http://localhost/api/admin', { headers }));
   assert.equal(first.status, 401);
   assert.equal(second.status, 401);
   assert.equal(third.status, 429);
+});
+
+test('local rate limiting ignores spoofed X-Forwarded-For', async () => {
+  process.env.CAREERS_APPLY_RATE_LIMIT = '1';
+  const headers = {
+    [LOCAL_CLIENT_IP_HEADER]: '203.0.113.30',
+    'x-forwarded-for': '198.51.100.30',
+  };
+  const first = await handleApplications(
+    jsonRequest('http://localhost/api/applications', {
+      method: 'POST',
+      headers,
+      body: applyForm({ email: 'local-one@example.com' }),
+    })
+  );
+  const second = await handleApplications(
+    jsonRequest('http://localhost/api/applications', {
+      method: 'POST',
+      headers: {
+        [LOCAL_CLIENT_IP_HEADER]: '203.0.113.30',
+        'x-forwarded-for': '198.51.100.31',
+      },
+      body: applyForm({ email: 'local-two@example.com' }),
+    })
+  );
+  assert.equal(first.status, 201);
+  assert.equal(second.status, 429);
+  assert.equal(
+    clientIp(jsonRequest('http://localhost/api/jobs', { headers: { 'x-forwarded-for': '198.51.100.99' } })),
+    'unknown'
+  );
+});
+
+test('Vercel rate limiting trusts forwarded client IPs', async () => {
+  process.env.VERCEL = '1';
+  process.env.CAREERS_ADMIN_RATE_LIMIT = '1';
+  const first = await handleAdmin(
+    jsonRequest('http://localhost/api/admin', {
+      headers: { authorization: 'Bearer nope', 'x-forwarded-for': '203.0.113.40' },
+    })
+  );
+  const secondSame = await handleAdmin(
+    jsonRequest('http://localhost/api/admin', {
+      headers: { authorization: 'Bearer nope', 'x-forwarded-for': '203.0.113.40' },
+    })
+  );
+  const otherIp = await handleAdmin(
+    jsonRequest('http://localhost/api/admin', {
+      headers: { authorization: 'Bearer nope', 'x-forwarded-for': '203.0.113.41' },
+    })
+  );
+  assert.equal(first.status, 401);
+  assert.equal(secondSame.status, 429);
+  assert.equal(otherIp.status, 401);
+});
+
+test('application save failures stay generic and name the public contact email', async () => {
+  const { publicFailure } = require('../lib/http');
+  const leaked = new Error("EACCES: permission denied, open '/workspace/data/careers/applications.json'");
+  const response = publicFailure(
+    leaked,
+    'The application could not be saved. If this keeps happening, email balltejinfra@gmail.com.'
+  );
+  const payload = await response.json();
+  assert.equal(response.status, 500);
+  assert.match(payload.error, /balltejinfra@gmail\.com/);
+  assert.equal(String(payload.error).includes('EACCES'), false);
+  assert.equal(String(payload.error).includes('/workspace'), false);
+  assert.equal(String(payload.error).includes('applications.json'), false);
 });
 
 test('Vercel refuses disk writes when Blob is not configured', async () => {

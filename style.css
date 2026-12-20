@@ -1632,6 +1632,15 @@ a.contact-row:hover {
   gap: 0.95rem;
 }
 
+.apply-honeypot {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .apply-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

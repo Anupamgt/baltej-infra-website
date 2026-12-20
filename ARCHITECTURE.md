@@ -11,7 +11,9 @@ The public website stays a static HTML/CSS/JS site. Hiring is a **standalone car
 | `apply.html` | Submits name, contact details, consent, and a resume to `POST /api/applications` |
 | `careers-admin.html` | Hiring inbox. Requires `CAREERS_ADMIN_TOKEN` |
 
-If `/api/jobs` is unavailable, the careers page falls back to `jobs.json` so openings still appear. Application submit does **not** fall back to `localStorage`. A failed save is shown as an error from the API.
+If `/api/jobs` is unavailable, the careers page falls back to `jobs.json` so openings still appear. Application submit does **not** fall back to `localStorage`. A failed save is shown as an error, with `balltejinfra@gmail.com` as the contact.
+
+Local `server.js` serves only public site files (HTML, CSS, JS, JSON, images, PDF, PPTX). Dotfiles, `.git`, `data/`, `node_modules`, `lib/`, `api/`, and `tests/` are not served. `jobs.json` stays readable. `/jobs` redirects to `/careers.html`; Vercel keeps the `/jobs` rewrite.
 
 ## API
 
@@ -31,11 +33,12 @@ Resume rules: PDF or Word (`.pdf`, `.doc`, `.docx`), matching MIME type when the
 - Oversized bodies are rejected **before** multipart or JSON parsing (`413`).
 - `POST /api/applications` accepts only `multipart/form-data`. Resume extension and content type are checked. Stored filenames are sanitized; resume reads reject path traversal in `resumeKey`.
 - Public `POST /api/applications` is rate-limited per IP. Failed `/api/admin` auth is rate-limited per IP. Limits are in-memory: fine for one local process; **on Vercel they are best-effort and per function instance**, not a global quota.
+- Forwarded client IPs (`X-Forwarded-For` and related headers) are trusted only when `VERCEL` is set. Locally, rate limits use the socket address.
 - `/api/admin` requires `CAREERS_ADMIN_TOKEN`. Comparison is timing-safe. The token is never logged. Resume download stays behind the same auth.
 - API responses send `Cache-Control: no-store, private` and `X-Content-Type-Options: nosniff`. Resumes are not publicly cacheable.
-- Clients receive generic error messages. Stack traces and internal paths stay in server logs.
+- Clients receive generic error messages. Stack traces, `EACCES`, and internal paths stay in server logs. Save failures tell the applicant to email `balltejinfra@gmail.com`.
 - On Vercel, applications are not written to the ephemeral disk if Blob is not configured (`503`).
-- Optional honeypot: if the form includes a non-empty `company_website` field, the API rejects the submission. Pages can add a visually hidden `company_website` input; humans should leave it empty.
+- The apply form includes a visually hidden `company_website` honeypot. If that field is non-empty, the API rejects the submission.
 
 ## Storage
 
@@ -56,6 +59,7 @@ Resume rules: PDF or Word (`.pdf`, `.doc`, `.docx`), matching MIME type when the
 | `CAREERS_APPLY_RATE_WINDOW_MS` | Optional | Optional | Application window in ms. Default `900000`. |
 | `CAREERS_ADMIN_RATE_LIMIT` | Optional | Optional | Max failed admin auth attempts per IP per window. Default `8`. |
 | `CAREERS_ADMIN_RATE_WINDOW_MS` | Optional | Optional | Admin auth window in ms. Default `900000`. |
+| `VERCEL` | Do not set | Set by the platform | Enables forwarded-IP trust and the Blob storage requirement. |
 
 `VERCEL` and `VERCEL_OIDC_TOKEN` are set by Vercel. Do not set `VERCEL` locally unless you are testing the Blob requirement.
 

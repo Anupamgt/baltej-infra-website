@@ -93,6 +93,17 @@
               <textarea id="apply-cover" name="cover" rows="3" maxlength="2000" placeholder="Short note for the hiring team"></textarea>
             </div>
 
+            <div class="apply-honeypot" aria-hidden="true">
+              <label for="apply-company-website">Company website</label>
+              <input
+                id="apply-company-website"
+                name="company_website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
             <input type="hidden" id="apply-role" name="role" value="" />
             <input type="hidden" id="apply-job-id" name="jobId" value="" />
             <input type="hidden" id="apply-linkedin" name="linkedin" value="" />

@@ -17,9 +17,16 @@ const MIME = {
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
+  '.gif': 'image/gif',
+  '.webp': 'image/webp',
+  '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
   '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
 };
+
+const PUBLIC_EXTENSIONS = new Set(Object.keys(MIME));
+const BLOCKED_TOP_LEVEL = new Set(['data', 'node_modules', 'lib', 'api', 'tests']);
+const BLOCKED_FILES = new Set(['server.js', 'package.json', 'package-lock.json']);
 
 function loadEnvFile(file) {
   if (!fs.existsSync(file)) return;
@@ -37,11 +44,40 @@ function loadEnvFile(file) {
 loadEnvFile(path.join(ROOT, '.env.local'));
 loadEnvFile(path.join(ROOT, '.env'));
 
+function isBlockedRelative(relPath) {
+  const parts = String(relPath || '')
+    .split(path.sep)
+    .filter(Boolean);
+  if (parts.some((part) => part.startsWith('.'))) return true;
+  if (parts.length && BLOCKED_TOP_LEVEL.has(parts[0])) return true;
+  if (parts.length === 1 && BLOCKED_FILES.has(parts[0])) return true;
+  return false;
+}
+
 function safePath(urlPath) {
-  const decoded = decodeURIComponent(urlPath.split('?')[0]);
-  const resolved = path.normalize(path.join(ROOT, decoded));
-  if (!resolved.startsWith(ROOT)) return null;
+  let decoded;
+  try {
+    decoded = decodeURIComponent(String(urlPath || '').split('?')[0]);
+  } catch (_) {
+    return null;
+  }
+  if (!decoded || decoded.includes('\0')) return null;
+
+  const relative = decoded.replace(/^\/+/, '');
+  const rootResolved = path.resolve(ROOT);
+  const resolved = path.resolve(rootResolved, relative);
+  if (resolved !== rootResolved && !resolved.startsWith(rootResolved + path.sep)) {
+    return null;
+  }
+
+  const rel = path.relative(rootResolved, resolved);
+  if (isBlockedRelative(rel)) return null;
   return resolved;
+}
+
+function isPublicFile(filePath) {
+  const ext = path.extname(filePath).toLowerCase();
+  return PUBLIC_EXTENSIONS.has(ext);
 }
 
 async function sendApi(req, res, handler) {
@@ -63,23 +99,36 @@ const server = http.createServer(async (req, res) => {
       return await sendApi(req, res, handleAdmin);
     }
 
+    if (url.pathname === '/jobs' || url.pathname === '/jobs/') {
+      res.writeHead(302, { Location: '/careers.html' });
+      res.end();
+      return;
+    }
+
     let filePath = safePath(url.pathname === '/' ? '/index.html' : url.pathname);
     if (!filePath) {
-      res.writeHead(400);
-      res.end('Bad request');
+      res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+      res.end('Not found');
       return;
     }
     if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
       filePath = path.join(filePath, 'index.html');
+      const directoryIndex = safePath('/' + path.relative(path.resolve(ROOT), filePath));
+      if (!directoryIndex) {
+        res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
+        res.end('Not found');
+        return;
+      }
+      filePath = directoryIndex;
     }
-    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile() || !isPublicFile(filePath)) {
       res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' });
       res.end('Not found');
       return;
     }
 
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { 'content-type': MIME[ext] || 'application/octet-stream' });
+    res.writeHead(200, { 'content-type': MIME[ext] });
     fs.createReadStream(filePath).pipe(res);
   } catch (err) {
     const status = err && err.status === 413 ? 413 : 500;
