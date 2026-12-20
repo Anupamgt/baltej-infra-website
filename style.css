@@ -1926,10 +1926,16 @@ a.contact-row:hover {
   align-items: center;
 }
 
+.admin-toolbar-actions .btn-primary,
+.admin-toolbar-actions .btn-ghost,
+.admin-signout {
+  padding: 0.65rem 1.1rem;
+  white-space: nowrap;
+}
+
 .admin-signout {
   color: var(--c-ink);
   border-color: var(--c-line);
-  white-space: nowrap;
 }
 
 .admin-list {

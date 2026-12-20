@@ -337,10 +337,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const job = await saveJob(payload, editing ? 'PATCH' : 'POST');
       if (!job) return;
       closeForm();
-      const publishedNote = job.status === 'published'
-        ? ' It is visible on the careers page.'
-        : ' It is saved as unpublished.';
-      await loadJobs((editing ? 'Job updated.' : 'Job saved.') + publishedNote);
+      const message = job.status === 'published'
+        ? (editing ? 'Job updated. It is visible on the careers page.' : 'Job saved. It now appears on the careers page.')
+        : (editing ? 'Job updated and kept unpublished.' : 'Job saved as unpublished.');
+      await loadJobs(message);
     } catch (_) {
       showFormError('The job could not be saved. Check your connection and try again.');
     } finally {
