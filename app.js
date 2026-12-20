@@ -258,14 +258,6 @@ function renderProjects(projects) {
     card.style.animationDelay = `${index * 0.04}s`;
     if (p.id) card.dataset.projectId = p.id;
 
-    let gradeClass = '';
-    const grade = (p.quality_grade || '').toLowerCase();
-    if (grade.includes('outstanding') || grade.includes('very good')) {
-      gradeClass = 'style="background:#E8F5EE;color:#1D6B3B"';
-    } else if (grade.includes('good') || grade.includes('satisfactory')) {
-      gradeClass = 'style="background:#EBF3FB;color:#2E75B6"';
-    }
-
     const cross = CAREERS_CROSSLINKS[String(p.id)] || null;
     if (cross) card.classList.add('has-careers-link');
     const crossHtml = cross
@@ -283,7 +275,6 @@ function renderProjects(projects) {
         <div class="card-meta">
           <p>Client: <span>${escapeHtml(p.client || 'Not recorded')}</span></p>
           <p>Awarded value: <span>${escapeHtml(p.awarded_value || 'Not recorded')}</span></p>
-          <p>Quality grade: <span class="quality-badge" ${gradeClass}>${escapeHtml(p.quality_grade || 'Not rated')}</span></p>
         </div>
         ${crossHtml}
       </div>
@@ -495,21 +486,26 @@ function initContactForm() {
 
 // --- 8. Clients Carousel ---
 function initCarousel() {
-  const track = document.getElementById('client-track');
-  const prevBtn = document.getElementById('client-prev');
-  const nextBtn = document.getElementById('client-next');
+  const container = document.getElementById('client-track');
+  const track = container?.querySelector('.carousel-track');
+  const group = track?.querySelector('.carousel-group');
+  if (!container || !track || !group) return;
 
-  if (!track || !prevBtn || !nextBtn) return;
-
-  const scrollAmount = 250;
-
-  const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-
-  prevBtn.addEventListener('click', () => {
-    track.scrollBy({ left: -scrollAmount, behavior });
+  const clone = group.cloneNode(true);
+  clone.setAttribute('aria-hidden', 'true');
+  clone.querySelectorAll('img').forEach((img) => {
+    img.alt = '';
   });
+  track.appendChild(clone);
 
-  nextBtn.addEventListener('click', () => {
-    track.scrollBy({ left: scrollAmount, behavior });
+  const syncMotion = () => {
+    container.classList.toggle('is-rotating', !prefersReducedMotion());
+  };
+
+  syncMotion();
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', syncMotion);
+  new MutationObserver(syncMotion).observe(document.body, {
+    attributes: true,
+    attributeFilter: ['data-reduced-motion'],
   });
 }

@@ -4,57 +4,59 @@ body {
   font-family: var(--font-body);
 }
 
-h1, h2, h3, .brand-mark, .section-title {
+h1,
+h2,
+h3,
+.brand-mark,
+.section-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .main-header,
 .careers-header {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(247, 244, 238, 0.96);
   border-bottom: 1px solid var(--line);
+}
+
+.btn-primary,
+.btn-ghost {
+  border-radius: var(--radius);
 }
 
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
-  border-radius: 0;
 }
 
-.btn-ghost,
-.filter-btn,
-.careers-team-card,
+.filter-btn {
+  border-radius: var(--radius-pill);
+}
+
 .careers-search,
 .careers-featured,
+.careers-apply-inner,
 .contact-form-wrap,
 .apply-form-panel,
 .admin-panel,
 .admin-card {
-  border-radius: 0;
+  border-radius: var(--radius-lg);
+}
+
+.careers-team-card,
+.careers-life-item,
+.careers-job-card {
+  border-radius: var(--radius);
 }
 
 .careers-hero {
-  background:
-    radial-gradient(900px 360px at 90% 0%, rgba(2, 77, 135, 0.08), transparent 62%),
-    var(--bg);
+  background: var(--bg);
 }
 
 .careers-hero h1 {
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  line-height: 0.98;
-  max-width: 16ch;
-  text-wrap: balance;
-}
-
-.careers-kicker,
-.eyebrow,
-.apply-role-label {
   color: var(--brand);
-  letter-spacing: 0.02em;
-  text-transform: none;
-  font-weight: 650;
 }
 
 .careers-team-card,
@@ -63,14 +65,26 @@ h1, h2, h3, .brand-mark, .section-title {
   background: var(--surface);
 }
 
+.page-careers .section-title,
+.page-apply .section-title,
+.page-careers-admin .section-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.2;
+  max-width: 18ch;
+}
+
 .slide h1,
 .slide h2 {
   font-family: var(--font-display);
 }
 
 .dossier-bar {
-  background: var(--bg);
+  background: rgba(247, 244, 238, 0.96);
   border-bottom: 1px solid var(--line);
+}
+
+.page-apply .apply-page {
+  padding-top: 2.4rem;
 }
 
 @media (hover: hover) {

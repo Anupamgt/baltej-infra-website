@@ -58,7 +58,7 @@
   <header class="main-header studio-header" id="navbar">
     <div class="studio-nav">
       <a href="#home" class="brand" aria-label="Baltej Infra LLP home">
-        <span class="brand-mark">Baltej Infra</span>
+        <img class="brand-logo" src="images/logo-baltej.svg" alt="" width="168" height="56" />
       </a>
       <button class="mobile-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <span></span><span></span><span></span>
@@ -77,7 +77,6 @@
   <main id="main">
     <section id="home" class="studio-hero">
       <div class="studio-hero-copy">
-        <p class="studio-kicker">Jaipur and Panchkula</p>
         <h1>Highway and power civil works.</h1>
         <p class="studio-hero-lead">Baltej Infra LLP builds and restores roads, dam access, and substation packages for public agencies and EPC contractors.</p>
       </div>
@@ -95,10 +94,12 @@
     </section>
 
     <section id="intro" class="studio-section studio-intro" aria-labelledby="intro-heading">
-      <p class="studio-kicker">The firm</p>
-      <div class="studio-intro-copy">
+      <div>
+        <p class="studio-kicker">The firm</p>
         <h2 id="intro-heading">Check the package before award.</h2>
-        <p>Each listed job names the client, the awarded value, the status, and the quality grade. Site teams work mountain corridors in Himachal Pradesh and plains packages in Punjab, Telangana, and other states.</p>
+      </div>
+      <div class="studio-intro-copy">
+        <p>Each listed job names the client, the awarded value, and the status. Site teams work mountain corridors in Himachal Pradesh and plains packages in Punjab, Telangana, and other states.</p>
         <p>Hire Baltej as the turnkey contractor, or as the civil package under a larger EPC contract. Measurement books, RA bills, and quality records follow the client format.</p>
         <div class="studio-intro-links">
           <a href="#contact">Send a package</a>
@@ -144,7 +145,7 @@
           <img class="work-fallback" id="work-fallback" src="images/models/highway-overpass.webp" alt="" width="1024" height="1024" />
         </div>
         <div class="studio-work-list">
-          <article class="work-item is-active" data-model="overpass">
+          <article class="work-item is-active" data-model="overpass" data-tone="slate">
             <p class="work-index">01 / Highways</p>
             <h3>NH-3 flood restoration, Punjab</h3>
             <p>Permanent repair of carriageway damage after heavy rainfall and floods on NH-3 in Punjab.</p>
@@ -154,7 +155,7 @@
               <div><dt>Status</dt><dd>Completed</dd></div>
             </dl>
           </article>
-          <article class="work-item" data-model="arch">
+          <article class="work-item" data-model="arch" data-tone="teal">
             <p class="work-index">02 / Power access</p>
             <h3>Sunni Dam access road</h3>
             <p>SJVN awarded a 7/9 metre access road from the proposed steel truss bridge to the dam top, on the right bank.</p>
@@ -164,7 +165,7 @@
               <div><dt>Status</dt><dd>Completed</dd></div>
             </dl>
           </article>
-          <article class="work-item" data-model="truss">
+          <article class="work-item" data-model="truss" data-tone="ochre">
             <p class="work-index">03 / Bridge safety</p>
             <h3>NH-44 Kupti bridge black-spot works</h3>
             <p>Safety works on a MoRTH black spot: RCC crash barrier, highway lighting, and thrie-beam barrier on the Kupti bridge and its approaches.</p>
@@ -174,7 +175,7 @@
               <div><dt>Status</dt><dd>In progress</dd></div>
             </dl>
           </article>
-          <article class="work-item" data-model="overpass">
+          <article class="work-item" data-model="overpass" data-tone="brij">
             <p class="work-index">04 / Power civil</p>
             <h3>BRIJ substation civil works</h3>
             <p>Civil works for the BRIJ substation: transformer and reactor foundations, firewall, building, and associated civil work under a larger EPC contract.</p>
@@ -274,7 +275,7 @@
           <p class="work-index">04</p>
           <div>
             <h3>Measure and hand over</h3>
-            <p>Measurement books and RA bills in the client format. Every listed package carries a Satisfactory quality grade.</p>
+            <p>Measurement books and RA bills in the client format.</p>
           </div>
         </li>
       </ol>
@@ -300,7 +301,7 @@
           <div>
             <p class="studio-kicker">Projects</p>
             <h2 class="section-title">The full list.</h2>
-            <p class="section-lead">Each record shows the client, awarded value, status, and quality grade. The default view is packages of Rs. 1 crore and above.</p>
+            <p class="section-lead">Each record shows the client, awarded value, and status. The default view is packages of Rs. 1 crore and above.</p>
           </div>
           <p class="portfolio-count" id="portfolio-count" aria-live="polite">Loading projects</p>
         </div>
@@ -326,12 +327,9 @@
         </div>
 
         <div class="carousel-wrapper">
-          <button class="carousel-nav prev" id="client-prev" type="button" aria-label="Previous clients">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
-          </button>
-
           <div class="carousel-track-container" id="client-track" tabindex="0" role="region" aria-label="Client logos">
             <div class="carousel-track">
+              <div class="carousel-group">
               <div class="client-card" title="National Highways Authority of India">
                 <img src="images/logo-nhai.png" alt="NHAI" class="client-logo" width="130" height="64" loading="lazy">
               </div>
@@ -365,12 +363,9 @@
               <div class="client-card" title="Airports Authority of India">
                 <img src="images/logo-aai.png" alt="Airports Authority of India" class="client-logo" width="130" height="64" loading="lazy">
               </div>
+              </div>
             </div>
           </div>
-
-          <button class="carousel-nav next" id="client-next" type="button" aria-label="Next clients">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
-          </button>
         </div>
       </div>
     </section>
@@ -430,9 +425,9 @@
   </main>
 
   <footer class="main-footer">
-    <div class="container footer-content">
+    <div class="footer-content">
       <div class="brand">
-        <span class="brand-mark">Baltej Infra</span>
+        <img class="brand-logo" src="images/logo-baltej.svg" alt="Baltej Infra LLP" width="168" height="56" />
       </div>
       <p>&copy; 2026 M/s Baltej Infra LLP. <a href="#portfolio">Projects</a> · <a href="careers.html">Careers</a> · <a href="dossier.html">Dossier</a></p>
       <p class="footer-note">Bridge models are illustrations, not Baltej sites.</p>

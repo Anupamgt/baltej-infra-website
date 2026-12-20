@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 146" role="img" aria-label="Baltej Infra LLP">
+  <rect x="8" y="8" width="204" height="38" fill="#111111"/>
+  <rect x="20" y="54" width="180" height="38" fill="#111111"/>
+  <rect x="44" y="100" width="132" height="38" fill="#111111"/>
+  <text x="110" y="34" text-anchor="middle" fill="#ffffff" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="5.5">BALTEJ</text>
+  <text x="110" y="80" text-anchor="middle" fill="#ffffff" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="5.5">INFRA</text>
+  <text x="110" y="126" text-anchor="middle" fill="#ffffff" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="18" font-weight="700" letter-spacing="5.5">LLP</text>
+</svg>
