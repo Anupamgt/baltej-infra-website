@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#ffffff"/>
-  <rect x="3" y="3" width="58" height="58" fill="none" stroke="#024d87" stroke-width="3"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Source Sans 3, Segoe UI, sans-serif" font-size="30" font-weight="700" fill="#c8102e">B</text>
+  <rect width="64" height="64" fill="#f7f4ee"/>
+  <rect x="8" y="16" width="48" height="9" fill="#111111"/>
+  <rect x="12" y="28" width="40" height="9" fill="#111111"/>
+  <rect x="18" y="40" width="28" height="9" fill="#111111"/>
 </svg>

@@ -1,18 +1,24 @@
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --band: #e2f0f5;
-  --ink: #2c2c2c;
-  --muted: #3b3b3b;
-  --accent: #c8102e;
-  --accent-hover: #9e0c24;
+  --bg: #f7f4ee;
+  --surface: #fffdf9;
+  --band: #efe6d6;
+  --ink: #1c2428;
+  --muted: #3d474c;
+  --tone-slate: #1d4e63;
+  --tone-teal: #1f4f4a;
+  --tone-ochre: #8a6232;
+  --wash-slate: #d7e4ea;
+  --wash-teal: #d5e6e3;
+  --wash-ochre: #efe4cf;
+  --accent: #1d4e63;
+  --accent-hover: #163c4c;
   --on-accent: #ffffff;
-  --brand: #024d87;
-  --brand-hover: #013a66;
-  --mark: #ffcc28;
-  --link: #024d87;
-  --line: #d5dde3;
-  --focus: #024d87;
+  --brand: #1d4e63;
+  --brand-hover: #163c4c;
+  --mark: #8a6232;
+  --link: #1d4e63;
+  --line: #ddd4c6;
+  --focus: #1d4e63;
   --danger: #9f1239;
   --ok: #166534;
   --shadow: none;
@@ -22,7 +28,7 @@
 
   --container-max: 1120px;
   --section-pad: clamp(3.5rem, 7vw, 6rem) 0;
-  --header-h: 4.5rem;
+  --header-h: 5.6rem;
   --radius: 10px;
   --radius-sm: 6px;
   --tr: 180ms ease;
@@ -258,7 +264,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(247, 244, 238, 0.96);
   border-bottom: 1px solid transparent;
   padding: 0.85rem 0;
 }
@@ -279,9 +285,23 @@ textarea {
 
 .brand {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
   line-height: 1.05;
   color: var(--ink);
+}
+
+.brand-logo {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
 }
 
 .brand-mark {
@@ -1868,8 +1888,8 @@ textarea {
 }
 
 .page-journal {
-  --bg: #ffffff;
-  --band: #e2f0f5;
+  --bg: #f7f4ee;
+  --band: #efe6d6;
 }
 
 .journal-hero {
