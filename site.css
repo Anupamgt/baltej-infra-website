@@ -4,10 +4,14 @@ body {
   font-family: var(--font-body);
 }
 
-h1, h2, h3, .brand-mark, .section-title {
+h1,
+h2,
+h3,
+.brand-mark,
+.section-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
 
 .main-header,
@@ -36,25 +40,25 @@ h1, h2, h3, .brand-mark, .section-title {
 }
 
 .careers-hero {
-  background:
-    radial-gradient(900px 360px at 90% 0%, rgba(29, 78, 99, 0.08), transparent 62%),
-    var(--bg);
+  background: var(--bg);
+  padding: clamp(3.2rem, 7vw, 5.2rem) 0 2.6rem;
+}
+
+.careers-hero-inner {
+  max-width: 46rem;
 }
 
 .careers-hero h1 {
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-  line-height: 0.98;
-  max-width: 16ch;
-  text-wrap: balance;
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  line-height: 1.08;
+  max-width: 18ch;
+  color: var(--brand);
 }
 
-.careers-kicker,
-.eyebrow,
-.apply-role-label {
-  color: var(--brand);
-  letter-spacing: 0.02em;
-  text-transform: none;
-  font-weight: 650;
+.careers-hero-lead {
+  max-width: 38rem;
+  font-size: 1.08rem;
+  line-height: 1.55;
 }
 
 .careers-team-card,
@@ -63,14 +67,26 @@ h1, h2, h3, .brand-mark, .section-title {
   background: var(--surface);
 }
 
+.page-careers .section-title,
+.page-apply .section-title,
+.page-careers-admin .section-title {
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.2;
+  max-width: 18ch;
+}
+
 .slide h1,
 .slide h2 {
   font-family: var(--font-display);
 }
 
 .dossier-bar {
-  background: var(--bg);
+  background: rgba(247, 244, 238, 0.96);
   border-bottom: 1px solid var(--line);
+}
+
+.page-apply .apply-page {
+  padding-top: 2.4rem;
 }
 
 @media (hover: hover) {

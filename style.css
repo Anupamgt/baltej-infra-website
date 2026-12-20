@@ -18,19 +18,21 @@
   --mark: #8a6232;
   --link: #1d4e63;
   --line: #ddd4c6;
+  --line-strong: #6f675f;
   --focus: #1d4e63;
   --danger: #9f1239;
   --ok: #166534;
   --shadow: none;
 
-  --font-display: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --font-body: "Source Sans 3", "Segoe UI", sans-serif;
 
-  --container-max: 1120px;
+  --container-max: 1240px;
   --section-pad: clamp(3.5rem, 7vw, 6rem) 0;
   --header-h: 4.7rem;
-  --radius: 10px;
-  --radius-sm: 6px;
+  --gutter: 4vw;
+  --radius: 0;
+  --radius-sm: 0;
   --tr: 180ms ease;
 }
 
@@ -47,6 +49,8 @@
   --mark: #000000;
   --link: #003366;
   --line: #000000;
+  --line-strong: #000000;
+  --on-accent: #ffffff;
   --focus: #003366;
   --shadow: none;
 }
@@ -88,9 +92,20 @@ body {
   font-family: var(--font-body);
   background: var(--bg);
   color: var(--ink);
-  line-height: 1.6;
+  line-height: 1.55;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 a {
@@ -142,20 +157,29 @@ textarea {
 }
 
 .container {
-  width: min(92%, var(--container-max));
-  margin: 0 auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
 .section-pad {
   padding: var(--section-pad);
 }
 
-.eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.92rem;
-  font-weight: 600;
-  color: var(--accent);
+.eyebrow,
+.careers-kicker,
+.apply-role-label,
+.page-dossier .slide-kicker {
+  display: inline-block;
   margin-bottom: 0.55rem;
+  color: var(--brand);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .section-title {
@@ -215,7 +239,7 @@ textarea {
 }
 
 .btn-ghost {
-  background: var(--surface);
+  background: transparent;
   color: var(--ink);
   border-color: var(--line);
 }
@@ -248,11 +272,17 @@ textarea {
 
 .utility-bar-inner {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
-  padding: 0.45rem 0;
+  width: 100%;
+  max-width: none;
+  min-height: 2.3rem;
+  margin: 0;
+  padding: 0.35rem var(--gutter);
   color: #ffffff;
+  font-size: 0.88rem;
 }
 
 .utility-bar a {
@@ -265,8 +295,8 @@ textarea {
   top: 0;
   z-index: 100;
   background: rgba(247, 244, 238, 0.96);
-  border-bottom: 1px solid transparent;
-  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0;
 }
 
 .main-header.scrolled,
@@ -276,11 +306,17 @@ textarea {
   border-bottom-color: var(--line);
 }
 
-.nav-container {
+.nav-container,
+.studio-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  width: 100%;
+  max-width: none;
+  min-height: var(--header-h);
+  margin: 0;
+  padding: 0 var(--gutter);
 }
 
 .brand {
@@ -326,9 +362,12 @@ textarea {
 }
 
 .nav-links a {
-  font-size: 0.98rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
   font-weight: 500;
-  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -340,7 +379,9 @@ textarea {
 }
 
 .nav-links .nav-cta {
+  background: var(--brand);
   color: var(--on-accent);
+  border: 1px solid var(--brand);
   padding: 0.55rem 1rem;
 }
 
@@ -892,7 +933,7 @@ textarea {
   border: 1px solid var(--line);
   color: var(--ink);
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: 0;
 }
 
 .filter-btn.active {
@@ -1065,7 +1106,7 @@ textarea {
 .contact-form-wrap {
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius) + 4px);
+  border-radius: 0;
   padding: 1.3rem;
 }
 
@@ -1097,7 +1138,7 @@ textarea {
   width: 100%;
   min-height: 44px;
   background: var(--surface);
-  border: 1px solid #8aa094;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   padding: 0.7rem 0.8rem;
   color: var(--ink);
@@ -1123,8 +1164,8 @@ textarea {
 
 .main-footer {
   background: var(--band);
-  padding: 1.6rem 0;
-  border-top: 1px solid var(--line);
+  padding: 1.6rem 0 5.2rem;
+  border-top: 3px solid var(--brand);
 }
 
 .footer-content {
@@ -1133,6 +1174,10 @@ textarea {
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 var(--gutter);
 }
 
 .footer-content p,
@@ -1150,7 +1195,7 @@ textarea {
 .a11y-btn {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: 0;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -1221,17 +1266,24 @@ textarea {
   max-width: 46rem;
 }
 
-.careers-kicker {
+.careers-hero h1 {
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
   font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 0.7rem;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  max-width: 18ch;
+  margin-bottom: 0.2rem;
+  color: var(--brand);
 }
 
-.careers-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 5vw, 3.3rem);
-  line-height: 1.1;
-  margin-bottom: 0.8rem;
+.careers-hero h1::after,
+.page-dossier .slide h1::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 3px;
+  margin: 0.85rem 0 0.9rem;
+  background: var(--mark);
 }
 
 .careers-hero-lead {
@@ -1299,10 +1351,29 @@ textarea {
   cursor: default;
 }
 
+.careers-team-card .cap-index {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.22rem 0.5rem;
+  background: var(--tone-slate);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.careers-team-card:nth-child(2) .cap-index {
+  background: var(--tone-teal);
+}
+
+.careers-team-card:nth-child(3) .cap-index {
+  background: var(--tone-ochre);
+}
+
 .careers-team-card h3,
 .careers-life-item h3 {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   margin-bottom: 0.4rem;
 }
 
@@ -1448,16 +1519,10 @@ textarea {
   font-weight: 600;
 }
 
-.apply-role-label {
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 0.3rem;
-}
-
 .apply-role-banner h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 4vw, 2.1rem);
-  margin-bottom: 0.3rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 0.35rem;
+  color: var(--brand);
 }
 
 .apply-job-meta {
@@ -1475,7 +1540,7 @@ textarea {
   font-size: 0.85rem;
   color: var(--muted);
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.25rem 0.55rem;
   background: var(--surface);
 }
@@ -1518,7 +1583,7 @@ textarea {
 }
 
 .resume-dropzone {
-  border: 1.5px dashed #8aa094;
+  border: 1.5px dashed var(--line-strong);
   background: var(--bg);
   padding: 1.2rem 1rem;
   cursor: pointer;
@@ -1638,9 +1703,9 @@ textarea {
 }
 
 .admin-shell h1 {
-  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.8rem);
-  margin: 0.3rem 0 0.7rem;
+  margin: 0.15rem 0 0.7rem;
+  color: var(--brand);
 }
 
 .admin-lead {
@@ -1696,7 +1761,7 @@ textarea {
 
 .admin-status {
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 0;
   padding: 0.2rem 0.55rem;
 }
 
@@ -1708,8 +1773,9 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.7rem 1.25rem;
-  background: var(--surface);
+  min-height: var(--header-h);
+  padding: 0.55rem var(--gutter);
+  background: rgba(247, 244, 238, 0.96);
   border-bottom: 1px solid var(--line);
 }
 
@@ -1720,9 +1786,9 @@ textarea {
 }
 
 .page-dossier .deck {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 4rem;
+  max-width: none;
+  margin: 0;
+  padding: 1.5rem var(--gutter) 6rem;
   display: grid;
   gap: 1.1rem;
 }
@@ -1734,17 +1800,15 @@ textarea {
   padding: clamp(1.4rem, 3vw, 2.4rem);
 }
 
-.page-dossier .slide-kicker {
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
-}
-
 .page-dossier .slide h1,
 .page-dossier .slide h2 {
-  font-family: var(--font-display);
-  line-height: 1.15;
-  margin-bottom: 0.8rem;
+  line-height: 1.12;
+  margin-bottom: 0.35rem;
+}
+
+.page-dossier .slide h1 {
+  color: var(--brand);
+  font-size: clamp(2.2rem, 4vw, 3.2rem);
 }
 
 .page-dossier .slide p,
@@ -1831,6 +1895,20 @@ textarea {
 }
 
 @media (max-width: 760px) {
+  .page-dossier .dossier-bar {
+    flex-wrap: wrap;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+  }
+
+  .page-dossier .dossier-actions {
+    width: 100%;
+  }
+
+  .page-dossier .dossier-actions a {
+    flex: 1;
+  }
+
   .mobile-toggle {
     display: flex;
   }
@@ -1940,11 +2018,10 @@ textarea {
 }
 
 .journal-hero-copy {
-  background: rgba(247, 250, 245, 0.94);
-  border: 1px solid rgba(195, 208, 190, 0.9);
-  border-radius: 16px;
+  background: rgba(247, 244, 238, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 0;
   padding: 1.6rem 1.5rem 1.5rem;
-  backdrop-filter: blur(10px);
 }
 
 .journal-hero h1 {
@@ -1958,17 +2035,17 @@ textarea {
 
 .journal-plate {
   margin: 0;
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 0;
   padding: 0.7rem 0.7rem 0.9rem;
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 
 .journal-plate img {
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 0;
 }
 
 .journal-plate figcaption {
