@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idea 1: Gallery wall | Baltej Infra LLP</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="ideas.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+<body class="idea-gallery">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="review-bar">
+    <p>Idea 1 of 3 · Gallery wall · 2D preview</p>
+    <nav aria-label="Other ideas">
+      <a href="index.html">All ideas</a>
+      <a href="atlas.html">Corridor atlas</a>
+      <a href="journal.html">Public works journal</a>
+      <a href="../index.html">Current site</a>
+    </nav>
+  </div>
+  <header class="idea-header">
+    <a class="idea-brand" href="#main">Baltej Infra<span>LLP</span></a>
+    <button class="idea-menu" type="button" aria-expanded="false" aria-controls="idea-nav" aria-label="Open menu">Menu</button>
+    <nav class="idea-nav" id="idea-nav">
+      <a href="#works">Works</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+      <a href="../careers.html">Careers</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap gallery-hero">
+      <div>
+        <h1>A wall of roads, crossings, and the work that keeps them open.</h1>
+        <p>M/s Baltej Infra LLP builds and repairs national highways, hydro-power civil works, and mountain roads from Jaipur and Panchkula. The paintings here are public-domain works. They are not photographs of Baltej sites.</p>
+        <p><a class="btn btn-main" href="#contact">Send project details</a></p>
+      </div>
+      <figure>
+        <img src="../images/art/daniell-rope-bridge.jpg" alt="Oil painting of a rope bridge across a Himalayan river, with mountains behind and a fort on a rock." width="1280" height="1010" />
+        <figcaption>Thomas Daniell, The Rope Bridge at Serinagur, c. 1800. Yale Center for British Art.</figcaption>
+      </figure>
+    </section>
+
+    <section id="works" class="wrap">
+      <h2>Works on the wall</h2>
+      <div class="wall">
+        <figure class="wide">
+          <img src="../images/art/cropsey-starrucca-viaduct.jpg" alt="Landscape painting of a long stone viaduct crossing a river valley." width="1280" height="767" />
+          <figcaption>Jasper Francis Cropsey, Starrucca Viaduct, Pennsylvania, 1865. Toledo Museum of Art.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/art/monet-highway-bridge.jpg" alt="Painting of a wooden highway bridge under repair above still water." width="1280" height="947" />
+          <figcaption>Claude Monet, The Highway Bridge under repair, 1872. National Gallery of Canada.</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/art/trouillebert-bridge-construction.jpg" alt="Painting of workers on a timber railway bridge under construction." width="1280" height="875" />
+          <figcaption>Paul Désiré Trouillebert, Bridge over the Cours de Vincennes, 1888. Cleveland Museum of Art.</figcaption>
+        </figure>
+        <figure class="wide">
+          <img src="../images/art/rakeman-macadam-road.jpg" alt="Illustration of workers breaking stone and laying a macadam road." width="580" height="429" />
+          <figcaption>Carl Rakeman, Construction of a macadam road, 1823. U.S. Bureau of Public Roads.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="packages" class="wrap">
+      <h2>Named packages on record</h2>
+      <div class="quiet-list">
+        <article>
+          <div>
+            <h3>NH-3 flood restoration, Punjab</h3>
+            <p>Permanent rectification after heavy rainfall and floods. Ganeshgarhia Construction.</p>
+          </div>
+          <p>Rs. 8.05 Cr</p>
+        </article>
+        <article>
+          <div>
+            <h3>BRIJ substation civil works</h3>
+            <p>Transformer, reactor, firewall, building, and associated civil works. GR Infraprojects. In progress.</p>
+          </div>
+          <p>Rs. 4.51 Cr</p>
+        </article>
+        <article>
+          <div>
+            <h3>NH-5 protection works, Parwanoo-Solan</h3>
+            <p>Protection work on the four-laned Himachal section. GR Infraprojects.</p>
+          </div>
+          <p>Rs. 3.85 Cr</p>
+        </article>
+      </div>
+      <p><a href="../index.html#portfolio">See the full project list on the current site</a></p>
+    </section>
+
+    <section id="contact" class="wrap gallery-contact">
+      <div>
+        <h2>Send a package or a site question</h2>
+        <p>Offices in Jaipur and Panchkula. Phone <a href="tel:01724331410">01724 331410</a>. Email <a href="mailto:balltejinfra@gmail.com">balltejinfra@gmail.com</a>.</p>
+      </div>
+      <form class="idea-form" id="idea-form" novalidate>
+        <label for="idea-name">Full name
+          <input id="idea-name" name="name" autocomplete="name" required />
+        </label>
+        <p class="field-error" id="idea-name-error" hidden></p>
+        <label for="idea-email">Email address
+          <input id="idea-email" name="email" type="email" autocomplete="email" required />
+        </label>
+        <p class="field-error" id="idea-email-error" hidden></p>
+        <label for="idea-message">Scope, location, and timeline
+          <textarea id="idea-message" name="message" required></textarea>
+        </label>
+        <p class="field-error" id="idea-message-error" hidden></p>
+        <button class="btn btn-main" type="submit">Send enquiry</button>
+        <p id="idea-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-foot wrap">
+    <p>Public-domain sources: Daniell, Cropsey, Monet, Trouillebert, and Rakeman on Wikimedia Commons.</p>
+  </footer>
+  <script src="ideas.js"></script>
+</body>
+</html>

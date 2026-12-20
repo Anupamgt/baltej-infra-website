@@ -1,0 +1,520 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  margin: 0;
+  line-height: 1.55;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.7rem 1rem;
+}
+
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+.review-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem 1.2rem;
+  padding: 0.55rem 4%;
+  font-size: 0.92rem;
+}
+
+.review-bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.idea-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 4%;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.idea-brand {
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.idea-brand span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.idea-menu {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+.idea-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.1rem;
+  align-items: center;
+}
+
+.idea-nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(92%, 1120px);
+  margin: 0 auto;
+}
+
+.idea-form {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.idea-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 600;
+}
+
+.idea-form input,
+.idea-form textarea {
+  min-height: 44px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid currentColor;
+  background: #fff;
+  color: inherit;
+}
+
+.idea-form textarea {
+  min-height: 7rem;
+}
+
+.field-error {
+  margin: 0;
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.65rem 1.1rem;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.site-foot {
+  padding: 1.4rem 4% 2rem;
+}
+
+/* Chooser */
+.idea-index {
+  background: #f4f7f5;
+  color: #1c2822;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+.idea-index .review-bar,
+.idea-index .idea-header,
+.idea-index .site-foot {
+  background: #fff;
+  border-bottom: 1px solid #c9d4cc;
+}
+
+.idea-index h1,
+.idea-index h2 {
+  font-family: Fraunces, Palatino, serif;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.idea-index h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  max-width: 16ch;
+}
+
+.chooser {
+  display: grid;
+  gap: 1.2rem;
+  padding: 2.5rem 0 3.5rem;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.2rem;
+  background: #fff;
+  border: 1px solid #c9d4cc;
+  padding: 1rem;
+}
+
+.choice img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 180px;
+}
+
+.choice p {
+  max-width: 42rem;
+}
+
+.idea-index .btn {
+  background: #1c2822;
+  color: #fff;
+  border-color: #1c2822;
+}
+
+/* Idea 1: gallery wall */
+.idea-gallery {
+  background: #f3f5f4;
+  color: #1a2420;
+  font-family: Figtree, "Segoe UI", sans-serif;
+}
+
+.idea-gallery .review-bar {
+  background: #e4ece8;
+  color: #1a2420;
+}
+
+.idea-gallery .idea-header {
+  background: rgba(243, 245, 244, 0.96);
+  border-bottom: 1px solid #c5d0cb;
+}
+
+.idea-gallery .idea-brand,
+.idea-gallery h1,
+.idea-gallery h2,
+.idea-gallery h3 {
+  font-family: "Libre Baskerville", Palatino, serif;
+  font-weight: 700;
+}
+
+.idea-gallery h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  line-height: 1.12;
+  max-width: 14ch;
+  margin: 0 0 0.8rem;
+}
+
+.idea-gallery .btn-main {
+  background: #0f4c5c;
+  color: #fff;
+  border-color: #0f4c5c;
+}
+
+.gallery-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: end;
+  padding: 2.2rem 0 2.6rem;
+}
+
+.gallery-hero figure,
+.wall figure {
+  margin: 0;
+  background: #fff;
+  padding: 0.7rem 0.7rem 0.9rem;
+  border: 1px solid #c5d0cb;
+}
+
+.gallery-hero figcaption,
+.wall figcaption {
+  margin-top: 0.65rem;
+  color: #3d4a44;
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: 1.3fr 0.7fr;
+  gap: 1.1rem;
+  padding-bottom: 2.5rem;
+}
+
+.wall .wide {
+  grid-column: 1 / -1;
+}
+
+.quiet-list {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0 0 2.5rem;
+}
+
+.quiet-list article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #c5d0cb;
+}
+
+.gallery-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 2rem 0 3rem;
+}
+
+/* Idea 2: corridor atlas */
+.idea-atlas {
+  background: #e7eef1;
+  color: #123044;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+}
+
+.idea-atlas .review-bar {
+  background: #d5e2e8;
+}
+
+.idea-atlas .idea-header {
+  background: #f4f8fa;
+  border-bottom: 1px solid #9bb0bb;
+}
+
+.idea-atlas .idea-brand,
+.idea-atlas h1,
+.idea-atlas h2 {
+  font-family: "IBM Plex Serif", Palatino, serif;
+}
+
+.idea-atlas h1 {
+  font-size: clamp(2rem, 4.4vw, 3.2rem);
+  line-height: 1.15;
+  max-width: 16ch;
+}
+
+.idea-atlas .btn-main {
+  background: #0f5c4c;
+  color: #fff;
+  border-color: #0f5c4c;
+}
+
+.atlas-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1.5rem;
+  padding: 2rem 0;
+  align-items: start;
+}
+
+.atlas-board {
+  background: #f7fbfc;
+  border: 1px solid #9bb0bb;
+  padding: 0.8rem;
+}
+
+.atlas-board svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.corridor-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 1rem 0;
+}
+
+.corridor-filters button {
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #123044;
+  background: #f7fbfc;
+  color: #123044;
+  cursor: pointer;
+}
+
+.corridor-filters button[aria-pressed="true"] {
+  background: #123044;
+  color: #f7fbfc;
+}
+
+.atlas-list {
+  display: grid;
+  gap: 0.7rem;
+  padding-bottom: 2rem;
+}
+
+.atlas-list article {
+  background: #f7fbfc;
+  border: 1px solid #9bb0bb;
+  padding: 0.85rem 1rem;
+}
+
+.atlas-art {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding-bottom: 2.4rem;
+}
+
+.atlas-art figure {
+  margin: 0;
+  background: #f7fbfc;
+  border: 1px solid #9bb0bb;
+  padding: 0.6rem;
+}
+
+/* Idea 3: public works journal */
+.idea-journal {
+  background: #eef2ea;
+  color: #1f2a22;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+.idea-journal .review-bar {
+  background: #dfe8db;
+}
+
+.idea-journal .idea-header {
+  background: #f7faf5;
+  border-bottom: 1px solid #c3d0be;
+}
+
+.idea-journal .idea-brand,
+.idea-journal h1,
+.idea-journal h2,
+.idea-journal h3 {
+  font-family: Newsreader, Palatino, serif;
+  font-weight: 600;
+}
+
+.idea-journal h1 {
+  font-size: clamp(2.3rem, 5vw, 3.7rem);
+  line-height: 1.12;
+  max-width: 15ch;
+}
+
+.idea-journal .btn-main {
+  background: #1d4e89;
+  color: #fff;
+  border-color: #1d4e89;
+}
+
+.journal-lead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 1.6rem;
+  padding: 2.2rem 0;
+  align-items: start;
+}
+
+.journal-lead figure,
+.journal-plate {
+  margin: 0;
+}
+
+.journal-lead img,
+.journal-plate img {
+  width: 100%;
+  border: 1px solid #c3d0be;
+}
+
+.journal-stories {
+  display: grid;
+  gap: 1.6rem;
+  padding-bottom: 2.4rem;
+}
+
+.journal-stories article {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 1.2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid #c3d0be;
+}
+
+.journal-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0 3rem;
+}
+
+@media (max-width: 860px) {
+  .choice,
+  .gallery-hero,
+  .wall,
+  .gallery-contact,
+  .atlas-hero,
+  .atlas-art,
+  .journal-lead,
+  .journal-stories article,
+  .journal-contact,
+  .quiet-list article {
+    grid-template-columns: 1fr;
+  }
+
+  .idea-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .idea-nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.6rem 4% 1rem;
+    background: inherit;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .idea-nav.open {
+    display: flex;
+  }
+}
