@@ -54,7 +54,35 @@ document.addEventListener('DOMContentLoaded', () => {
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function stripTokenFromUrl() {
+    const url = new URL(window.location.href);
+    const sensitive = ['token', 'admin', 'adminToken', 'key', 'authorization', 'auth'];
+    let changed = false;
+    sensitive.forEach((name) => {
+      if (url.searchParams.has(name)) {
+        url.searchParams.delete(name);
+        changed = true;
+      }
+    });
+    if (url.hash && /token|authorization|bearer/i.test(url.hash)) {
+      url.hash = '';
+      changed = true;
+    }
+    if (changed) {
+      window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
+    }
+  }
+
+  function safeAdminMessage(value, fallback) {
+    const msg = typeof value === 'string' ? value.trim() : '';
+    if (!msg || msg.length > 180 || msg.includes('\n') || /stack|exception|\bat\s+\S+/i.test(msg)) {
+      return fallback;
+    }
+    return msg;
   }
 
   function render() {
@@ -99,13 +127,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = await response.json().catch(() => ({}));
     if (response.status === 401 || response.status === 503) {
       setToken('');
-      showLogin(data.error || 'Unauthorized');
+      showLogin(safeAdminMessage(data.error, 'Unauthorized'));
       return;
     }
     if (!response.ok) {
       showInbox();
       emptyEl.hidden = false;
-      emptyEl.textContent = data.error || 'Applications could not be loaded.';
+      emptyEl.textContent = safeAdminMessage(data.error, 'Applications could not be loaded.');
       return;
     }
     applications = Array.isArray(data.applications) ? data.applications : [];
@@ -115,7 +143,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const value = document.getElementById('admin-token').value.trim();
+    const tokenInput = document.getElementById('admin-token');
+    const value = tokenInput.value.trim().slice(0, 200);
+    tokenInput.value = value;
     setToken(value);
     await loadInbox();
   });
@@ -123,6 +153,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('admin-signout').addEventListener('click', () => {
     setToken('');
     applications = [];
+    listEl.innerHTML = '';
+    const tokenInput = document.getElementById('admin-token');
+    if (tokenInput) tokenInput.value = '';
     showLogin();
   });
 
@@ -161,13 +194,15 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
-      alert(data.error || 'Status could not be updated.');
+      alert(safeAdminMessage(data.error, 'Status could not be updated.'));
       await loadInbox();
       return;
     }
     applications = applications.map((item) => (item.id === id ? data.application : item));
     render();
   });
+
+  stripTokenFromUrl();
 
   if (token()) loadInbox();
   else showLogin();
