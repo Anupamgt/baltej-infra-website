@@ -1,0 +1,18 @@
+3D models used on the Baltej Infra homepage
+
+These files are decorative illustrations. They are not scans or photographs of Baltej Infra sites.
+
+1. highway-overpass.glb
+   Highway Overpass, tevy.dev
+   https://tevy.dev/models/concrete-overpass
+   License: CC0 1.0
+
+2. steel-truss-bridge.glb
+   Steel Truss Bridge, tevy.dev
+   https://tevy.dev/models/steel-truss-bridge
+   License: CC0 1.0
+
+3. stone-arch-bridge.glb
+   Stone Arch Bridge, tevy.dev
+   https://tevy.dev/models/stone-arch-bridge
+   License: CC0 1.0

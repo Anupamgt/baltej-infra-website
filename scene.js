@@ -1,14 +1,51 @@
 /**
- * Light 3D river valley and stone viaduct for the homepage hero.
- * Decorative only. The Cropsey plate remains the readable fallback.
+ * Studio scenes for the homepage.
+ * Loads CC0 highway and bridge models. Decorative only.
  */
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-const canvas = document.getElementById('hero-canvas');
-const stage = document.getElementById('hero-stage');
+const MODELS = {
+  overpass: {
+    url: 'models/highway-overpass.glb',
+    fallback: 'images/models/highway-overpass.webp',
+  },
+  truss: {
+    url: 'models/steel-truss-bridge.glb',
+    fallback: 'images/models/steel-truss-bridge.webp',
+  },
+  arch: {
+    url: 'models/stone-arch-bridge.glb',
+    fallback: 'images/models/stone-arch-bridge.webp',
+  },
+};
 
-if (canvas && stage) {
-  initScene();
+const heroCanvas = document.getElementById('hero-canvas');
+const heroStage = document.getElementById('hero-stage');
+const workCanvas = document.getElementById('work-canvas');
+const workStage = document.getElementById('work-stage');
+
+if (heroCanvas && heroStage) {
+  createStage({
+    canvas: heroCanvas,
+    stage: heroStage,
+    fallbackSelector: '.hero-fallback',
+    initialModel: 'overpass',
+    interactive: true,
+  });
+}
+
+if (workCanvas && workStage) {
+  const workScene = createStage({
+    canvas: workCanvas,
+    stage: workStage,
+    fallbackSelector: '.work-fallback',
+    initialModel: 'overpass',
+    interactive: true,
+  });
+  bindWorkModels(workScene);
 }
 
 function motionOff() {
@@ -18,7 +55,7 @@ function motionOff() {
   );
 }
 
-function initScene() {
+function createStage({ canvas, stage, fallbackSelector, initialModel, interactive }) {
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
@@ -28,159 +65,74 @@ function initScene() {
       powerPreference: 'high-performance',
     });
   } catch (error) {
-    stage.classList.add('hero-stage-fallback');
-    return;
+    stage.classList.add('is-fallback');
+    return null;
   }
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xd7e4dc);
-  scene.fog = new THREE.Fog(0xd7e4dc, 18, 42);
+  scene.background = new THREE.Color(0xe8e8ea);
 
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
-  camera.position.set(0.4, 3.1, 13.6);
-  camera.lookAt(0, 1.7, 0);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 240);
+  camera.position.set(28, 14, 36);
 
-  renderer.setClearColor(0xd7e4dc, 1);
+  renderer.setClearColor(0xe8e8ea, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
-  scene.add(new THREE.HemisphereLight(0xf4f7f2, 0x8aa08c, 1.15));
-  const sun = new THREE.DirectionalLight(0xfff4df, 1.55);
-  sun.position.set(8, 12, 6);
+  scene.add(new THREE.HemisphereLight(0xf7f7f8, 0xb9b9c0, 1.05));
+  const sun = new THREE.DirectionalLight(0xfff6ea, 2.15);
+  sun.position.set(18, 28, 12);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.near = 2;
+  sun.shadow.camera.far = 90;
+  sun.shadow.camera.left = -36;
+  sun.shadow.camera.right = 36;
+  sun.shadow.camera.top = 36;
+  sun.shadow.camera.bottom = -36;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xb9cfe0, 0.45);
-  fill.position.set(-8, 4, -3);
+
+  const fill = new THREE.DirectionalLight(0xdfe7f2, 0.55);
+  fill.position.set(-16, 10, -8);
   scene.add(fill);
 
-  const world = new THREE.Group();
-  scene.add(world);
+  const floor = new THREE.Mesh(
+    new THREE.CircleGeometry(48, 64),
+    new THREE.MeshStandardMaterial({
+      color: 0xdedee2,
+      roughness: 0.38,
+      metalness: 0.18,
+    })
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  scene.add(floor);
 
-  const stone = new THREE.MeshStandardMaterial({
-    color: 0xcfc6b4,
-    roughness: 0.78,
-    metalness: 0.04,
-  });
-  const stoneDark = new THREE.MeshStandardMaterial({
-    color: 0xb7ad9a,
-    roughness: 0.82,
-    metalness: 0.03,
-  });
-  const grass = new THREE.MeshStandardMaterial({
-    color: 0x7f9a72,
-    roughness: 0.95,
-    metalness: 0,
-  });
-  const hill = new THREE.MeshStandardMaterial({
-    color: 0x6d8a68,
-    roughness: 0.92,
-    metalness: 0,
-  });
-  const water = new THREE.MeshStandardMaterial({
-    color: 0x6f97ad,
-    roughness: 0.18,
-    metalness: 0.28,
-  });
-  const trunk = new THREE.MeshStandardMaterial({
-    color: 0x6a5340,
-    roughness: 0.9,
-  });
-  const leaf = new THREE.MeshStandardMaterial({
-    color: 0x4f7348,
-    roughness: 0.86,
-  });
+  const ktx2Loader = new KTX2Loader()
+    .setTranscoderPath('./vendor/addons/libs/basis/')
+    .detectSupport(renderer);
+  const loader = new GLTFLoader().setKTX2Loader(ktx2Loader).setMeshoptDecoder(MeshoptDecoder);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(48, 48, 36, 36), grass);
-  ground.rotation.x = -Math.PI / 2;
-  const groundPos = ground.geometry.attributes.position;
-  for (let i = 0; i < groundPos.count; i += 1) {
-    const x = groundPos.getX(i);
-    const y = groundPos.getY(i);
-    const ridge = Math.sin(x * 0.18) * 0.35 + Math.cos(y * 0.14) * 0.28;
-    groundPos.setZ(i, ridge);
-  }
-  ground.geometry.computeVertexNormals();
-  world.add(ground);
+  const state = {
+    renderer,
+    scene,
+    camera,
+    canvas,
+    stage,
+    loader,
+    model: null,
+    modelKey: null,
+    baseCamera: new THREE.Vector3(28, 14, 36),
+    lookY: 2,
+    pointer: { x: 0, y: 0 },
+    visible: true,
+    ready: false,
+  };
 
-  const river = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 36, 1, 24), water);
-  river.rotation.x = -Math.PI / 2;
-  river.position.set(0.2, 0.08, 0);
-  world.add(river);
-
-  [-11, 11].forEach((x, index) => {
-    const mound = new THREE.Mesh(new THREE.SphereGeometry(5.4, 20, 14), hill);
-    mound.scale.set(1.35, 0.42 + index * 0.08, 1.1);
-    mound.position.set(x, 0.2, -4.5 - index);
-    world.add(mound);
-  });
-
-  const viaduct = new THREE.Group();
-  world.add(viaduct);
-
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(18.2, 0.32, 2.05), stone);
-  deck.position.set(0, 3.05, 0);
-  viaduct.add(deck);
-
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(18.2, 0.18, 0.14), stoneDark);
-  rail.position.set(0, 3.3, 0.94);
-  viaduct.add(rail);
-  const railBack = rail.clone();
-  railBack.position.z = -0.94;
-  viaduct.add(railBack);
-
-  for (let i = 0; i < 8; i += 1) {
-    const x = -7.7 + i * 2.2;
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(0.5, 2.9, 1.7), stoneDark);
-    pier.position.set(x, 1.45, 0);
-    viaduct.add(pier);
-
-    if (i < 7) {
-      const arch = new THREE.Mesh(
-        new THREE.TorusGeometry(0.92, 0.18, 10, 20, Math.PI),
-        stone
-      );
-      arch.rotation.z = Math.PI;
-      arch.position.set(x + 1.1, 1.85, 0.86);
-      viaduct.add(arch);
-      const archBack = arch.clone();
-      archBack.position.z = -0.86;
-      viaduct.add(archBack);
-    }
-  }
-
-  const approach = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.26, 1.9), stone);
-  approach.position.set(-11.1, 2.55, 0.1);
-  approach.rotation.z = 0.14;
-  viaduct.add(approach);
-
-  [
-    [-8.4, 1.1, 4.2],
-    [-9.6, 0.8, 2.4],
-    [8.8, 1.2, 3.6],
-    [10.2, 0.9, 1.8],
-    [6.4, 0.7, -5.2],
-    [-5.8, 0.75, -4.6],
-  ].forEach(([x, y, z], index) => {
-    const tree = new THREE.Group();
-    const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 0.9, 6), trunk);
-    stem.position.y = 0.45;
-    const crown = new THREE.Mesh(new THREE.ConeGeometry(0.55 + (index % 3) * 0.08, 1.5, 7), leaf);
-    crown.position.y = 1.45;
-    tree.add(stem, crown);
-    tree.position.set(x, y, z);
-    world.add(tree);
-  });
-
-  const pointer = { x: 0, y: 0 };
-  window.addEventListener('pointermove', (event) => {
-    if (motionOff()) return;
-    const rect = stage.getBoundingClientRect();
-    pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
-    pointer.y = ((event.clientY - rect.top) / rect.height) * 2 - 1;
-  });
-
-  const timer = new THREE.Timer();
-  timer.connect(document);
+  const fallback = stage.querySelector(fallbackSelector);
 
   function resize() {
     const width = stage.clientWidth;
@@ -190,65 +142,155 @@ function initScene() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    renderFrame();
   }
 
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(stage);
-  resize();
+  function frameModel(object) {
+    const box = new THREE.Box3().setFromObject(object);
+    const size = box.getSize(new THREE.Vector3());
+    const center = box.getCenter(new THREE.Vector3());
+    object.position.x -= center.x;
+    object.position.z -= center.z;
+    object.position.y -= box.min.y;
 
-  let visible = true;
-  const visibility = new IntersectionObserver(
-    (entries) => {
-      visible = entries[0] ? entries[0].isIntersecting : true;
-    },
-    { threshold: 0.05 }
-  );
-  visibility.observe(stage);
+    const radius = Math.max(size.x, size.z) * 0.62;
+    const distance = Math.max(radius * 2.45, size.y * 3.6);
+    state.baseCamera.set(distance * 0.78, size.y * 0.62 + 5.2, distance * 1.02);
+    state.lookY = size.y * 0.28;
+    camera.position.copy(state.baseCamera);
+    camera.lookAt(0, state.lookY, 0);
+    camera.near = 0.1;
+    camera.far = distance * 8;
+    camera.updateProjectionMatrix();
+  }
+
+  function clearModel() {
+    if (!state.model) return;
+    scene.remove(state.model);
+    state.model.traverse((child) => {
+      if (child.geometry) child.geometry.dispose();
+      const materials = Array.isArray(child.material) ? child.material : [child.material];
+      materials.forEach((material) => {
+        if (!material) return;
+        Object.values(material).forEach((value) => {
+          if (value && value.isTexture) value.dispose();
+        });
+        material.dispose();
+      });
+    });
+    state.model = null;
+  }
+
+  async function showModel(key) {
+    const spec = MODELS[key] || MODELS.overpass;
+    if (state.modelKey === key && state.model) return;
+    state.modelKey = key;
+    if (fallback) fallback.src = spec.fallback;
+    try {
+      const gltf = await loader.loadAsync(spec.url);
+      if (state.modelKey !== key) return;
+      clearModel();
+      const model = gltf.scene;
+      model.traverse((child) => {
+        if (!child.isMesh) return;
+        child.castShadow = true;
+        child.receiveShadow = true;
+      });
+      scene.add(model);
+      state.model = model;
+      frameModel(model);
+      state.ready = true;
+      stage.classList.remove('is-fallback');
+      stage.classList.add('is-ready');
+      renderFrame();
+    } catch (error) {
+      console.error('3D model could not be loaded:', error);
+      stage.classList.add('is-fallback');
+    }
+  }
 
   function renderFrame() {
-    timer.update();
-    const elapsed = timer.getElapsed();
-    const still = motionOff();
-
-    if (!still) {
-      river.position.y = 0.08 + Math.sin(elapsed * 0.7) * 0.015;
-      world.rotation.y += (pointer.x * 0.08 - world.rotation.y) * 0.04;
-      camera.position.x = 0.4 + Math.sin(elapsed * 0.12) * 0.45 + pointer.x * 0.55;
-      camera.position.y = 3.1 + pointer.y * -0.16;
-      camera.lookAt(0, 1.7, 0);
-    }
-
+    const drift = motionOff() ? 0 : state.pointer.x * 2.4;
+    const lift = motionOff() ? 0 : state.pointer.y * 1.1;
+    camera.position.x += (state.baseCamera.x + drift - camera.position.x) * 0.08;
+    camera.position.y += (state.baseCamera.y + lift - camera.position.y) * 0.08;
+    camera.position.z += (state.baseCamera.z - camera.position.z) * 0.08;
+    camera.lookAt(0, state.lookY, 0);
     renderer.render(scene, camera);
   }
 
   function tick() {
-    if (visible) renderFrame();
-  }
-
-  if (motionOff()) {
+    if (!state.visible) return;
     renderFrame();
-  } else {
-    renderer.setAnimationLoop(tick);
+    if (!motionOff()) requestAnimationFrame(tick);
   }
 
-  const motionObserver = new MutationObserver(() => {
+  function start() {
     if (motionOff()) {
-      renderer.setAnimationLoop(null);
       renderFrame();
-    } else {
-      renderer.setAnimationLoop(tick);
+      return;
     }
+    requestAnimationFrame(tick);
+  }
+
+  if (interactive) {
+    stage.addEventListener('pointermove', (event) => {
+      const rect = stage.getBoundingClientRect();
+      state.pointer.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      state.pointer.y = -(((event.clientY - rect.top) / rect.height) * 2 - 1);
+    });
+    stage.addEventListener('pointerleave', () => {
+      state.pointer.x = 0;
+      state.pointer.y = 0;
+    });
+  }
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(stage);
+
+  const visibility = new IntersectionObserver((entries) => {
+    state.visible = entries.some((entry) => entry.isIntersecting);
+    if (state.visible) start();
   });
-  motionObserver.observe(document.body, {
-    attributes: true,
-    attributeFilter: ['data-reduced-motion'],
-  });
+  visibility.observe(stage);
 
   canvas.addEventListener('webglcontextlost', (event) => {
     event.preventDefault();
-    renderer.setAnimationLoop(null);
-    stage.classList.add('hero-stage-fallback');
+    stage.classList.add('is-fallback');
   });
 
-  stage.classList.add('hero-stage-ready');
+  resize();
+  showModel(initialModel).then(start);
+
+  return { showModel, stage };
+}
+
+function bindWorkModels(workScene) {
+  if (!workScene) return;
+  const items = [...document.querySelectorAll('.work-item')];
+  const note = document.getElementById('work-model-note');
+  if (!items.length) return;
+
+  const activate = (item) => {
+    items.forEach((entry) => entry.classList.toggle('is-active', entry === item));
+    const key = item.getAttribute('data-model') || 'overpass';
+    workScene.showModel(key);
+    if (note) note.textContent = item.getAttribute('data-note') || '';
+  };
+
+  items.forEach((item) => {
+    item.addEventListener('pointerenter', () => activate(item));
+    item.addEventListener('focusin', () => activate(item));
+  });
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) activate(visible.target);
+    },
+    { threshold: [0.45, 0.7] }
+  );
+  items.forEach((item) => observer.observe(item));
 }
