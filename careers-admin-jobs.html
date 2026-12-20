@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Hiring jobs editor for M/s Baltej Infra LLP" />
+  <title>Jobs editor | M/s Baltej Infra LLP</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body data-theme="standard" class="page-careers-admin">
+
+  <header class="main-header scrolled careers-header" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Baltej Infra LLP Home">
+        <span class="brand-mark">BALTEJ</span>
+        <span class="brand-sub">INFRA LLP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="careers.html">Careers</a>
+        <a href="careers-admin.html">Inbox</a>
+        <a href="careers-admin-jobs.html" aria-current="page">Jobs</a>
+        <a href="index.html#contact" class="btn-primary nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container admin-shell">
+      <p class="eyebrow">Hiring</p>
+      <h1>Jobs editor</h1>
+      <p class="admin-lead">Create, edit, publish, and feature openings. Published roles appear on the careers page. This editor is independent of SiteWatch.</p>
+
+      <section id="admin-login" class="admin-panel">
+        <form id="admin-login-form" class="admin-login-form">
+          <label for="admin-token">Hiring inbox token</label>
+          <input id="admin-token" name="token" type="password" autocomplete="current-password" required maxlength="200" placeholder="CAREERS_ADMIN_TOKEN" />
+          <button type="submit" class="btn-primary">Open jobs editor</button>
+          <p class="field-error" id="admin-login-error" hidden></p>
+        </form>
+      </section>
+
+      <section id="admin-jobs" hidden>
+        <div class="admin-toolbar">
+          <p id="admin-jobs-count">0 jobs</p>
+          <div class="admin-toolbar-actions">
+            <label class="sr-only" for="admin-jobs-filter">Filter by status</label>
+            <select id="admin-jobs-filter">
+              <option value="all">All jobs</option>
+              <option value="published">Published</option>
+              <option value="draft">Unpublished</option>
+            </select>
+            <button type="button" class="btn-primary" id="admin-job-new">New job</button>
+            <button type="button" class="btn-ghost admin-signout" id="admin-signout">Sign out</button>
+          </div>
+        </div>
+
+        <p class="jobs-empty" id="admin-jobs-banner" hidden></p>
+
+        <section id="admin-job-form-panel" class="admin-panel admin-job-form-panel" hidden>
+          <h2 id="admin-job-form-title">New job</h2>
+          <form id="admin-job-form" class="admin-job-form">
+            <input type="hidden" id="job-id" name="id" />
+            <label>
+              Title
+              <input id="job-title" name="title" type="text" required maxlength="120" />
+            </label>
+            <label>
+              Team
+              <select id="job-team" name="team" required>
+                <option value="engineering">Engineering</option>
+                <option value="site">Site Operations</option>
+                <option value="corporate">Corporate</option>
+              </select>
+            </label>
+            <label>
+              Location
+              <select id="job-location" name="location" required>
+                <option value="jaipur">Jaipur</option>
+                <option value="panchkula">Panchkula / Project sites</option>
+                <option value="himachal">Himachal / Punjab corridors</option>
+                <option value="punjab">Punjab corridors</option>
+                <option value="multi">Multi-site</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <input id="job-type" name="type" type="text" required maxlength="40" value="Full-time" />
+            </label>
+            <label>
+              Experience
+              <input id="job-experience" name="experience" type="text" required maxlength="40" placeholder="3–6 yrs" />
+            </label>
+            <label class="admin-job-span">
+              Summary
+              <textarea id="job-summary" name="summary" required maxlength="800" rows="4"></textarea>
+            </label>
+            <label class="admin-job-span">
+              Requirements
+              <textarea id="job-requirements" name="requirements" required rows="5" placeholder="One requirement per line"></textarea>
+            </label>
+            <label class="admin-job-check">
+              <input id="job-featured" name="featured" type="checkbox" />
+              Featured role
+            </label>
+            <label class="admin-job-check">
+              <input id="job-published" name="published" type="checkbox" />
+              Publish on the careers page
+            </label>
+            <p class="field-error admin-job-span" id="admin-job-form-error" hidden></p>
+            <div class="admin-job-form-actions admin-job-span">
+              <button type="submit" class="btn-primary" id="admin-job-save">Save job</button>
+              <button type="button" class="btn-ghost" id="admin-job-cancel">Cancel</button>
+            </div>
+          </form>
+        </section>
+
+        <p class="jobs-empty" id="admin-jobs-empty" hidden>No jobs in this view.</p>
+        <div id="admin-jobs-list" class="admin-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="careers-admin-jobs.js"></script>
+</body>
+</html>
