@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initNavbar();
   initStatsCounter();
   initA11yHub();
+  initGallery();
   loadPortfolioData();
   loadOpenRoles();
   initContactForm();
@@ -510,5 +511,58 @@ function initCarousel() {
 
   nextBtn.addEventListener('click', () => {
     track.scrollBy({ left: scrollAmount, behavior });
+  });
+}
+
+const GALLERY_WORKS = {
+  daniell: {
+    src: 'images/art/daniell-rope-bridge.jpg',
+    alt: 'Oil painting of a rope bridge across a Himalayan river, with mountains behind and a fort on a rock at the right.',
+    title: 'The Rope Bridge at Serinagur, c. 1800',
+    meta: 'Thomas Daniell. Yale Center for British Art. Public domain. This painting is not a photograph of a Baltej project.'
+  },
+  cropsey: {
+    src: 'images/art/cropsey-starrucca-viaduct.jpg',
+    alt: 'Landscape painting of a long stone viaduct crossing a river valley, with autumn trees and two figures on a rock in the foreground.',
+    title: 'Starrucca Viaduct, Pennsylvania, 1865',
+    meta: 'Jasper Francis Cropsey. Toledo Museum of Art. Public domain. This painting is not a photograph of a Baltej project.'
+  },
+  monet: {
+    src: 'images/art/monet-highway-bridge.jpg',
+    alt: 'Impressionist painting of a wooden highway bridge under repair, with people and a cart crossing above still water.',
+    title: 'The Highway Bridge under repair, 1872',
+    meta: 'Claude Monet. National Gallery of Canada. Public domain. This painting is not a photograph of a Baltej project.'
+  },
+  trouillebert: {
+    src: 'images/art/trouillebert-bridge-construction.jpg',
+    alt: 'Painting of workers on a timber railway bridge under construction, with a dirt road, sheds, and trees in the foreground.',
+    title: 'Bridge over the Cours de Vincennes, 1888',
+    meta: 'Paul Désiré Trouillebert. Cleveland Museum of Art. Public domain. This painting is not a photograph of a Baltej project.'
+  },
+  rakeman: {
+    src: 'images/art/rakeman-macadam-road.jpg',
+    alt: 'Illustration of workers breaking stone and laying a macadam road, with a horse cart and a surveyor nearby.',
+    title: 'Construction of a macadam road, 1823',
+    meta: 'Carl Rakeman. U.S. Bureau of Public Roads. Public domain. This painting is not a photograph of a Baltej project.'
+  }
+};
+
+function initGallery() {
+  const dialog = document.getElementById('art-dialog');
+  const image = document.getElementById('art-dialog-image');
+  const title = document.getElementById('art-dialog-title');
+  const meta = document.getElementById('art-dialog-meta');
+  if (!dialog || !image || !title || !meta) return;
+
+  document.querySelectorAll('.art-open').forEach((button) => {
+    button.addEventListener('click', () => {
+      const work = GALLERY_WORKS[button.getAttribute('data-art')];
+      if (!work) return;
+      image.src = work.src;
+      image.alt = work.alt;
+      title.textContent = work.title;
+      meta.textContent = work.meta;
+      dialog.showModal();
+    });
   });
 }
