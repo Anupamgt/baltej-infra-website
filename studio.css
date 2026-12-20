@@ -16,16 +16,20 @@
   --brand-hover: #163c4c;
   --mark: #8a6232;
   --link: #1d4e63;
-  --line: #ddd4c6;
+  --line: #e4dccf;
+  --line-strong: #6f675f;
   --focus: #1d4e63;
+  --shadow: 0 1px 2px rgba(28, 36, 40, 0.04), 0 12px 28px rgba(28, 36, 40, 0.06);
   --font-display: "Source Serif 4", "Iowan Old Style", Georgia, serif;
   --font-body: "Source Sans 3", "Segoe UI", sans-serif;
   --font-mono: "Source Sans 3", "Segoe UI", sans-serif;
   --container-max: 1240px;
   --gutter: 4vw;
   --header-h: 4.7rem;
-  --radius: 0;
-  --radius-sm: 0;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
@@ -94,6 +98,7 @@
   border: 1px solid var(--brand);
   padding: 0.55rem 0.95rem;
   min-height: 44px;
+  border-radius: var(--radius);
 }
 
 .studio-kicker {
@@ -122,10 +127,11 @@
 .work-index,
 .work-item .work-index {
   display: inline-block;
-  padding: 0.22rem 0.5rem;
+  padding: 0.22rem 0.55rem;
   color: #ffffff;
   background: var(--tone-slate);
   letter-spacing: 0.04em;
+  border-radius: 8px;
 }
 
 .work-item[data-tone="teal"] .work-index,
@@ -273,7 +279,7 @@
 
 .page-studio .btn-primary,
 .page-studio .btn-ghost {
-  border-radius: 0;
+  border-radius: var(--radius);
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 600;
@@ -364,17 +370,26 @@
 .page-studio .stats-rail {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 0;
+  gap: 0.75rem;
+  padding: 1.15rem 0;
 }
 
 .page-studio .stat-item {
-  padding: 1.6rem 1rem 1.6rem 0;
-  border-right: 1px solid var(--line);
+  padding: 1.15rem 1.05rem 1.2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-top: 3px solid var(--tone-slate);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.page-studio .stat-item:last-child {
-  border-right: 0;
+.page-studio .stat-item:nth-child(2),
+.page-studio .stat-item:nth-child(5) {
+  border-top-color: var(--tone-teal);
+}
+
+.page-studio .stat-item:nth-child(3) {
+  border-top-color: var(--tone-ochre);
 }
 
 .page-studio .stat-number {
@@ -405,12 +420,24 @@
   position: sticky;
   top: calc(var(--header-h) + 1rem);
   height: min(74vh, 40rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.studio-work-list {
+  display: grid;
+  gap: 0.85rem;
 }
 
 .work-item {
-  padding: 1.7rem 0 1.9rem;
-  border-top: 1px solid var(--line);
-  transition: opacity 280ms ease;
+  padding: 1.25rem 1.3rem 1.35rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: opacity 280ms ease, border-color 180ms ease;
 }
 
 .work-item h3 {
@@ -468,7 +495,7 @@
 }
 
 .work-item.is-active {
-  border-top-color: var(--tone);
+  border-color: var(--tone);
 }
 
 .work-item.is-active h3 {
@@ -527,14 +554,23 @@
   color: var(--muted);
 }
 
+.studio-service-list,
+.studio-process-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
 .studio-service-list article,
 .studio-process-list li {
   display: grid;
   grid-template-columns: 3.4rem minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
-  padding: 1.6rem 0;
-  border-top: 1px solid var(--line);
+  padding: 1.25rem 1.3rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .studio-service-list .work-index,
@@ -579,18 +615,23 @@
 
 .studio-process-list {
   list-style: none;
-  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 2rem;
 }
 
 .studio-process-list li {
-  border-top-color: var(--line);
   grid-template-columns: 3.2rem minmax(0, 1fr);
 }
 
 .page-studio .hiring-strip {
+  margin: 0.85rem var(--gutter);
   background: var(--band);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.page-studio .hiring-strip .container {
+  padding-left: 1.4rem;
+  padding-right: 1.4rem;
 }
 
 .page-studio .portfolio-section,
@@ -612,32 +653,39 @@
 }
 
 .page-studio .project-card,
-.page-studio .contact-row,
 .page-studio .contact-form-wrap,
-.page-studio .filter-btn,
 .page-studio .client-card {
-  border-radius: 0;
-  box-shadow: none;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.page-studio .filter-btn {
+  border-radius: var(--radius-pill);
+}
+
+.page-studio .contact-cards {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .page-studio .contact-row {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--line);
-  padding: 1rem 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
 }
 
 .page-studio .projects-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0;
+  gap: 0.85rem;
 }
 
 .page-studio .project-card {
-  border: 0;
-  border-top: 1px solid var(--line);
-  background: transparent;
-  padding: 1.35rem 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 1.25rem 1.3rem;
 }
 
 .page-studio .card-title {
@@ -654,7 +702,7 @@
 
 .page-studio .form-group input,
 .page-studio .form-group textarea {
-  border-radius: 0;
+  border-radius: var(--radius-sm);
   border-color: var(--line-strong);
   background: var(--surface);
 }
@@ -662,6 +710,7 @@
 .page-studio .contact-form-wrap {
   background: var(--surface);
   border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   padding: 1.4rem;
 }
 

@@ -20,15 +20,21 @@ h3,
   border-bottom: 1px solid var(--line);
 }
 
+.btn-primary,
+.btn-ghost {
+  border-radius: var(--radius);
+}
+
 .btn-primary {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
-  border-radius: 0;
 }
 
-.btn-ghost,
-.filter-btn,
+.filter-btn {
+  border-radius: var(--radius-pill);
+}
+
 .careers-team-card,
 .careers-search,
 .careers-featured,
@@ -36,7 +42,7 @@ h3,
 .apply-form-panel,
 .admin-panel,
 .admin-card {
-  border-radius: 0;
+  border-radius: var(--radius-lg);
 }
 
 .careers-hero {
