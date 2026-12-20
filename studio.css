@@ -1,35 +1,54 @@
 .page-studio {
-  --bg: #e7ebe6;
-  --surface: #f5f7f4;
-  --band: #d7ddd6;
-  --ink: #121614;
-  --muted: #3d4742;
-  --accent: #b43312;
-  --accent-hover: #8c270c;
-  --mark: #c4a035;
-  --steel: #1b2420;
-  --link: #0f4c5c;
-  --line: #c9d0c8;
-  --focus: #0f4c5c;
-  --font-display: "Bricolage Grotesque", "Schibsted Grotesk", "Segoe UI", sans-serif;
-  --font-body: "Schibsted Grotesk", "Segoe UI", sans-serif;
-  --font-mono: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --band: #e2f0f5;
+  --ink: #2c2c2c;
+  --muted: #3b3b3b;
+  --accent: #c8102e;
+  --accent-hover: #9e0c24;
+  --brand: #024d87;
+  --brand-hover: #013a66;
+  --mark: #ffcc28;
+  --link: #024d87;
+  --line: #d5dde3;
+  --focus: #024d87;
+  --font-display: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --font-mono: "Source Sans 3", "Segoe UI", sans-serif;
   --container-max: 1240px;
   --header-h: 4.4rem;
   --radius: 0;
   --radius-sm: 0;
-  background:
-    linear-gradient(180deg, #eef1ed 0%, var(--bg) 28%),
-    var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
 }
 
+.page-studio .utility-bar {
+  background: var(--brand);
+  border-bottom: 0;
+  color: #ffffff;
+}
+
+.page-studio .studio-utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.3rem;
+  padding: 0.35rem 4vw;
+  color: #ffffff;
+  font-size: 0.88rem;
+}
+
+.page-studio .utility-bar a {
+  color: #ffffff;
+}
+
 .page-studio .studio-header {
-  background: rgba(231, 235, 230, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
   padding: 0;
-  backdrop-filter: blur(10px);
 }
 
 .page-studio .studio-nav {
@@ -43,9 +62,10 @@
 
 .page-studio .brand-mark {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  color: var(--brand);
 }
 
 .page-studio .nav-links {
@@ -62,19 +82,22 @@
 }
 
 .page-studio .nav-links .nav-cta {
-  background: var(--ink);
-  color: #f7f3eb;
-  border-color: var(--ink);
+  background: var(--brand);
+  color: #ffffff;
+  border: 1px solid var(--brand);
   padding: 0.55rem 0.95rem;
   min-height: 44px;
 }
 
 .studio-kicker {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
+  display: inline-block;
+  margin-bottom: 0.55rem;
+  color: var(--brand);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .work-index,
@@ -90,7 +113,7 @@
 }
 
 .studio-hero {
-  height: calc(100dvh - var(--header-h));
+  height: calc(100dvh - var(--header-h) - 2.3rem);
   display: grid;
   grid-template-columns: minmax(20rem, 36rem) minmax(0, 1fr);
   grid-template-rows: 1fr auto;
@@ -107,18 +130,28 @@
   padding: 2rem 1.5rem 0.6rem 4vw;
   position: relative;
   z-index: 2;
-  background: linear-gradient(90deg, rgba(231, 235, 230, 0.92) 0 70%, rgba(231, 235, 230, 0));
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0 70%, rgba(255, 255, 255, 0));
 }
 
 .studio-hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 6.2vw, 5.8rem);
+  font-size: clamp(2.6rem, 5vw, 4.4rem);
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 0.9;
-  max-width: 11ch;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  max-width: 12ch;
   margin: 0 0 1rem;
+  color: var(--brand);
   text-wrap: balance;
+}
+
+.studio-hero h1::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 3px;
+  margin-top: 0.85rem;
+  background: var(--mark);
 }
 
 .studio-hero-lead {
@@ -193,7 +226,7 @@
   gap: 1rem;
   z-index: 2;
   padding: 0.8rem 1.5rem 1.5rem 4vw;
-  background: linear-gradient(90deg, rgba(231, 235, 230, 0.92) 0 70%, rgba(231, 235, 230, 0));
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.94) 0 70%, rgba(255, 255, 255, 0));
 }
 
 .studio-hero-foot p {
@@ -244,11 +277,13 @@
 .studio-work-head h2,
 .page-studio .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 4.4rem);
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.94;
-  max-width: 14ch;
+  letter-spacing: 0.01em;
+  line-height: 1.08;
+  max-width: 18ch;
+  color: var(--ink);
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -284,7 +319,7 @@
   padding-bottom: 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--band);
 }
 
 .page-studio .stats-rail {
@@ -306,7 +341,8 @@
   font-family: var(--font-display);
   font-size: clamp(2.2rem, 4vw, 3.4rem);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  color: var(--brand);
   font-variant-numeric: tabular-nums;
 }
 
@@ -375,19 +411,19 @@
 }
 
 .studio-services {
-  background: var(--steel);
-  color: #f4efe6;
+  background: var(--band);
+  color: var(--ink);
 }
 
 .studio-services .work-index,
 .studio-services .studio-meta,
 .studio-services p {
-  color: #d5ddd8;
+  color: var(--muted);
 }
 
 .studio-services h2,
 .studio-services h3 {
-  color: #f7f3eb;
+  color: var(--ink);
 }
 
 .studio-section-head {
@@ -409,12 +445,9 @@
   margin-top: 0.8rem;
 }
 
-.studio-services .studio-section-lead {
-  color: #d5ddd8;
-}
-
+.studio-services .studio-section-lead,
 .studio-process .studio-section-lead {
-  color: #d5cfc4;
+  color: var(--muted);
 }
 
 .studio-service-list article,
@@ -423,7 +456,7 @@
   grid-template-columns: 4.2rem minmax(0, 1fr);
   gap: 1rem;
   padding: 1.6rem 0;
-  border-top: 1px solid rgba(244, 239, 230, 0.18);
+  border-top: 1px solid var(--line);
 }
 
 .studio-service-list h3,
@@ -447,13 +480,13 @@
 }
 
 .studio-process {
-  background: #121816;
-  color: #eef2ee;
+  background: var(--bg);
+  color: var(--ink);
 }
 
 .studio-process .work-index,
 .studio-process p {
-  color: #d5cfc4;
+  color: var(--muted);
 }
 
 .studio-process-list {
@@ -464,16 +497,23 @@
 }
 
 .studio-process-list li {
-  border-top-color: rgba(244, 239, 230, 0.16);
+  border-top-color: var(--line);
   grid-template-columns: 3.2rem minmax(0, 1fr);
 }
 
-.page-studio .hiring-strip,
+.page-studio .hiring-strip {
+  background: var(--band);
+}
+
 .page-studio .portfolio-section,
 .page-studio .major-clients,
-.page-studio .contact-section,
-.page-studio .main-footer {
+.page-studio .contact-section {
   background: var(--bg);
+}
+
+.page-studio .main-footer {
+  background: var(--band);
+  border-top: 3px solid var(--brand);
 }
 
 .page-studio .hiring-strip h2,
@@ -512,15 +552,15 @@
 }
 
 .page-studio .filter-btn.active {
-  background: var(--ink);
-  color: #f7f3eb;
-  border-color: var(--ink);
+  background: var(--brand);
+  color: #ffffff;
+  border-color: var(--brand);
 }
 
 .page-studio .form-group input,
 .page-studio .form-group textarea {
   border-radius: 0;
-  border-color: #8d8476;
+  border-color: #8aa0ad;
   background: var(--surface);
 }
 
@@ -548,6 +588,12 @@
 }
 
 @media (hover: hover) {
+  .page-studio .nav-links .nav-cta:hover {
+    background: var(--brand-hover);
+    border-color: var(--brand-hover);
+    color: #ffffff;
+  }
+
   .page-studio .btn-primary:hover {
     background: var(--accent-hover);
     border-color: var(--accent-hover);
@@ -604,6 +650,14 @@
 }
 
 @media (max-width: 760px) {
+  .page-studio .studio-utility {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    padding-top: 0.45rem;
+    padding-bottom: 0.45rem;
+  }
+
   .studio-hero {
     min-height: 0;
     height: auto;
@@ -622,7 +676,7 @@
 
   .studio-hero h1 {
     max-width: none;
-    font-size: clamp(2.7rem, 12vw, 3.5rem);
+    font-size: clamp(2.3rem, 10vw, 3.1rem);
   }
 
   .studio-hero-foot {
@@ -654,14 +708,14 @@
   .studio-hero-copy {
     padding-top: 1.15rem;
     padding-bottom: 1.2rem;
-    background: linear-gradient(180deg, var(--bg) 0 58%, rgba(231, 235, 230, 0));
+    background: linear-gradient(180deg, var(--bg) 0 58%, rgba(255, 255, 255, 0));
   }
 
   .studio-hero-foot {
     margin-top: 28vh;
     padding-top: 1.4rem;
     padding-bottom: 1.3rem;
-    background: linear-gradient(180deg, rgba(231, 235, 230, 0), var(--bg) 32%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--bg) 32%);
   }
 
   .studio-hero .hero-actions {
