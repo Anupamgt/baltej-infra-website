@@ -228,6 +228,26 @@ textarea {
   width: 100%;
 }
 
+.utility-bar {
+  background: var(--band);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+.utility-bar-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 0.45rem 0;
+  color: var(--muted);
+}
+
+.utility-bar a {
+  color: var(--link);
+  font-weight: 600;
+}
+
 .main-header {
   position: sticky;
   top: 0;
@@ -416,6 +436,72 @@ textarea {
 .stat-link .stat-label {
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.featured-packages {
+  background: var(--bg);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.featured-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+}
+
+.featured-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  margin: 0.35rem 0 0.5rem;
+}
+
+.featured-card p {
+  color: var(--muted);
+}
+
+.featured-meta {
+  margin-top: 0.85rem;
+  color: var(--ink) !important;
+  font-weight: 600;
+}
+
+.featured-more {
+  margin-top: 1.1rem;
+}
+
+.featured-more a {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.partner-strip {
+  background: var(--band);
+  padding: 2rem 0;
+}
+
+.partner-strip-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.partner-strip h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  margin-bottom: 0.4rem;
+}
+
+.partner-strip p:last-child {
+  color: var(--muted);
+  max-width: 40rem;
 }
 
 .hiring-strip {
@@ -1487,7 +1573,8 @@ textarea {
   .contact-grid,
   .careers-team-grid,
   .careers-life-grid,
-  .careers-search {
+  .careers-search,
+  .featured-grid {
     grid-template-columns: 1fr;
   }
 
