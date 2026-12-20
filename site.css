@@ -1,0 +1,81 @@
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, .brand-mark, .section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.main-header,
+.careers-header {
+  background: rgba(231, 235, 230, 0.92);
+  border-bottom: 1px solid var(--line);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+  border-radius: 0;
+}
+
+.btn-ghost,
+.filter-btn,
+.careers-team-card,
+.careers-search,
+.careers-featured,
+.contact-form-wrap,
+.apply-form-panel,
+.admin-panel,
+.admin-card {
+  border-radius: 0;
+}
+
+.careers-hero {
+  background:
+    radial-gradient(900px 360px at 90% 0%, rgba(180, 51, 18, 0.08), transparent 62%),
+    var(--bg);
+}
+
+.careers-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 0.98;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.careers-kicker,
+.eyebrow,
+.apply-role-label {
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-weight: 650;
+}
+
+.careers-team-card,
+.careers-job-row,
+.project-card {
+  background: var(--surface);
+}
+
+.slide h1,
+.slide h2 {
+  font-family: var(--font-display);
+}
+
+.dossier-bar {
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (hover: hover) {
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+}

@@ -21,6 +21,7 @@ const MIME = {
   '.webp': 'image/webp',
   '.glb': 'model/gltf-binary',
   '.wasm': 'application/wasm',
+  '.woff2': 'font/woff2',
   '.ico': 'image/x-icon',
   '.pdf': 'application/pdf',
   '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
