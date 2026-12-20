@@ -1564,6 +1564,19 @@ textarea {
 
 .apply-submit {
   width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  font-size: 1rem;
+}
+
+.apply-submit:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.apply-success {
+  text-align: left;
+  padding: 0.5rem 0.15rem 0.25rem;
 }
 
 .apply-success h2 {
@@ -1996,5 +2009,195 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .journal-plate {
     box-shadow: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hiring-strip-inner {
+    align-items: flex-start;
+  }
+
+  .hiring-actions {
+    width: 100%;
+  }
+
+  .hiring-actions .btn-primary {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .filter-controls-sticky {
+    top: 3.6rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+  }
+
+  .filter-controls-sticky::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-controls-sticky .filter-btn {
+    flex: 0 0 auto;
+  }
+
+  .careers-job-summary {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "title toggle"
+      "dept toggle";
+  }
+
+  .careers-job-main {
+    grid-area: title;
+  }
+
+  .careers-job-summary .job-dept {
+    grid-area: dept;
+  }
+
+  .careers-job-summary .job-toggle {
+    grid-area: toggle;
+  }
+}
+
+/* Admin jobs editor, carried from main and mapped to this palette. */
+.admin-card-actions select {
+  min-width: 10rem;
+}
+
+.admin-job-form-panel {
+  margin-bottom: 1.25rem;
+}
+
+.admin-job-form-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.admin-job-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1rem;
+}
+
+.admin-job-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.admin-job-form input,
+.admin-job-form select,
+.admin-job-form textarea {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+}
+
+.admin-job-form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.admin-job-span {
+  grid-column: 1 / -1;
+}
+
+.admin-job-check {
+  display: flex !important;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--ink) !important;
+}
+
+.admin-job-check input {
+  width: auto;
+  min-height: 0;
+}
+
+.admin-job-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-job-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.admin-status-featured {
+  border-color: var(--ink);
+}
+
+.admin-job-requirements {
+  margin: 0.75rem 0 0 1.1rem;
+  color: var(--muted);
+}
+
+.admin-card-actions .btn-ghost {
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.admin-card-actions .btn-ghost:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (max-width: 720px) {
+  .admin-page {
+    padding-top: 6.5rem;
+  }
+
+  .admin-toolbar,
+  .admin-toolbar-actions,
+  .admin-card-head,
+  .admin-card-actions,
+  .admin-job-form {
+    width: 100%;
+  }
+
+  .admin-toolbar-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-toolbar-actions .btn-primary,
+  .admin-toolbar-actions .btn-ghost,
+  .admin-login-form .btn-primary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-job-form {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-card-head {
+    flex-direction: column;
+  }
+
+  .admin-job-badges {
+    justify-content: flex-start;
+  }
+
+  .admin-card-actions .btn-primary,
+  .admin-card-actions .btn-ghost,
+  .admin-job-form-actions .btn-primary,
+  .admin-job-form-actions .btn-ghost {
+    width: 100%;
+    justify-content: center;
   }
 }
