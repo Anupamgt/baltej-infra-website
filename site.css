@@ -12,7 +12,7 @@ h1, h2, h3, .brand-mark, .section-title {
 
 .main-header,
 .careers-header {
-  background: rgba(231, 235, 230, 0.92);
+  background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid var(--line);
 }
 
@@ -37,7 +37,7 @@ h1, h2, h3, .brand-mark, .section-title {
 
 .careers-hero {
   background:
-    radial-gradient(900px 360px at 90% 0%, rgba(180, 51, 18, 0.08), transparent 62%),
+    radial-gradient(900px 360px at 90% 0%, rgba(2, 77, 135, 0.08), transparent 62%),
     var(--bg);
 }
 
@@ -51,7 +51,7 @@ h1, h2, h3, .brand-mark, .section-title {
 .careers-kicker,
 .eyebrow,
 .apply-role-label {
-  color: var(--accent);
+  color: var(--brand);
   letter-spacing: 0.02em;
   text-transform: none;
   font-weight: 650;

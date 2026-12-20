@@ -63,7 +63,7 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: true,
-      alpha: false,
+      alpha: true,
       powerPreference: 'high-performance',
     });
   } catch (error) {
@@ -72,12 +72,12 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
   }
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xe7ebe6);
+  scene.background = null;
 
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 240);
   camera.position.set(28, 14, 36);
 
-  renderer.setClearColor(0xe7ebe6, 1);
+  renderer.setClearColor(0x000000, 0);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.08;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -100,18 +100,6 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
   const fill = new THREE.DirectionalLight(0xdfe7f2, 0.55);
   fill.position.set(-16, 10, -8);
   scene.add(fill);
-
-  const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(420, 72),
-    new THREE.MeshStandardMaterial({
-      color: 0xdfe4de,
-      roughness: 0.72,
-      metalness: 0.04,
-    })
-  );
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
 
   const ktx2Loader = new KTX2Loader()
     .setTranscoderPath('./vendor/addons/libs/basis/')
