@@ -3,15 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="M/s Baltej Infra LLP is a turnkey contractor for highway and power civil packages. Design, procurement, construction, and handover for NHAI, SJVN, and EPC contractors. Offices in Jaipur and Panchkula." />
-  <title>M/s Baltej Infra LLP | Turnkey Highway and Power Civil Contractor</title>
+  <meta name="description" content="M/s Baltej Infra LLP restores highways, builds dam access roads, and delivers civil packages for public agencies and EPC contractors. Offices in Jaipur and Panchkula." />
+  <title>M/s Baltej Infra LLP | Highway and Power Civil Works</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js"
+      }
+    }
+  </script>
 </head>
-<body data-theme="standard">
+<body data-theme="standard" class="page-journal">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <aside id="a11y-hub" class="a11y-panel" aria-label="Accessibility controls">
@@ -39,7 +46,7 @@
 
   <div class="utility-bar">
     <div class="container utility-bar-inner">
-      <p>Turnkey highway and power civil contractor</p>
+      <p>Highway and power civil works · Jaipur and Panchkula</p>
       <p>
         <a href="tel:01724331410">01724 331410</a>
         <span aria-hidden="true"> · </span>
@@ -59,7 +66,7 @@
       </button>
       <nav class="nav-links" id="site-nav">
         <a href="#home">Home</a>
-        <a href="#about">About</a>
+        <a href="#stories">Stories</a>
         <a href="#services">Services</a>
         <a href="#portfolio">Projects</a>
         <a href="careers.html">Careers</a>
@@ -70,46 +77,25 @@
   </header>
 
   <main id="main">
-    <section id="home" class="hero">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <p class="eyebrow">Jaipur and Panchkula · six states and one union territory</p>
-          <h1>Turnkey highway and power civil work, taken through to handover.</h1>
-          <p class="hero-lead">M/s Baltej Infra LLP designs, procures, builds, and hands over highway and civil packages for public agencies and EPC contractors. Listed work includes flood restoration on NH-3 in Punjab, protection works on NH-5 in Himachal Pradesh, and access roads at SJVN hydro sites.</p>
+    <section id="home" class="journal-hero">
+      <div class="hero-stage" id="hero-stage">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <img class="hero-fallback" src="images/art/cropsey-starrucca-viaduct.jpg" alt="" width="1280" height="767" />
+      </div>
+      <div class="container journal-hero-layout">
+        <div class="journal-hero-copy">
+          <p class="eyebrow">Public works journal</p>
+          <h1>After the flood, the road has to carry traffic again.</h1>
+          <p class="hero-lead">On NH-3 in Punjab, Baltej Infra LLP completed permanent restoration after heavy rainfall and floods. Awarded value Rs. 8.05 crore, for Ganeshgarhia Construction. The painting beside this story is Cropsey’s Starrucca Viaduct, a public-domain landscape of a river and a crossing. It is not a photograph of NH-3.</p>
           <div class="hero-actions">
             <a href="#contact" class="btn-primary">Send project details</a>
-            <a href="#portfolio" class="btn-ghost">View listed works</a>
+            <a href="#stories" class="btn-ghost">Read the work stories</a>
           </div>
-          <p class="hero-note">We reply to project enquiries within two working days.</p>
         </div>
-
-        <aside class="works-board" aria-labelledby="works-board-title">
-          <p class="works-board-kicker">Works on record</p>
-          <h2 id="works-board-title">Named packages with client, value, and status</h2>
-          <ol class="works-board-list">
-            <li>
-              <p class="works-board-status">Completed · Highways</p>
-              <p class="works-board-name">NH-3 flood restoration, Punjab</p>
-              <p class="works-board-meta">Ganeshgarhia Construction · Rs. 8.05 Cr · Satisfactory</p>
-            </li>
-            <li>
-              <p class="works-board-status">In progress · Civil works</p>
-              <p class="works-board-name">BRIJ substation civil works</p>
-              <p class="works-board-meta">GR Infraprojects Limited · Rs. 4.51 Cr · Satisfactory</p>
-            </li>
-            <li>
-              <p class="works-board-status">Completed · Highways</p>
-              <p class="works-board-name">NH-5 protection works, Parwanoo-Solan</p>
-              <p class="works-board-meta">GR Infraprojects Limited · Rs. 3.85 Cr · Satisfactory</p>
-            </li>
-            <li>
-              <p class="works-board-status">Completed · Highways</p>
-              <p class="works-board-name">Sunni Dam access road, Himachal Pradesh</p>
-              <p class="works-board-meta">SJVN Limited · Rs. 1.09 Cr · Satisfactory</p>
-            </li>
-          </ol>
-          <p class="works-board-note"><a href="#portfolio">Open the full project list</a></p>
-        </aside>
+        <figure class="journal-plate journal-plate-hero">
+          <img src="images/art/cropsey-starrucca-viaduct.jpg" alt="Landscape painting of a long stone viaduct crossing a river valley, with autumn trees and two figures on a rock in the foreground." width="1280" height="767" />
+          <figcaption>Jasper Francis Cropsey, Starrucca Viaduct, Pennsylvania, 1865. Public domain. Not a Baltej project.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -138,40 +124,49 @@
       </div>
     </section>
 
-    <section class="featured-packages section-pad" aria-labelledby="featured-heading">
+    <section id="stories" class="journal-stories section-pad" aria-labelledby="stories-heading">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">Selected works</p>
-          <h2 class="section-title" id="featured-heading">Named packages with client and awarded value</h2>
-          <p class="section-lead">These four packages show highway restoration, mountain protection, substation civil work, and bypass construction. The full list, with quality grades, sits below.</p>
+          <p class="eyebrow">Stories</p>
+          <h2 class="section-title" id="stories-heading">Named packages, told beside the paintings</h2>
+          <p class="section-lead">Each story names a listed package. The paintings are public-domain works. They are not photographs of Baltej sites.</p>
         </div>
-        <div class="featured-grid">
-          <article class="featured-card">
-            <p class="card-tag">Highways · Completed</p>
-            <h3>NH-3 flood restoration, Punjab</h3>
-            <p>Permanent rectification of highway damage after heavy rainfall and floods.</p>
-            <p class="featured-meta">Ganeshgarhia Construction · Rs. 8.05 Cr · Satisfactory</p>
-          </article>
-          <article class="featured-card">
-            <p class="card-tag">Civil works · In progress</p>
-            <h3>BRIJ substation civil works</h3>
-            <p>Transformer, reactor, firewall, building, and associated civil works.</p>
-            <p class="featured-meta">GR Infraprojects Limited · Rs. 4.51 Cr · Satisfactory</p>
-          </article>
-          <article class="featured-card">
-            <p class="card-tag">Highways · Completed</p>
-            <h3>NH-5 protection works, Parwanoo-Solan</h3>
-            <p>Protection work on the four-laned Parwanoo-Solan section of NH-5 in Himachal Pradesh.</p>
-            <p class="featured-meta">GR Infraprojects Limited · Rs. 3.85 Cr · Satisfactory</p>
-          </article>
-          <article class="featured-card">
-            <p class="card-tag">Highways · Completed</p>
-            <h3>Shimla bypass package II, Shakral-Dhalli</h3>
-            <p>Highway works on the Shakral to Dhalli section of the Shimla bypass, including the Shimla connectivity stretch.</p>
-            <p class="featured-meta">Gurbachan Singh Constructions · Rs. 4.00 Cr · Satisfactory</p>
-          </article>
-        </div>
-        <p class="featured-more"><a href="#portfolio">See all listed works</a></p>
+
+        <article class="journal-story">
+          <figure class="journal-plate">
+            <img src="images/art/daniell-rope-bridge.jpg" alt="Oil painting of a rope bridge across a Himalayan river, with mountains behind and a fort on a rock at the right." width="1280" height="1010" loading="lazy" />
+            <figcaption>Thomas Daniell, The Rope Bridge at Serinagur, c. 1800.</figcaption>
+          </figure>
+          <div>
+            <p class="card-tag">SJVN · Completed · Rs. 1.09 Cr</p>
+            <h3>A dam road in the hills</h3>
+            <p>At Sunni Dam, SJVN awarded a 7/9 metre access road from the proposed steel truss bridge to the dam top. The Daniell plate shows an older Himalayan crossing. Baltej’s work is the later engineered road.</p>
+          </div>
+        </article>
+
+        <article class="journal-story journal-story-flip">
+          <div>
+            <p class="card-tag">MVD Cementation · Completed · Rs. 1.49 Cr</p>
+            <h3>A black spot on NH-154</h3>
+            <p>MVD Cementation awarded long-term rectification at Ghurkari, Dhelu, and Tandu on NH-154 in Himachal Pradesh. People who drive that highway are the public this work is for.</p>
+          </div>
+          <figure class="journal-plate">
+            <img src="images/art/monet-highway-bridge.jpg" alt="Impressionist painting of a wooden highway bridge under repair, with people and a cart crossing above still water." width="1280" height="947" loading="lazy" />
+            <figcaption>Claude Monet, The Highway Bridge under repair, 1872.</figcaption>
+          </figure>
+        </article>
+
+        <article class="journal-story">
+          <figure class="journal-plate">
+            <img src="images/art/trouillebert-bridge-construction.jpg" alt="Painting of workers on a timber railway bridge under construction, with a dirt road, sheds, and trees in the foreground." width="1280" height="875" loading="lazy" />
+            <figcaption>Paul Désiré Trouillebert, Bridge over the Cours de Vincennes, 1888.</figcaption>
+          </figure>
+          <div>
+            <p class="card-tag">GR Infraprojects · In progress · Rs. 4.51 Cr</p>
+            <h3>Civil work under a larger contract</h3>
+            <p>BRIJ substation civil works are in progress for GR Infraprojects: transformer, reactor, firewall, building, and associated civil works. Trouillebert painted a Paris bridge while it was still going up, on a commission from a public-works contractor.</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -471,9 +466,11 @@
         <span class="brand-sub">LLP</span>
       </div>
       <p>&copy; 2026 M/s Baltej Infra LLP. <a href="#portfolio">Projects</a> · <a href="careers.html">Careers</a></p>
+      <p class="footer-note">Paintings by Cropsey, Daniell, Monet, and Trouillebert are in the public domain. They are not photographs of Baltej sites.</p>
     </div>
   </footer>
 
   <script src="app.js"></script>
+  <script type="module" src="scene.js"></script>
 </body>
 </html>
