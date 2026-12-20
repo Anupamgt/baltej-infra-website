@@ -63,7 +63,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (emptyEl) {
       emptyEl.hidden = false;
       emptyEl.textContent =
-        'Open roles could not be loaded. Email info@baltejinfra.com if you want to apply.';
+        'Open roles could not be loaded. Email balltejinfra@gmail.com if you want to apply.';
     }
     if (countEl) countEl.textContent = 'Roles unavailable';
     return;

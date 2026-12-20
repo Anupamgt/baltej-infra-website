@@ -179,7 +179,7 @@ async function loadPortfolioData() {
     initFilters();
   } catch (error) {
     console.error('Error loading portfolio data:', error);
-    container.innerHTML = '<p>Projects could not be loaded. Reload the page or email info@baltejinfra.com.</p>';
+    container.innerHTML = '<p>Projects could not be loaded. Reload the page or email balltejinfra@gmail.com.</p>';
   }
 }
 
@@ -392,29 +392,63 @@ function initA11yHub() {
 }
 
 // --- 7. Contact Form ---
+const SITE_CONTACT_EMAIL = 'balltejinfra@gmail.com';
+const CONTACT_LIMITS = { name: 120, email: 160, message: 2000 };
+
+function clipField(value, max) {
+  return String(value || '')
+    .trim()
+    .slice(0, max);
+}
+
 function initContactForm() {
   const form = document.getElementById('inquiry-form');
   if (!form) return;
 
   const submitBtn = form.querySelector('button[type="submit"]');
   const originalBtnText = submitBtn.innerText;
+  let sending = false;
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    if (sending) return;
+    sending = true;
+    submitBtn.disabled = true;
 
     const webhookUrl =
       'https://script.google.com/macros/s/AKfycbxasFvbeiPO7q1D54C5B_WnltgAw3xVAcORYMP3Y5m3FcOA7-S226jBG05absMsjrzJOQ/exec';
 
     if (!webhookUrl || !webhookUrl.startsWith('https://script.google.com/')) {
-      alert('This form is not configured. Email info@baltejinfra.com instead.');
+      alert(`This form is not configured. Email ${SITE_CONTACT_EMAIL} instead.`);
+      sending = false;
+      submitBtn.disabled = false;
       return;
     }
 
-    const name = document.getElementById('name').value;
-    const email = document.getElementById('email').value;
-    const message = document.getElementById('message').value;
+    const nameEl = document.getElementById('name');
+    const emailEl = document.getElementById('email');
+    const messageEl = document.getElementById('message');
+    const name = clipField(nameEl.value, CONTACT_LIMITS.name);
+    const email = clipField(emailEl.value, CONTACT_LIMITS.email);
+    const message = clipField(messageEl.value, CONTACT_LIMITS.message);
 
-    submitBtn.disabled = true;
+    nameEl.value = name;
+    emailEl.value = email;
+    messageEl.value = message;
+
+    if (!name || !email || !message) {
+      alert('Please fill in your name, email, and project details.');
+      sending = false;
+      submitBtn.disabled = false;
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alert('Enter a valid email address.');
+      sending = false;
+      submitBtn.disabled = false;
+      return;
+    }
+
     submitBtn.innerText = 'Sending...';
 
     try {
@@ -435,14 +469,14 @@ function initContactForm() {
         alert('Enquiry sent. We reply within two working days.');
         form.reset();
       } else {
-        throw new Error('Server returned status: ' + response.status);
+        throw new Error('submit-failed');
       }
-    } catch (error) {
-      console.error('Submission error:', error);
+    } catch (_) {
       alert(
-        'The enquiry did not send.\n\nAn ad-blocker or browser shield can block this request. Disable it for this site and try again, or email info@baltejinfra.com.'
+        `The enquiry did not send.\n\nAn ad-blocker or browser shield can block this request. Disable it for this site and try again, or email ${SITE_CONTACT_EMAIL}.`
       );
     } finally {
+      sending = false;
       submitBtn.disabled = false;
       submitBtn.innerText = originalBtnText;
     }
