@@ -2,6 +2,8 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { handleJobs, handleApplications, handleAdmin } = require('./lib/handlers');
+const { toWebRequest, sendWebResponse } = require('./lib/node-adapter');
+const { error } = require('./lib/http');
 
 const PORT = Number(process.env.PORT || 8765);
 const ROOT = process.cwd();
@@ -35,28 +37,6 @@ function loadEnvFile(file) {
 loadEnvFile(path.join(ROOT, '.env.local'));
 loadEnvFile(path.join(ROOT, '.env'));
 
-async function toWebRequest(req) {
-  const host = req.headers.host || `localhost:${PORT}`;
-  const url = `http://${host}${req.url}`;
-  const headers = new Headers();
-  for (const [key, value] of Object.entries(req.headers)) {
-    if (typeof value === 'string') headers.set(key, value);
-  }
-  const init = { method: req.method, headers };
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    const chunks = [];
-    for await (const chunk of req) chunks.push(chunk);
-    init.body = Buffer.concat(chunks);
-  }
-  return new Request(url, init);
-}
-
-async function sendWebResponse(res, response) {
-  res.statusCode = response.status;
-  response.headers.forEach((value, key) => res.setHeader(key, value));
-  res.end(Buffer.from(await response.arrayBuffer()));
-}
-
 function safePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split('?')[0]);
   const resolved = path.normalize(path.join(ROOT, decoded));
@@ -64,18 +44,23 @@ function safePath(urlPath) {
   return resolved;
 }
 
+async function sendApi(req, res, handler) {
+  const request = await toWebRequest(req, { protocol: 'http', defaultHost: `localhost:${PORT}` });
+  await sendWebResponse(res, await handler(request));
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
 
     if (url.pathname === '/api/jobs') {
-      return sendWebResponse(res, await handleJobs(await toWebRequest(req)));
+      return await sendApi(req, res, handleJobs);
     }
     if (url.pathname === '/api/applications') {
-      return sendWebResponse(res, await handleApplications(await toWebRequest(req)));
+      return await sendApi(req, res, handleApplications);
     }
     if (url.pathname === '/api/admin') {
-      return sendWebResponse(res, await handleAdmin(await toWebRequest(req)));
+      return await sendApi(req, res, handleAdmin);
     }
 
     let filePath = safePath(url.pathname === '/' ? '/index.html' : url.pathname);
@@ -97,9 +82,14 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'content-type': MIME[ext] || 'application/octet-stream' });
     fs.createReadStream(filePath).pipe(res);
   } catch (err) {
-    console.error(err);
-    res.writeHead(500, { 'content-type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ error: 'Server error' }));
+    const status = err && err.status === 413 ? 413 : 500;
+    const message = status === 413 ? 'Request body is too large.' : 'Server error';
+    if (status !== 413) console.error(err && err.message ? err.message : err);
+    const response = error(message, status);
+    res.statusCode = response.status;
+    if (status === 413) res.setHeader('connection', 'close');
+    response.headers.forEach((value, key) => res.setHeader(key, value));
+    res.end(Buffer.from(await response.arrayBuffer()));
   }
 });
 
