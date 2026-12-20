@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { handleJobs, handleApplications, handleAdmin } = require('../lib/handlers');
+const { handleJobs, handleApplications, handleAdmin, handleAdminJobs } = require('../lib/handlers');
 const { clientIp, LOCAL_CLIENT_IP_HEADER } = require('../lib/http');
 const { resetRateLimits } = require('../lib/rate-limit');
 const { MAX_REQUEST_BYTES, MAX_RESUME_BYTES } = require('../lib/limits');
@@ -27,6 +27,8 @@ beforeEach(() => {
   delete process.env.BLOB_STORE_ID;
   delete process.env.CAREERS_APPLY_RATE_LIMIT;
   delete process.env.CAREERS_ADMIN_RATE_LIMIT;
+  const jobsFile = path.join(dataDir, 'jobs.json');
+  if (fs.existsSync(jobsFile)) fs.unlinkSync(jobsFile);
 });
 
 after(() => {
@@ -290,7 +292,8 @@ test('admin routes require CAREERS_ADMIN_TOKEN and reject a missing bearer token
   const unconfigured = await handleAdmin(jsonRequest('http://localhost/api/admin'));
   assert.equal(unconfigured.status, 503);
   const body = await unconfigured.json();
-  assert.match(body.error, /CAREERS_ADMIN_TOKEN/);
+  assert.match(body.error, /Hiring access is not configured/);
+  assert.equal(String(body.error).includes('CAREERS_ADMIN_TOKEN'), false);
   assert.equal(JSON.stringify(body).includes('test-admin-token'), false);
 });
 
@@ -385,4 +388,118 @@ test('Vercel refuses disk writes when Blob is not configured', async () => {
   assert.match(payload.error, /Blob/);
   assert.equal(payload.stack, undefined);
   assert.equal(String(payload.error).includes(dataDir), false);
+});
+
+function adminJobsRequest(method, body, token = 'test-admin-token') {
+  const headers = {};
+  if (token) headers.authorization = `Bearer ${token}`;
+  if (body) headers['content-type'] = 'application/json';
+  return jsonRequest('http://localhost/api/admin-jobs', {
+    method,
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
+  });
+}
+
+const sampleJob = {
+  title: 'Planning Engineer',
+  team: 'engineering',
+  location: 'jaipur',
+  type: 'Full-time',
+  experience: '4–7 yrs',
+  summary: 'Prepare look-ahead programmes for highway packages.',
+  requirements: ['Planning software experience', 'Site coordination'],
+  status: 'published',
+  featured: false,
+};
+
+test('GET /api/admin-jobs requires the admin bearer token', async () => {
+  const missing = await handleAdminJobs(
+    jsonRequest('http://localhost/api/admin-jobs', { headers: localIpHeaders('203.0.113.50') })
+  );
+  assert.equal(missing.status, 401);
+
+  const listed = await handleAdminJobs(adminJobsRequest('GET'));
+  assert.equal(listed.status, 200);
+  assertApiHeaders(listed);
+  const payload = await listed.json();
+  assert.equal(payload.jobs.length, 6);
+  assert.equal(payload.jobs.some((job) => job.status === 'published'), true);
+});
+
+test('admin can create, publish, and unpublish a job for the public listing', async () => {
+  const created = await handleAdminJobs(adminJobsRequest('POST', sampleJob));
+  assert.equal(created.status, 201);
+  const createdBody = await created.json();
+  assert.equal(createdBody.job.title, 'Planning Engineer');
+  assert.equal(createdBody.job.status, 'published');
+  assert.equal(createdBody.job.id, 'planning-engineer');
+
+  const publicListed = await handleJobs(jsonRequest('http://localhost/api/jobs'));
+  const publicBody = await publicListed.json();
+  assert.equal(publicBody.jobs.some((job) => job.id === 'planning-engineer'), true);
+  assert.equal(publicBody.jobs.find((job) => job.id === 'planning-engineer').status, undefined);
+
+  const unpublished = await handleAdminJobs(
+    adminJobsRequest('PATCH', { id: 'planning-engineer', status: 'draft' })
+  );
+  assert.equal(unpublished.status, 200);
+  const unpublishedBody = await unpublished.json();
+  assert.equal(unpublishedBody.job.status, 'draft');
+
+  const publicAfter = await handleJobs(jsonRequest('http://localhost/api/jobs'));
+  const publicAfterBody = await publicAfter.json();
+  assert.equal(publicAfterBody.jobs.some((job) => job.id === 'planning-engineer'), false);
+
+  const adminListed = await handleAdminJobs(adminJobsRequest('GET'));
+  const adminBody = await adminListed.json();
+  assert.equal(adminBody.jobs.some((job) => job.id === 'planning-engineer' && job.status === 'draft'), true);
+});
+
+test('admin job writes validate input and reject a missing token', async () => {
+  const denied = await handleAdminJobs(
+    adminJobsRequest('POST', sampleJob, '')
+  );
+  assert.equal(denied.status, 401);
+
+  const invalid = await handleAdminJobs(
+    adminJobsRequest('POST', { ...sampleJob, title: '', requirements: [] })
+  );
+  assert.equal(invalid.status, 400);
+  const invalidBody = await invalid.json();
+  assert.match(invalidBody.error, /Title|requirement/i);
+
+  const updated = await handleAdminJobs(
+    adminJobsRequest('PATCH', {
+      id: 'hr',
+      title: 'HR Coordinator',
+      featured: true,
+    })
+  );
+  assert.equal(updated.status, 200);
+  const updatedBody = await updated.json();
+  assert.equal(updatedBody.job.title, 'HR Coordinator');
+  assert.equal(updatedBody.job.featured, true);
+
+  const publicListed = await handleJobs(jsonRequest('http://localhost/api/jobs'));
+  const publicBody = await publicListed.json();
+  const featured = publicBody.jobs.filter((job) => job.featured);
+  assert.equal(featured.length, 1);
+  assert.equal(featured[0].id, 'hr');
+  assert.equal(publicBody.jobs.find((job) => job.id === 'hr').title, 'HR Coordinator');
+});
+
+test('Vercel refuses admin job saves when Blob is not configured', async () => {
+  process.env.VERCEL = '1';
+  const publicListed = await handleJobs(jsonRequest('http://localhost/api/jobs'));
+  assert.equal(publicListed.status, 200);
+  const publicBody = await publicListed.json();
+  assert.equal(publicBody.jobs.length, 6);
+
+  const saved = await handleAdminJobs(adminJobsRequest('POST', sampleJob));
+  assert.equal(saved.status, 503);
+  const payload = await saved.json();
+  assert.match(payload.error, /Blob/);
+  assert.equal(payload.stack, undefined);
+  assert.equal(fs.existsSync(path.join(dataDir, 'jobs.json')), false);
 });
