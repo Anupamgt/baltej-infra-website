@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/jobs", "destination": "/careers.html" }
+  ],
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "jobs.json"
+    }
+  }
+}

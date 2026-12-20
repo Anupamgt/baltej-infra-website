@@ -1,112 +1,49 @@
 /**
- * Baltej Infra Careers — dedicated careers destination (mock data)
+ * Baltej Infra Careers — loads published roles from the standalone careers API.
+ * Falls back to jobs.json if the API is unavailable so the listing still renders.
  */
-const CAREERS_JOBS = [
-  {
-    id: 'site-engineer',
-    title: 'Site Engineer — Highways',
-    team: 'engineering',
-    teamLabel: 'Engineering',
-    location: 'panchkula',
-    locationLabel: 'Panchkula / Project sites',
-    type: 'Full-time',
-    experience: '3–6 yrs',
-    summary:
-      'Support execution of highway and protection works — quality checks, measurement, and coordination with subcontractors.',
-    requirements: [
-      'Diploma / B.Tech Civil preferred',
-      'Experience on NH / EPC packages a plus',
-      'Willingness to travel to active corridors',
-    ],
-  },
-  {
-    id: 'structural',
-    title: 'Structural / Design Engineer',
-    team: 'engineering',
-    teamLabel: 'Engineering',
-    location: 'jaipur',
-    locationLabel: 'Jaipur',
-    type: 'Full-time',
-    experience: '4–8 yrs',
-    summary:
-      'In-house support for structural detailing, drawings review, and coordination with site teams on concrete and retaining works.',
-    requirements: [
-      'B.Tech / M.Tech Civil or Structural',
-      'Familiarity with AutoCAD / STAAD or equivalent',
-      'Exposure to highway structures preferred',
-    ],
-  },
-  {
-    id: 'pm',
-    title: 'Project Manager — Civil Works',
-    team: 'site',
-    teamLabel: 'Site Operations',
-    location: 'multi',
-    locationLabel: 'Multi-site',
-    type: 'Full-time',
-    experience: '8+ yrs',
-    summary:
-      'Own schedule, cost, and quality for assigned packages. Lead site supervision teams and handle client correspondence.',
-    requirements: [
-      'Delivery record on highway or industrial civil projects',
-      'Client communication and documentation discipline',
-      'Ready to base near active project locations',
-    ],
-  },
-  {
-    id: 'qaqc',
-    title: 'QA / QC Engineer',
-    team: 'site',
-    teamLabel: 'Site Operations',
-    location: 'himachal',
-    locationLabel: 'Himachal / Punjab corridors',
-    type: 'Full-time',
-    experience: '3–7 yrs',
-    summary:
-      'Implement ITP, material testing coordination, and non-conformance closure across highway and structural packages.',
-    requirements: [
-      'Knowledge of MoRTH / IS codes',
-      'Lab and field testing coordination experience',
-      'Clear reporting and audit readiness',
-    ],
-  },
-  {
-    id: 'billing',
-    title: 'Billing & Contracts Executive',
-    team: 'corporate',
-    teamLabel: 'Corporate',
-    location: 'panchkula',
-    locationLabel: 'Panchkula',
-    type: 'Full-time',
-    experience: '2–5 yrs',
-    summary:
-      'Prepare RA bills, track variations, and support contract correspondence for active packages.',
-    requirements: [
-      'Civil background or contracts experience',
-      'Comfortable with measurement books and client formats',
-      'Excel and documentation skills',
-    ],
-  },
-  {
-    id: 'hr',
-    title: 'HR & Admin Coordinator',
-    team: 'corporate',
-    teamLabel: 'Corporate',
-    location: 'jaipur',
-    locationLabel: 'Jaipur',
-    type: 'Full-time',
-    experience: '2–4 yrs',
-    summary:
-      'Support recruitment logistics, site onboarding, and office administration for project deployments.',
-    requirements: [
-      'Prior experience in construction or manufacturing preferred',
-      'Organized follow-up and vendor coordination',
-      'Comfortable with multi-location teams',
-    ],
-  },
-];
 
-document.addEventListener('DOMContentLoaded', () => {
+let CAREERS_JOBS = [];
+
+function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function loadJobs() {
+  try {
+    const response = await fetch('/api/jobs', { cache: 'no-store' });
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data.jobs)) return data.jobs;
+    }
+  } catch (_) {
+    /* API may be offline on a static preview */
+  }
+
+  const fallback = await fetch('jobs.json', { cache: 'no-store' });
+  if (!fallback.ok) throw new Error('Jobs could not be loaded');
+  const jobs = await fallback.json();
+  return Array.isArray(jobs) ? jobs.filter((job) => job.status !== 'draft') : [];
+}
+
+function applyHref(job) {
+  return `apply.html?job=${encodeURIComponent(job.id)}`;
+}
+
+function updateFeatured(jobs) {
+  const featured = jobs.find((job) => job.featured) || jobs[0];
+  if (!featured) return;
+  const titleEl = document.querySelector('.careers-featured strong');
+  const applyEl = document.querySelector('.careers-featured-apply');
+  if (titleEl) titleEl.textContent = featured.title;
+  if (applyEl) applyEl.href = applyHref(featured);
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
   let activeTeam = 'all';
   let query = '';
   let location = 'all';
@@ -114,6 +51,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const listEl = document.getElementById('careers-job-list');
   const emptyEl = document.getElementById('careers-empty');
   const countEl = document.getElementById('careers-count');
+
+  try {
+    CAREERS_JOBS = await loadJobs();
+    updateFeatured(CAREERS_JOBS);
+  } catch (error) {
+    console.error(error);
+    if (listEl) {
+      listEl.innerHTML = '';
+    }
+    if (emptyEl) {
+      emptyEl.hidden = false;
+      emptyEl.textContent =
+        'Open roles could not be loaded. Email info@baltejinfra.com if you want to apply.';
+    }
+    if (countEl) countEl.textContent = 'Roles unavailable';
+    return;
+  }
 
   function matches(job) {
     const teamOk = activeTeam === 'all' || job.team === activeTeam;
@@ -138,7 +92,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (countEl) {
       countEl.textContent = `${jobs.length} opening${jobs.length === 1 ? '' : 's'}`;
     }
-    if (emptyEl) emptyEl.hidden = jobs.length > 0;
+    if (emptyEl) {
+      emptyEl.hidden = jobs.length > 0;
+      emptyEl.textContent = 'No roles match your search. Try another keyword or location.';
+    }
 
     jobs.forEach((job) => {
       const article = document.createElement('article');
@@ -149,18 +106,18 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="careers-job-row">
           <button type="button" class="careers-job-summary" aria-expanded="false">
             <div class="careers-job-main">
-              <h3>${job.title}</h3>
-              <p class="careers-job-meta">${job.locationLabel} · ${job.type} · ${job.experience}</p>
+              <h3>${escapeHtml(job.title)}</h3>
+              <p class="careers-job-meta">${escapeHtml(job.locationLabel)} · ${escapeHtml(job.type)} · ${escapeHtml(job.experience)}</p>
             </div>
-            <span class="job-dept">${job.teamLabel}</span>
+            <span class="job-dept">${escapeHtml(job.teamLabel)}</span>
             <span class="job-toggle" aria-hidden="true">+</span>
           </button>
-          <a class="btn-primary careers-apply-chip" href="apply.html?role=${encodeURIComponent(job.title)}">Apply</a>
+          <a class="btn-primary careers-apply-chip" href="${applyHref(job)}">Apply</a>
         </div>
         <div class="careers-job-detail" hidden>
-          <p>${job.summary}</p>
-          <ul>${job.requirements.map((r) => `<li>${r}</li>`).join('')}</ul>
-          <a class="btn-primary careers-apply-link" href="apply.html?role=${encodeURIComponent(job.title)}">Apply for this role</a>
+          <p>${escapeHtml(job.summary)}</p>
+          <ul>${job.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}</ul>
+          <a class="btn-primary careers-apply-link" href="${applyHref(job)}">Apply for this role</a>
           <a class="careers-portfolio-link" href="index.html#portfolio">See the packages this role supports →</a>
         </div>
       `;

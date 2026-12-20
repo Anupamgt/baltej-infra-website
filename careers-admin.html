@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Hiring inbox for M/s Baltej Infra LLP" />
+  <title>Hiring inbox | M/s Baltej Infra LLP</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body data-theme="standard" class="page-careers-admin">
+
+  <header class="main-header scrolled careers-header" id="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="brand" aria-label="Baltej Infra LLP Home">
+        <span class="brand-mark">BALTEJ</span>
+        <span class="brand-sub">INFRA LLP</span>
+      </a>
+      <nav class="nav-links">
+        <a href="careers.html">Careers</a>
+        <a href="index.html#contact" class="btn-primary nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="admin-page">
+    <div class="container admin-shell">
+      <p class="eyebrow">Hiring</p>
+      <h1>Application inbox</h1>
+      <p class="admin-lead">Review applications submitted from the careers site. This inbox is independent of SiteWatch.</p>
+
+      <section id="admin-login" class="admin-panel">
+        <form id="admin-login-form" class="admin-login-form">
+          <label for="admin-token">Hiring inbox token</label>
+          <input id="admin-token" name="token" type="password" autocomplete="current-password" required placeholder="CAREERS_ADMIN_TOKEN" />
+          <button type="submit" class="btn-primary">Open inbox</button>
+          <p class="field-error" id="admin-login-error" hidden></p>
+        </form>
+      </section>
+
+      <section id="admin-inbox" hidden>
+        <div class="admin-toolbar">
+          <p id="admin-count">0 applications</p>
+          <div class="admin-toolbar-actions">
+            <label class="sr-only" for="admin-status-filter">Filter by status</label>
+            <select id="admin-status-filter">
+              <option value="all">All statuses</option>
+              <option value="new">New</option>
+              <option value="reviewing">Reviewing</option>
+              <option value="shortlisted">Shortlisted</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button type="button" class="btn-ghost admin-signout" id="admin-signout">Sign out</button>
+          </div>
+        </div>
+        <p class="jobs-empty" id="admin-empty" hidden>No applications yet.</p>
+        <div id="admin-list" class="admin-list" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="careers-admin.js"></script>
+</body>
+</html>

@@ -74,7 +74,7 @@
                 />
                 <div class="resume-dropzone-idle" id="resume-idle">
                   <p class="resume-drop-title">Upload resume</p>
-                  <p id="resume-help" class="resume-help">PDF or Word · max 5 MB</p>
+                  <p id="resume-help" class="resume-help">PDF or Word · max 4 MB</p>
                 </div>
                 <div class="resume-dropzone-file" id="resume-file" hidden>
                   <div class="resume-file-icon" aria-hidden="true">PDF</div>
@@ -85,7 +85,7 @@
                   <button type="button" class="resume-remove" id="resume-remove">Change</button>
                 </div>
               </div>
-              <p class="field-error" id="resume-error" hidden>Please upload a resume (PDF or Word, max 5 MB).</p>
+              <p class="field-error" id="resume-error" hidden>Please upload a resume (PDF or Word, max 4 MB).</p>
             </div>
 
             <div class="apply-field">
@@ -94,12 +94,15 @@
             </div>
 
             <input type="hidden" id="apply-role" name="role" value="" />
+            <input type="hidden" id="apply-job-id" name="jobId" value="" />
             <input type="hidden" id="apply-linkedin" name="linkedin" value="" />
 
             <label class="apply-consent">
-              <input type="checkbox" id="apply-consent" required />
+              <input type="checkbox" id="apply-consent" name="consent" required />
               <span>I agree to be contacted about this role.</span>
             </label>
+
+            <p class="field-error" id="apply-form-error" hidden></p>
 
             <div class="apply-actions">
               <button type="submit" class="btn-primary apply-submit" id="apply-submit">Submit application</button>
@@ -113,6 +116,15 @@
           <div class="apply-success-actions">
             <a href="careers.html#openings" class="btn-primary">View other roles</a>
             <a href="index.html" class="apply-text-link">Home</a>
+          </div>
+        </div>
+
+        <div id="apply-unavailable" class="apply-success" hidden>
+          <h2>This role is not open</h2>
+          <p id="apply-unavailable-copy"></p>
+          <div class="apply-success-actions">
+            <a href="careers.html#openings" class="btn-primary">View open roles</a>
+            <a href="mailto:info@baltejinfra.com" class="apply-text-link">Email hiring</a>
           </div>
         </div>
       </section>

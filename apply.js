@@ -1,79 +1,87 @@
 /**
- * LinkedIn-style job application page (client-side prototype)
- * Route: apply.html?role=<title>&team=...&location=...
+ * Job application page. Submits to the standalone careers API.
+ * Route: apply.html?job=<id>  (legacy apply.html?role=<title> still works)
  */
 
-const JOB_CATALOG = {
-  'Site Engineer — Highways': {
-    team: 'Engineering',
-    location: 'Panchkula / Project sites',
-    type: 'Full-time',
-    experience: '3–6 yrs',
-  },
-  'Structural / Design Engineer': {
-    team: 'Engineering',
-    location: 'Jaipur',
-    type: 'Full-time',
-    experience: '4–8 yrs',
-  },
-  'Project Manager — Civil Works': {
-    team: 'Site Operations',
-    location: 'Multi-site',
-    type: 'Full-time',
-    experience: '8+ yrs',
-  },
-  'QA / QC Engineer': {
-    team: 'Site Operations',
-    location: 'Himachal / Punjab corridors',
-    type: 'Full-time',
-    experience: '3–7 yrs',
-  },
-  'Billing & Contracts Executive': {
-    team: 'Corporate',
-    location: 'Panchkula',
-    type: 'Full-time',
-    experience: '2–5 yrs',
-  },
-  'HR & Admin Coordinator': {
-    team: 'Corporate',
-    location: 'Jaipur',
-    type: 'Full-time',
-    experience: '2–4 yrs',
-  },
-};
-
-const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+const MAX_RESUME_BYTES = 4 * 1024 * 1024;
 const ALLOWED_EXT = ['pdf', 'doc', 'docx'];
+const CONTACT_EMAIL = 'info@baltejinfra.com';
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const params = new URLSearchParams(window.location.search);
-  const role =
-    params.get('role') ||
-    params.get('job') ||
-    'General interest';
+  const requested = params.get('job') || params.get('role') || params.get('id') || '';
 
-  const meta = JOB_CATALOG[role] || {
-    team: params.get('team') || 'General',
-    location: params.get('location') || 'India',
-    type: params.get('type') || 'Full-time',
-    experience: params.get('experience') || '—',
-  };
+  initResumeUpload();
 
-  document.getElementById('apply-job-title').textContent = role;
-  document.getElementById('apply-job-meta').textContent = `${meta.team} · Baltej Infra LLP`;
-  document.getElementById('apply-role').value = role;
-  document.title = `Apply — ${role} | Baltej Infra`;
+  const job = await loadJob(requested);
+  if (!job) {
+    showUnavailable(
+      requested
+        ? 'This role is not open. Choose another opening, or email info@baltejinfra.com.'
+        : 'Choose a role from the careers page before applying.'
+    );
+    return;
+  }
+
+  fillJobBanner(job);
+  initApplicationForm(job);
+});
+
+async function loadJob(idOrTitle) {
+  if (!idOrTitle) return null;
+
+  try {
+    const response = await fetch(`/api/jobs?id=${encodeURIComponent(idOrTitle)}`, {
+      cache: 'no-store',
+    });
+    if (response.ok) {
+      const data = await response.json();
+      if (data.job) return data.job;
+    }
+  } catch (_) {
+    /* fall through to jobs.json */
+  }
+
+  try {
+    const fallback = await fetch('jobs.json', { cache: 'no-store' });
+    if (!fallback.ok) return null;
+    const jobs = await fallback.json();
+    return (
+      jobs.find(
+        (job) =>
+          job.status !== 'draft' && (job.id === idOrTitle || job.title === idOrTitle)
+      ) || null
+    );
+  } catch (_) {
+    return null;
+  }
+}
+
+function fillJobBanner(job) {
+  document.getElementById('apply-job-title').textContent = job.title;
+  document.getElementById('apply-job-meta').textContent = `${job.teamLabel} · Baltej Infra LLP`;
+  document.getElementById('apply-role').value = job.title;
+  document.getElementById('apply-job-id').value = job.id;
+  document.title = `Apply — ${job.title} | Baltej Infra`;
 
   const facts = document.getElementById('apply-job-facts');
   facts.innerHTML = `
-    <span>${meta.location}</span>
-    <span>${meta.type}</span>
-    <span>${meta.experience}</span>
+    <span>${job.locationLabel}</span>
+    <span>${job.type}</span>
+    <span>${job.experience}</span>
   `;
+}
 
-  initResumeUpload();
-  initApplicationForm(role);
-});
+function showUnavailable(message) {
+  const formView = document.getElementById('apply-form-view');
+  const unavailable = document.getElementById('apply-unavailable');
+  const copy = document.getElementById('apply-unavailable-copy');
+  document.getElementById('apply-job-title').textContent = 'Role unavailable';
+  document.getElementById('apply-job-meta').textContent = 'Baltej Infra LLP';
+  if (formView) formView.hidden = true;
+  if (copy) copy.textContent = message;
+  if (unavailable) unavailable.hidden = false;
+}
 
 function initResumeUpload() {
   const input = document.getElementById('apply-resume');
@@ -125,7 +133,7 @@ function initResumeUpload() {
       return;
     }
     if (file.size > MAX_RESUME_BYTES) {
-      showError('Resume must be 5 MB or smaller.');
+      showError('Resume must be 4 MB or smaller.');
       setFile(null);
       return;
     }
@@ -184,20 +192,23 @@ function initResumeUpload() {
   window.__getResumeFile = () => selectedFile;
 }
 
-function initApplicationForm(role) {
+function initApplicationForm(job) {
   const form = document.getElementById('job-application-form');
   const formView = document.getElementById('apply-form-view');
   const success = document.getElementById('apply-success');
   const successCopy = document.getElementById('apply-success-copy');
   const resumeError = document.getElementById('resume-error');
+  const formError = document.getElementById('apply-form-error');
+  const submitBtn = document.getElementById('apply-submit');
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    formError.hidden = true;
 
     const resume = window.__getResumeFile?.();
     if (!resume) {
       resumeError.hidden = false;
-      resumeError.textContent = 'Please upload a resume (PDF or Word, max 5 MB).';
+      resumeError.textContent = 'Please upload a resume (PDF or Word, max 4 MB).';
       document.getElementById('resume-dropzone')?.focus();
       return;
     }
@@ -207,33 +218,39 @@ function initApplicationForm(role) {
       return;
     }
 
-    const name = document.getElementById('apply-name').value.trim();
-    const email = document.getElementById('apply-email').value.trim();
+    const payload = new FormData();
+    payload.set('jobId', job.id);
+    payload.set('name', document.getElementById('apply-name').value.trim());
+    payload.set('email', document.getElementById('apply-email').value.trim());
+    payload.set('phone', document.getElementById('apply-phone').value.trim());
+    payload.set('location', document.getElementById('apply-location').value.trim());
+    payload.set('cover', document.getElementById('apply-cover').value.trim());
+    payload.set('consent', document.getElementById('apply-consent').checked ? 'true' : '');
+    payload.set('resume', resume, resume.name);
 
-    // Prototype: keep a local record so demos feel real; nothing is uploaded to a server yet.
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Submitting…';
+
     try {
-      const payload = {
-        role,
-        name,
-        email,
-        phone: document.getElementById('apply-phone').value.trim(),
-        location: document.getElementById('apply-location').value.trim(),
-        linkedin: document.getElementById('apply-linkedin').value.trim(),
-        cover: document.getElementById('apply-cover').value.trim(),
-        resumeName: resume.name,
-        resumeSize: resume.size,
-        submittedAt: new Date().toISOString(),
-      };
-      const prev = JSON.parse(localStorage.getItem('baltej_applications') || '[]');
-      prev.unshift(payload);
-      localStorage.setItem('baltej_applications', JSON.stringify(prev.slice(0, 25)));
-    } catch (_) {
-      /* ignore storage errors */
-    }
+      const response = await fetch('/api/applications', {
+        method: 'POST',
+        body: payload,
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || 'The application could not be saved.');
+      }
 
-    successCopy.textContent = `Application received for “${role}”${resume ? `, with ${resume.name}` : ''}. The hiring team will reply by email.`;
-    formView.hidden = true;
-    success.hidden = false;
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      successCopy.textContent = `Application received for “${job.title}”, with ${resume.name}. The hiring team will reply by email.`;
+      formView.hidden = true;
+      success.hidden = false;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      formError.hidden = false;
+      formError.textContent = `${error.message} If this keeps happening, email ${CONTACT_EMAIL}.`;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit application';
+    }
   });
 }

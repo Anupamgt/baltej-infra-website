@@ -1,0 +1,16 @@
+{
+  "name": "baltej-infra-website",
+  "private": true,
+  "description": "Baltej Infra public website with a standalone careers API",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "test": "node --test tests/careers-api.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.0"
+  }
+}

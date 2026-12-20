@@ -1,0 +1,110 @@
+[
+  {
+    "id": "site-engineer",
+    "title": "Site Engineer — Highways",
+    "team": "engineering",
+    "teamLabel": "Engineering",
+    "location": "panchkula",
+    "locationLabel": "Panchkula / Project sites",
+    "type": "Full-time",
+    "experience": "3–6 yrs",
+    "status": "published",
+    "featured": true,
+    "summary": "Support execution of highway and protection works — quality checks, measurement, and coordination with subcontractors.",
+    "requirements": [
+      "Diploma / B.Tech Civil preferred",
+      "Experience on NH / EPC packages a plus",
+      "Willingness to travel to active corridors"
+    ]
+  },
+  {
+    "id": "structural",
+    "title": "Structural / Design Engineer",
+    "team": "engineering",
+    "teamLabel": "Engineering",
+    "location": "jaipur",
+    "locationLabel": "Jaipur",
+    "type": "Full-time",
+    "experience": "4–8 yrs",
+    "status": "published",
+    "featured": false,
+    "summary": "In-house support for structural detailing, drawings review, and coordination with site teams on concrete and retaining works.",
+    "requirements": [
+      "B.Tech / M.Tech Civil or Structural",
+      "Familiarity with AutoCAD / STAAD or equivalent",
+      "Exposure to highway structures preferred"
+    ]
+  },
+  {
+    "id": "pm",
+    "title": "Project Manager — Civil Works",
+    "team": "site",
+    "teamLabel": "Site Operations",
+    "location": "multi",
+    "locationLabel": "Multi-site",
+    "type": "Full-time",
+    "experience": "8+ yrs",
+    "status": "published",
+    "featured": false,
+    "summary": "Own schedule, cost, and quality for assigned packages. Lead site supervision teams and handle client correspondence.",
+    "requirements": [
+      "Delivery record on highway or industrial civil projects",
+      "Client communication and documentation discipline",
+      "Ready to base near active project locations"
+    ]
+  },
+  {
+    "id": "qaqc",
+    "title": "QA / QC Engineer",
+    "team": "site",
+    "teamLabel": "Site Operations",
+    "location": "himachal",
+    "locationLabel": "Himachal / Punjab corridors",
+    "type": "Full-time",
+    "experience": "3–7 yrs",
+    "status": "published",
+    "featured": false,
+    "summary": "Implement ITP, material testing coordination, and non-conformance closure across highway and structural packages.",
+    "requirements": [
+      "Knowledge of MoRTH / IS codes",
+      "Lab and field testing coordination experience",
+      "Clear reporting and audit readiness"
+    ]
+  },
+  {
+    "id": "billing",
+    "title": "Billing & Contracts Executive",
+    "team": "corporate",
+    "teamLabel": "Corporate",
+    "location": "panchkula",
+    "locationLabel": "Panchkula",
+    "type": "Full-time",
+    "experience": "2–5 yrs",
+    "status": "published",
+    "featured": false,
+    "summary": "Prepare RA bills, track variations, and support contract correspondence for active packages.",
+    "requirements": [
+      "Civil background or contracts experience",
+      "Comfortable with measurement books and client formats",
+      "Excel and documentation skills"
+    ]
+  },
+  {
+    "id": "hr",
+    "title": "HR & Admin Coordinator",
+    "team": "corporate",
+    "teamLabel": "Corporate",
+    "location": "jaipur",
+    "locationLabel": "Jaipur",
+    "type": "Full-time",
+    "experience": "2–4 yrs",
+    "status": "published",
+    "featured": false,
+    "summary": "Support recruitment logistics, site onboarding, and office administration for project deployments.",
+    "requirements": [
+      "Prior experience in construction or manufacturing preferred",
+      "Organized follow-up and vendor coordination",
+      "Comfortable with multi-location teams"
+    ]
+  }
+]

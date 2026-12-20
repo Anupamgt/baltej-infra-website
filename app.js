@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollAnimations();
   initA11yHub();
   loadPortfolioData();
+  loadOpenRoles();
   initContactForm();
   initCarousel();
   initTilt();
@@ -209,7 +210,7 @@ function shortenProjectTitle(name, max = 88) {
 const CAREERS_CROSSLINKS = {
   '95.0': {
     label: 'Hiring: Site Engineer — Highways',
-    href: 'apply.html?role=Site%20Engineer%20%E2%80%94%20Highways',
+    href: 'apply.html?job=site-engineer',
   },
   '67.0': {
     label: 'Open roles on highway packages',
@@ -217,9 +218,48 @@ const CAREERS_CROSSLINKS = {
   },
   '100.0': {
     label: 'Hiring: QA / QC Engineer',
-    href: 'apply.html?role=QA%20%2F%20QC%20Engineer',
+    href: 'apply.html?job=qaqc',
   },
 };
+
+async function loadOpenRoles() {
+  const countEl = document.querySelector('.stat-number[data-stat="open-roles"]');
+  const hiringTitle = document.querySelector('.hiring-copy h2');
+  const hiringMeta = document.querySelector('.hiring-copy p:last-child');
+  const hiringApply = document.getElementById('hiring-apply');
+  if (!countEl && !hiringTitle) return;
+
+  try {
+    let jobs = [];
+    const response = await fetch('/api/jobs', { cache: 'no-store' });
+    if (response.ok) {
+      const data = await response.json();
+      jobs = Array.isArray(data.jobs) ? data.jobs : [];
+    } else {
+      const fallback = await fetch('jobs.json', { cache: 'no-store' });
+      if (fallback.ok) {
+        const listed = await fallback.json();
+        jobs = Array.isArray(listed) ? listed.filter((job) => job.status !== 'draft') : [];
+      }
+    }
+
+    if (countEl) {
+      countEl.setAttribute('data-target', String(jobs.length));
+      if (countEl.dataset.counted === 'done') countEl.textContent = String(jobs.length);
+    }
+
+    const featured = jobs.find((job) => job.featured) || jobs[0];
+    if (featured) {
+      if (hiringTitle) hiringTitle.textContent = featured.title;
+      if (hiringMeta) {
+        hiringMeta.textContent = `${featured.summary} · ${featured.locationLabel} · ${featured.type}`;
+      }
+      if (hiringApply) hiringApply.href = `apply.html?job=${encodeURIComponent(featured.id)}`;
+    }
+  } catch (error) {
+    console.error('Open roles could not be loaded:', error);
+  }
+}
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
