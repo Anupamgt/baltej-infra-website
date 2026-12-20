@@ -135,6 +135,7 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     span: 12,
     axis: 'x',
     deckY: 2,
+    road: null,
     visible: true,
     ready: false,
   };
@@ -176,9 +177,50 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     if (crossingActive()) applyCrossing(state.crossing);
     else camera.position.copy(state.baseCamera);
     camera.lookAt(state.look);
+    placeRoad();
     camera.near = 0.1;
     camera.far = Math.max(distance * 16, 1200);
     camera.updateProjectionMatrix();
+  }
+
+  function clearRoad() {
+    if (!state.road) return;
+    scene.remove(state.road);
+    state.road.traverse((child) => {
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) child.material.dispose();
+    });
+    state.road = null;
+  }
+
+  function placeRoad() {
+    clearRoad();
+    const group = new THREE.Group();
+    const spanAlongX = state.axis === 'x';
+    const length = state.span * 1.12;
+    const width = Math.max(6.4, state.span * 0.26);
+    const asphalt = new THREE.Mesh(
+      new THREE.BoxGeometry(spanAlongX ? width : length, 0.06, spanAlongX ? length : width),
+      new THREE.MeshStandardMaterial({ color: 0x3c4240, roughness: 0.94, metalness: 0.02 })
+    );
+    asphalt.position.y = 0.03;
+    asphalt.receiveShadow = true;
+    group.add(asphalt);
+
+    const markMaterial = new THREE.MeshStandardMaterial({ color: 0xe7e2d4, roughness: 0.7 });
+    const dashCount = 9;
+    for (let i = 0; i < dashCount; i += 1) {
+      const dash = new THREE.Mesh(
+        new THREE.BoxGeometry(spanAlongX ? 0.16 : length / 22, 0.02, spanAlongX ? length / 22 : 0.16),
+        markMaterial
+      );
+      const offset = -length / 2 + (i + 0.5) * (length / dashCount);
+      dash.position.set(spanAlongX ? 0 : offset, 0.07, spanAlongX ? offset : 0);
+      group.add(dash);
+    }
+
+    state.road = group;
+    scene.add(group);
   }
 
   function clearModel() {
@@ -261,6 +303,7 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
     const crossing = crossingActive();
     if (state.model && crossing) state.model.rotation.y = 0;
     else if (state.model && !motionOff()) state.model.rotation.y += 0.0016;
+    if (state.road && state.model) state.road.rotation.y = state.model.rotation.y;
     if (crossing) readCrossing();
     const drift = motionOff() || crossing ? 0 : state.pointer.x * 2.4;
     const lift = motionOff() || crossing ? 0 : state.pointer.y * 1.1;
@@ -324,14 +367,12 @@ function createStage({ canvas, stage, fallbackSelector, initialModel, interactiv
 function bindWorkModels(workScene) {
   if (!workScene) return;
   const items = [...document.querySelectorAll('.work-item')];
-  const note = document.getElementById('work-model-note');
   if (!items.length) return;
 
   const activate = (item) => {
     items.forEach((entry) => entry.classList.toggle('is-active', entry === item));
     const key = item.getAttribute('data-model') || 'overpass';
     workScene.showModel(key);
-    if (note) note.textContent = item.getAttribute('data-note') || '';
   };
 
   let hoverLock = false;

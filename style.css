@@ -1981,8 +1981,10 @@ textarea {
 
 .footer-note {
   margin-top: 0.45rem;
+  padding-right: 3.2rem;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.75rem;
+  opacity: 0.72;
 }
 
 @media (max-width: 980px) {
