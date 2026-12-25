@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { createJourney } from './journey.js';
 
 const MODELS = {
   overpass: {
@@ -28,15 +29,7 @@ const workCanvas = document.getElementById('work-canvas');
 const workStage = document.getElementById('work-stage');
 
 if (heroCanvas && heroStage) {
-  createStage({
-    canvas: heroCanvas,
-    stage: heroStage,
-    fallbackSelector: '.hero-fallback',
-    initialModel: 'overpass',
-    interactive: true,
-    wideFrame: true,
-    scrollCrossing: true,
-  });
+  createJourney({ canvas: heroCanvas, stage: heroStage });
 }
 
 if (workCanvas && workStage) {

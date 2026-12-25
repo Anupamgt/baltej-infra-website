@@ -16,3 +16,15 @@ These files are decorative illustrations. They are not scans or photographs of B
    Stone Arch Bridge, tevy.dev
    https://tevy.dev/models/stone-arch-bridge
    License: CC0 1.0
+
+4. family-sedan.glb
+   Family Sedan, tevy.dev
+   https://tevy.dev/models/family-sedan
+   License: CC0 1.0
+   LOD1, used for the homepage drive view.
+
+5. power-pylon.glb
+   High-Voltage Pylon, tevy.dev
+   https://tevy.dev/models/power-pylon
+   License: CC0 1.0
+   LOD1, used for the homepage power corridor.
